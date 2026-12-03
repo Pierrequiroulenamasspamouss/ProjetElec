@@ -34,7 +34,7 @@ def analyze_and_plot_current(csv_path: Path , plot = True):
         plt.savefig(SIM_DIR / "courant_deforme.png")
         plt.close()
 
-    # retourne également les données lues. 
+    # retourne les données lues. 
     return {
         "n_points": n_points,
         "dt_ms": dt_ms,

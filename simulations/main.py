@@ -129,7 +129,8 @@ def generate_latex_results_file(res: dict, cur: dict):
         f.write(f"\\newcommand{{\\ValELED}}{{{tubes_led.daily_energy_active_wh:.0f}}}\n")
         f.write(f"\\newcommand{{\\ValPFluo}}{{{tubes_fluo_t5.power_nominal:.0f}}}\n")
         f.write(f"\\newcommand{{\\ValEFluo}}{{{tubes_fluo_t5.daily_energy_active_wh:.0f}}}\n")
-        f.write(f"\\newcommand{{\\ValEEclairageTotal}}{{{res['eclairage_e_day']:.1f}}}\n\n")
+        f.write(f"\\newcommand{{\\ValEEclairageTotal}}{{{res['eclairage_e_day']:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValEEclairageTotalKWh}}{{{res['eclairage_e_year']:.1f}}}\n\n")
 
         f.write("% --- Auxiliaires Totaux ---\n")
         f.write(f"\\newcommand{{\\ValETotalAuxWh}}{{{res['auxiliaires_e_day']:.1f}}}\n")
@@ -140,9 +141,10 @@ def generate_latex_results_file(res: dict, cur: dict):
         for m in ATELIER_MACHINES:
             safe_id = m.name.lower().replace(" ", "").replace("à", "a").replace("é", "e").replace("è", "e")
             f.write(f"% {m.name}\n")
-            f.write(f"\\newcommand{{\\ValPn{safe_id}}}{{{m.power_nominal:.0f}}}\n")
+            f.write(f"\\newcommand{{\\ValPn{safe_id}}}{{{m.base_power_w:.0f}}}\n")
+            f.write(f"\\newcommand{{\\ValRpm{safe_id}}}{{{m.rpm if m.rpm is not None else 0}}}\n")
             f.write(f"\\newcommand{{\\ValCosPhi{safe_id}}}{{{m.cos_phi:.2f}}}\n")
-            f.write(f"\\newcommand{{\\ValEta{safe_id}}}{{{m.efficiency:.2f}}}\n")
+            f.write(f"\\newcommand{{\\ValEta{safe_id}}}{{{m.efficiency:.3f}}}\n")
             f.write(f"\\newcommand{{\\ValCharge{safe_id}}}{{{int(m.load_factor * 100)}}}\n")
             f.write(f"\\newcommand{{\\ValDuree{safe_id}}}{{{m.daily_runtime_hours:.2f}}}\n")
             f.write(f"\\newcommand{{\\ValPabs{safe_id}}}{{{m.active_power_absorbed:.1f}}}\n")
@@ -151,6 +153,8 @@ def generate_latex_results_file(res: dict, cur: dict):
             f.write(f"\\newcommand{{\\ValEDay{safe_id}}}{{{m.daily_energy_active_wh:.1f}}}\n")
             f.write(f"\\newcommand{{\\ValEYear{safe_id}}}{{{m.annual_energy_active_kwh:.1f}}}\n")
 
+        atelier_pn_total = sum(m.base_power_w for m in ATELIER_MACHINES)
+        f.write(f"\\newcommand{{\\ValPnAtelierTotal}}{{{atelier_pn_total:.0f}}}\n")
         f.write(f"\\newcommand{{\\ValPabsAtelierTotal}}{{{res['atelier_p_abs']:.1f}}}\n")
         f.write(f"\\newcommand{{\\ValQAtelierTotal}}{{{res['atelier_q']:.1f}}}\n")
         f.write(f"\\newcommand{{\\ValSAtelierTotal}}{{{res['atelier_s']:.1f}}}\n")
@@ -161,11 +165,21 @@ def generate_latex_results_file(res: dict, cur: dict):
         f.write("% --- Bornes VE ---\n")
         f.write(f"\\newcommand{{\\ValEVeAnWh}}{{{res['ev_e_year'] * 1000.0:.0f}}}\n")
         f.write(f"\\newcommand{{\\ValEVeAnKWh}}{{{res['ev_e_year']:.0f}}}\n")
-        f.write(f"\\newcommand{{\\ValEVeDayWh}}{{{res['ev_e_day']:.0f}}}\n\n")
+        f.write(f"\\newcommand{{\\ValEVeDayWh}}{{{res['ev_e_day']:.0f}}}\n")
+        f.write(f"\\newcommand{{\\ValEVeDayKWh}}{{{res['ev_e_day'] / 1000.0:.1f}}}\n\n")
 
         f.write("% --- Consommation globale annuelle ---\n")
-        f.write(f"\\newcommand{{\\ValETotalAnKWh}}{{{res['total_annual_kwh']:.1f}}}\n")
-        f.write(f"\\newcommand{{\\ValETotalAnMWh}}{{{res['total_annual_kwh'] / 1000.0:.2f}}}\n")
+        tot_an = res['total_annual_kwh']
+        pct_cuisine = (res['cuisine_e_year'] / tot_an * 100.0) if tot_an > 0 else 0.0
+        pct_eclairage = (res['eclairage_e_year'] / tot_an * 100.0) if tot_an > 0 else 0.0
+        pct_atelier = (res['atelier_e_year'] / tot_an * 100.0) if tot_an > 0 else 0.0
+        pct_ve = (res['ev_e_year'] / tot_an * 100.0) if tot_an > 0 else 0.0
+        f.write(f"\\newcommand{{\\ValPctCuisine}}{{{pct_cuisine:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValPctEclairage}}{{{pct_eclairage:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValPctAtelier}}{{{pct_atelier:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValPctVE}}{{{pct_ve:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValETotalAnKWh}}{{{tot_an:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValETotalAnMWh}}{{{tot_an / 1000.0:.2f}}}\n")
         f.write(f"\\newcommand{{\\ValETotalJourKWh}}{{{res['total_daily_wh'] / 1000.0:.2f}}}\n\n")
 
         f.write("% --- Dimensionnement Raccordement ---\n")
@@ -176,18 +190,24 @@ def generate_latex_results_file(res: dict, cur: dict):
         f.write(f"\\newcommand{{\\ValISouscritA}}{{{res['i_souscrit_a']:.1f}}}\n\n")
 
         f.write("% --- Photovoltaïque ---\n")
+        solar_share = (res['actual_solar_production_kwh'] / tot_an * 100.0) if tot_an > 0 else 0.0
         f.write(f"\\newcommand{{\\ValSolarTargetKWh}}{{{res['target_solar_kwh']:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValSolarRequiredWc}}{{{res['required_peak_power_w']:.1f}}}\n")
         f.write(f"\\newcommand{{\\ValSolarRequiredKWc}}{{{res['required_peak_power_w'] / 1000.0:.2f}}}\n")
         f.write(f"\\newcommand{{\\ValSolarPanelCount}}{{{res['panel_count']}}}\n")
+        f.write(f"\\newcommand{{\\ValSolarActualPeakW}}{{{res['actual_solar_peak_power_w']:.0f}}}\n")
         f.write(f"\\newcommand{{\\ValSolarActualKWc}}{{{res['actual_solar_peak_power_w'] / 1000.0:.2f}}}\n")
         f.write(f"\\newcommand{{\\ValSolarActualProdKWh}}{{{res['actual_solar_production_kwh']:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValSolarActualShare}}{{{solar_share:.1f}}}\n")
         f.write(f"\\newcommand{{\\ValSolarSurfaceMdeux}}{{{res['solar_surface_m2']:.1f}}}\n\n")
 
         f.write("% --- Courant déformé mesuré ---\n")
+        crest_factor = (cur['i_max'] / cur['i_rms']) if cur['i_rms'] > 0 else 0.0
         f.write(f"\\newcommand{{\\ValCourantNPoints}}{{{cur['n_points']}}}\n")
         f.write(f"\\newcommand{{\\ValCourantIrms}}{{{cur['i_rms']:.2f}}}\n")
         f.write(f"\\newcommand{{\\ValCourantImax}}{{{cur['i_max']:.2f}}}\n")
         f.write(f"\\newcommand{{\\ValCourantImin}}{{{cur['i_min']:.2f}}}\n")
+        f.write(f"\\newcommand{{\\ValCourantCrestFactor}}{{{crest_factor:.2f}}}\n")
 
 
 def main():

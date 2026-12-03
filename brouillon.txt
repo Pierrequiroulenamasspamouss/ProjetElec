@@ -1,0 +1,88 @@
+BROUILLON DU RAPPORT 
+
+Ce fichier sert juste de pense-bête / brouillon en texte brut pour lister tout ce qu'on veut expliquer dans le rapport, sans les calculs détaillés.
+
+--- (CUISINE ET ÉCLAIRAGE) ---
+
+- Boiler sous évier : On a estimé un rendement de 100% parce que toute l'énergie électrique est convertie en chaleur pour chauffer les 3L d'eau par jour. 
+Mais comme un boiler maintient l'eau chaude en continu, il a une consommation passive toute la journée. On n'a pas trouvé de valeur exacte pour un si petit volume (3L c'est tout petit par rapport à un boiler standard), 
+donc on a pris 5W de consommation passive sur base d'une source trouvée en ligne.
+
+- Tubes T5 vs LED : Au début on avait mis 6W par tube T5, ce qui était beaucoup trop bas. 
+J'ai trouvé une vraie datasheet Ledvance de tube LED T5 HF de remplacement (18W par tube, cos(phi) > 0,90), donc on a mis à jour avec ça.
+
+- Branchement de l'éclairage en triphasé : Plutôt que de tout brancher sur une seule phase, on répartit les tubes LED et T5 de façon équilibrée sur les 3 phases (en étoile 230V entre phase et neutre). 
+Ça évite de créer un gros déséquilibre monophasé rien qu'avec les lumières. Le prof a dit qu'on pouvait faire comme ça, même si j'ai quand même un doute sur le respect exact des normes en pratique.
+
+- Reste du monophasé : La cuisine et la ponceuse à bande restent en monophasé. 
+Leur conso est assez faible par rapport au reste, mais comme ça peut déséquilibrer légèrement les phases, il faudra garder une petite marge (ou un coefficient de déséquilibre) pour le raccordement.
+
+--- MACHINES D'ATELIER ET MOTEURS ---
+
+- Puissance mécanique vs puissance électrique : Sur les fiches des machines à bois, les constructeurs donnent la puissance mécanique utile sur l'arbre, pas la puissance électrique consommée au réseau. 
+Pour avoir la vraie conso électrique, il faut diviser par le rendement et utiliser le cos(phi) du moteur. Comme les fiches des machines ne donnent pas tout ça, on va chercher des moteurs industriels équivalents dans les catalogues.
+
+- Norme IEC 60034 et paliers de puissance : En cherchant des moteurs, j'ai découvert qu'ils suivent la norme IEC avec des paliers fixes : 0,75 kW, 1,5 kW, 3,0 kW, etc. 
+C'est pour ça qu'on ne trouve jamais de moteur de 2,8 kW ou 2,9 kW. En réalité c'est un moteur de 3,0 kW qui tourne dedans, et les 100-200 W manquants partent certainement en pertes mécaniques dans la machine (courroies, transmissions, frottements).
+
+- Service S1 vs S6 : Sur les machines à bois (comme la scie à ruban qu'on a prise), les marques affichent souvent deux puissances : S6 (intermittent, 40% du temps, ex: 2,1 kW) et S1 (continu, ex: 1,5 kW). 
+Pour dimensionner l'installation et choisir le moteur IEC, c'est la puissance S1 qui compte.
+
+- Nombre de pôles (2P vs 4P) : Les moteurs triphasés ne tournent pas tous à la même vitesse et n'ont pas le même couple, ça dépend du nombre de pôles (comment les bobines sont réparties).
+Un 2 pôles tourne autour de 2900 tr/min (bien pour l'aspiration en prise directe ou la scie radiale), un 4 pôles tourne autour de 1430 tr/min avec plus de couple (bien pour les scies avec courroies/poulies, 
+qui adaptent ensuite la vitesse à la lame, par ex. 4000 tr/min). 
+En plus, le 4 pôles a un cos(phi) un peu plus bas que le 2 pôles, donc un courant un peu plus élevé.
+
+- Condensateur permanent sur le monophasé : Dans la datasheet du petit moteur monophasé de la ponceuse (750W), 
+j'ai vu qu'il y avait un condensateur permanent intégré. 
+Ça sert à créer le champ tournant en mono et ça remonte très fort le cos(phi) (environ 0,95). 
+Par contre le rendement est mauvais (70%), donc il absorbe pas mal de puissance active. 
+On ne voit pas ça sur les gros moteurs : je suppose que  de gros condensateurs coûteraient cher, prendraient de la place et seraient dangereux (énergie stockée au démontage) ? 
+Ou peut être que c'est juste le fait que les en monophasé il faut avoir un champ tournant pour faire tourner le moteur ? Et donc condensateurs pour générer le champ tournant ? 
+
+
+- Taux de charge et non-linéarité : Un moteur de 3 kW ne consomme pas 3 kW en continu, 3 kW c'est le max à pleine charge. 
+Dans l'énoncé on a des taux de charge (50% ou 75% pour certaines scies). En lisant les datasheets et avec Internet, j'ai vu que le rendement et surtout le cos(phi) 
+ne sont pas linéaires avec la charge : à 50% de charge, le cos(phi) chute fortement (genre de 0,79 à 0,56). 
+Il faut donc prendre les valeurs de rendement et cos(phi) correspondant au vrai taux de charge pour ne pas sous-estimer le réactif et le courant.
+
+
+
+--- RACCORDEMENT RÉSEAU, PROFIL JOUR/NUIT ET DÉMARRAGES ---
+
+
+
+- Profil jour / nuit : La consommation est maximale en journée pendant les heures de travail (atelier + éclairage + cuisine + bornes si les voitures arrivent le matin et repartent le soir), 
+et quasi nulle la nuit (juste les petites veilles comme le boiler).
+
+- Courants de démarrage : Les moteurs triphasés prennent un gros pic de courant au démarrage.
+ Il faut donc choisir des disjoncteurs adaptés (courbe D ou disjoncteurs moteurs) pour ne pas que ça saute à chaque fois qu'on démarre une machine.
+
+- Simultanéité : Additionner toutes les machines et la borne VE en même temps donne le pire cas. 
+Comme on n'a pas de batterie tampon pour absorber les pics, il faut que le raccordement tienne la puissance max appelée. 
+Peut être les panneaux solaires peuvent apporter le restant, mais j'ai des doutes sur la "fiablité" de la méthode. Attendre le soleil pour démarrer des machines, bof bof... 
+
+
+--- PHOTOVOLTAÏQUE ET COURANT DÉFORMÉ ---
+
+- Kilowatt-crête (kWc) : Les panneaux sont donnés en Wc / kWc, c'est-à-dire la puissance maximale qu'ils peuvent produire dans les conditions standard de test (STC) de la datasheet. En Belgique, on compte environ 1000 kWh/kWc/an pour estimer la production annuelle et viser 1/3 de la consommation totale.
+
+- Courant déformé (Annexe 3) : Le signal mesuré n'est pas une sinusoïde pure à cause des charges non-linéaires (variateurs, onduleurs, redresseurs, éclairage électronique). La suite du projet consistera à faire la transformée de Fourier pour voir les harmoniques et dimensionner un filtre.
+
+--- FOURIER ---
+
+[PAS ENCORE FAIT]
+
+Je suis pas certain de comment aborder le problème. Je pense que ce qui serait intéressant ce serait déjà de faire une analyse de Fourier de la fonction donnée. 
+Ensuite on voit quelles sont les fréquences dominantes et lesquelles sont indésirables. Je suppose que le but serait d'avoir un signal propre à la fin
+- Etape 1 : Convertir le csv des valeurs en fonction discrète.
+- Etape 2 : Fourier sur valeurs discrètes.
+- Etape 3 : Mettre en évidence les harmoniques.
+- Etape 4 : Calculs de correction des harmoniques.
+- Etape 5 : Présentation des données. Hypothèses sur comment filtrer ces harmoniques (condensateurs ?)
+- Etape 6 : Profit
+
+
+--- QUESTIONS ---
+- Pour fourier, doit-on dans le rapport mettre la rédaction calculatoire de la méthode de fourier discrète ? 
+- 

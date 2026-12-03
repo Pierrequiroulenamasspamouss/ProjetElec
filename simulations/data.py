@@ -18,7 +18,8 @@ class Machine:
     Attributes:
         name: Nom usuel de la machine
         category: Famille d'équipement ('Atelier', 'Cuisine', 'Éclairage', 'Véhicules', etc.)
-        power_nominal: Puissance nominale en Watts (mécanique utile Pn pour les moteurs, électrique pour les autres)
+        power_nominal: Puissance électrique nominale consommée en Watts (pour les appareils non-moteurs)
+        power_mechanical: Puissance mécanique utile nominale Pn en Watts (pour les moteurs)
         power_type: Type d'alimentation: 'tri' (triphasé 400V) ou 'mono' (monophasé 230V)
         cos_phi: Facteur de puissance (cos phi)
         efficiency: Rendement électrique/mécanique eta (ex: 0.85 pour un moteur, 1.0 pour une résistance)
@@ -27,11 +28,13 @@ class Machine:
         standby_power: Puissance consommée en veille en Watts (0 si pas de veille)
         voltage: Tension efficace entre phases (400V en tri, 230V en mono)
         days_per_year: Nombre de jours ouvrés / d'utilisation par an
+        rpm: Vitesse de rotation nominale du moteur en tr/min (optionnel)
         notes: Informations complémentaires / références datasheet
     """
     name: str
     category: str
-    power_nominal: float
+    power_nominal: Optional[float] = None
+    power_mechanical: Optional[float] = None
     power_type: str = "tri"  # 'tri' ou 'mono'
     cos_phi: float = 1.0
     efficiency: float = 1.0
@@ -40,19 +43,28 @@ class Machine:
     standby_power: float = 0.0
     voltage: Optional[float] = None
     days_per_year: int = 250
+    rpm: Optional[int] = None
     notes: str = ""
 
     def __post_init__(self):
+        if self.power_nominal is None and self.power_mechanical is None:
+            raise ValueError(f"{self.name}: spécifier power_nominal ou power_mechanical.")
         if self.voltage is None:
             self.voltage = 400.0 if self.power_type.lower() == "tri" else 230.0
+
+    @property
+    def base_power_w(self) -> float:
+        """Puissance de référence (mécanique pour un moteur, électrique nominale sinon)."""
+        return self.power_mechanical if self.power_mechanical is not None else self.power_nominal
 
     # Macros fonctions usuelles 
     @property
     def active_power_nominal_absorbed(self) -> float:
         """Puissance active absorbée à pleine charge (W): P_abs_nom = P_n / eta."""
+        p_ref = self.base_power_w
         if self.efficiency <= 0:
-            return self.power_nominal
-        return self.power_nominal / self.efficiency
+            return p_ref
+        return p_ref / self.efficiency
 
     @property
     def active_power_absorbed(self) -> float:
@@ -121,6 +133,7 @@ class Machine:
             "power_type": self.power_type,
             "voltage_v": self.voltage,
             "power_nominal_w": self.power_nominal,
+            "power_mechanical_w": self.power_mechanical,
             "load_factor": self.load_factor,
             "efficiency": self.efficiency,
             "cos_phi": self.cos_phi,
@@ -215,6 +228,7 @@ boiler_sous_evier = Machine(
     power_nominal=140.0,
     power_type="mono",
     daily_runtime_hours=1.0,  # 1h par jour pour chauffer 3L
+    standby_power= 5,
     notes="Chauffe de 3L d'eau par jour."
 )
 
@@ -232,78 +246,86 @@ tubes_led = Machine(
 tubes_fluo_t5 = Machine(
     name="Tubes fluorescents T5",
     category="Éclairage",
-    power_nominal=70.0*6.0, #  70 tubes de 6W = 
+    power_nominal=70.0 * 18.0,  # 70 tubes LED T5 HF 18W = 1260W (Ledvance)
     power_type="mono",
-    cos_phi=0.90,
+    cos_phi=0.90,  # Datasheet Ledvance : lambda > 0.90
     daily_runtime_hours=8.0,
-    notes="70 tubes fluo de 6W chacun."
+    notes="70 tubes LED T5 HF HE35 P 1449 mm 18W 865 (Ledvance)."
 )
 
 # 3. MACHINES D'ATELIER (Moteurs triphasés et monophasé)
-# Données de plaques / datasheets issues des constructeurs cités dans rapport.tex
+# Données issues des fiches constructeurs des moteurs IEC équivalents aux taux de charge réels (voir rapport.tex)
 scie_a_panneaux = Machine(
     name="Scie à panneaux",
     category="Atelier",
-    power_nominal=2900.0,
-    cos_phi=0.83,
-    efficiency=0.84,
+    power_mechanical=3000.0,
+    cos_phi=0.66,      # RS PRO 3 kW 4P IE3 à 75% de charge (0.79 à 100%)
+    efficiency=0.874,  # RS PRO 3 kW 4P IE3 à 75% de charge (0.877 à 100%)
     load_factor=0.75,
-    daily_runtime_hours=1,
-    notes="Holzmann FKS400VF3200, 3x400V"
+    daily_runtime_hours=1.0,
+    rpm=1430,
+    notes="Holzmann FKS400VF3200 (2,9 kW utiles, lame ~4000 tr/min) - Moteur RS PRO 3 kW 4P IE3 (100L, 1430 tr/min, In=6.98A, Id/In=6.2)"
 )
 
 scie_radiale = Machine(
     name="Scie radiale",
     category="Atelier",
-    power_nominal=3000.0,
-    cos_phi=0.84,
-    efficiency=0.85,
+    power_mechanical=3000.0,
+    cos_phi=0.58,      # RS PRO 3 kW 2P IE3 (187-9873) à 50% de charge (0.80-0.82 à 100%)
+    efficiency=0.835,  # RS PRO 3 kW 2P IE3 (187-9873) à 50% de charge (0.871 à 100%)
     load_factor=0.50,
     daily_runtime_hours=3.0,
-    notes="DeWalt DW721KN triphasée, 3x400V"
+    rpm=2900,
+    notes="DeWalt DW721KN, 3x400V - Moteur RS PRO 3 kW 2P IE3 (100L, 2900 tr/min, In=6.28A, Id/In=7.86)"
 )
 
 aspiration_centralisee = Machine(
     name="Aspiration centralisée",
     category="Atelier",
-    power_nominal=3000.0,
-    cos_phi=0.85,
-    efficiency=0.86,
+    power_mechanical=3000.0,
+    cos_phi=0.82,
+    efficiency=0.871,
+    load_factor=1.0,
     daily_runtime_hours=90.0 / 60.0,  # 1.5 h
-    notes="LTDA industriel, 3x400V"
+    rpm=2900,
+    notes="LTDA industriel, 3x400V - Moteur RS PRO 3 kW 2P IE3 (100L, 2900 tr/min, In=6.28A, Id/In=7.86)"
 )
 
 scie_sur_table = Machine(
     name="Scie sur table",
     category="Atelier",
-    power_nominal=2800.0,
-    cos_phi=0.82,
-    efficiency=0.84,
+    power_mechanical=3000.0,
+    cos_phi=0.56,      # RS PRO 3 kW 4P IE3 à 50% de charge (0.79 à 100%)
+    efficiency=0.862,  # RS PRO 3 kW 4P IE3 à 50% de charge (0.877 à 100%)
     load_factor=0.50,
     daily_runtime_hours=3.0,
-    notes="Torros TKS316PRO 400V"
+    rpm=1430,
+    notes="Torros TKS316PRO 400V (2,8 kW utiles) - Moteur RS PRO 3 kW 4P IE3 (100L, 1430 tr/min, In=6.98A, Id/In=6.2)"
 )
 
 ponceuse = Machine(
     name="Ponceuse à bande",
     category="Atelier",
-    power_nominal=750.0,
+    power_mechanical=750.0,
     power_type="mono",
-    cos_phi=0.80,
-    efficiency=0.80,
+    cos_phi=0.95,
+    efficiency=0.70,
+    load_factor=1.0,
     daily_runtime_hours=20.0 / 60.0,  # 0.333 h
-    notes="Scantool 230V monophasé"
+    rpm=2780,
+    notes="Scantool 230V mono - Moteur Leroy-Somer LS 80 P 2P (0,75 kW, 2780 tr/min, In=4.85A, Id/In=4.2)"
 )
 
 scie_a_ruban = Machine(
     name="Scie à ruban",
     category="Atelier",
-    power_nominal=1500.0,
-    cos_phi=0.81,
-    efficiency=0.83,
+    power_mechanical=1500.0,
+    cos_phi=0.60,      # RS PRO 1.5 kW 4P IE3 à 75% de charge (0.72-0.75 à 100%)
+    efficiency=0.815,  # RS PRO 1.5 kW 4P IE3 à 75% de charge (0.853 à 100%)
     load_factor=0.75,
     daily_runtime_hours=3.0,
-    notes="Cormak HBS320 triphasée, 3x400V"
+    rpm=1445,
+    notes="Holzmann HBS470PROFI_400V (1,5 kW S1 / 2,1 kW S6) - Moteur RS PRO 1,5 kW 4P IE3 (90L, 1445 tr/min, In=3.58A, Id/In=8.02)"
 )
 
 # 4. VÉHICULES ÉLECTRIQUES ET SOLAIRE

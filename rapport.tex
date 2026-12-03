@@ -39,8 +39,7 @@ Afin de dimensionner le circuit électrique auxiliaire, les durées et puissance
     Consommation : $700 \times \ValTMicroOndes = \textbf{\ValEMicroOndes\,Wh/jour}$.
     \item \textbf{Taque électrique} : Puissance de 2000\,W pendant 80 minutes ($\ValTTaque$\,h/jour) :
     Consommation : $2000 \times \ValTTaque = \textbf{\ValETaque\,Wh/jour}$.
-    \item \textbf{Boiler sous évier} : Puissance de 140\,W pendant $\ValTBoiler$\,h par jour (chauffage de 3\,litres d'eau) :
-    Consommation : $140 \times \ValTBoiler = \textbf{\ValEBoiler\,Wh/jour}$.
+    \item \textbf{Boiler sous évier} : Puissance de 140\,W pendant $\ValTBoiler$\,h par jour (chauffage de 3\,litres d'eau, avec un rendement thermique de conversion en chaleur estimé à 100\,\%). Pour modéliser le maintien en température tout au long de la journée, une consommation passive de 5\,W a été retenue (valeur modeste adaptée à un volume réduit de 3\,L par rapport à un boiler standard). Consommation journalière totale : \textbf{\ValEBoiler\,Wh/jour}.
 \end{itemize}
 \textbf{Total journalier cuisine} : \ValECuisineTotal\,Wh/jour (soit environ \ValECuisineTotalKWh\,kWh/an).
 
@@ -48,10 +47,12 @@ Afin de dimensionner le circuit électrique auxiliaire, les durées et puissance
 \begin{itemize}
     \item \textbf{Tubes LED} : 80 tubes de 15\,W chacun, soit une puissance totale installée de \ValPLED\,W.
     Pour une durée d'exploitation de 8\,h par jour ouvré : $\ValPLED \times 8 = \textbf{\ValELED\,Wh/jour}$.
-    \item \textbf{Tubes fluorescents T5} : 70 unités pour une puissance globale de \ValPFluo\,W allumées 8\,h par jour :
+    \item \textbf{Tubes LED T5 (remplacement T5 HF)} : 70 unités de 18\,W chacune (\emph{Ledvance LED TUBE T5 HF HE35 P 1449 mm 18W 865}, $\cos\varphi > 0{,}90$), soit une puissance globale de \ValPFluo\,W allumées 8\,h par jour :
     Consommation : $\ValPFluo \times 8 = \textbf{\ValEFluo\,Wh/jour}$.
 \end{itemize}
 \textbf{Total journalier éclairage} : \ValEEclairageTotal\,Wh/jour.
+
+Afin d'éviter de surcharger une seule phase du réseau triphasé, l'éclairage (tubes LED et T5) est réparti de manière \textbf{équilibrée sur les trois phases} (montage en étoile 230\,V entre chaque phase et le neutre, et non sur une phase unique), ce qui permet d'équilibrer les courants appelés par ce poste dans le bilan triphasé. Cette répartition a été validée dans le cadre du projet, tout en gardant à l'esprit qu'en installation réelle, la conformité normative (RGIE) impose de veiller à la séparation claire des circuits d'éclairage et à l'équilibrage effectif des départs. Les autres récepteurs monophasés de faible puissance (cuisine, ponceuse) restent quant à eux susceptibles d'introduire un léger déséquilibre de phase, qui pourra être pris en compte par une marge de sécurité lors du choix final du raccordement.
 
 \subsection{Bilan des récepteurs auxiliaires}
 Le total journalier pour la cuisine et l'éclairage s'élève à :
@@ -62,6 +63,18 @@ Ce qui représente une consommation annuelle d'environ \textbf{\ValETotalAuxAnKW
 
 \section{Machines d'Atelier (Moteurs)}
 Les machines de l'atelier sont équipées de moteurs asynchrones. Toutes les machines sont alimentées en triphasé $3 \times 400$\,V, à l'exception de la ponceuse à bande alimentée en monophasé 230\,V. 
+
+Les fiches techniques des machines d'atelier indiquent généralement leur puissance mécanique utile sur l'arbre ($P_n$) sans toujours détailler les grandeurs électriques complètes du moteur. Pour chacune des machines affichant une puissance mécanique, nous sélectionnons donc un moteur de taille et de puissance mécanique comparables dans les catalogues constructeurs afin d'obtenir des données précises de facteur de puissance ($\cos\varphi$), de rendement ($\eta$) et de courant nominal.
+
+En pratique, les moteurs asynchrones industriels suivent la normalisation \textbf{IEC 60034}, qui définit des paliers de puissance normalisés (0,75\,kW, 1,5\,kW, 3,0\,kW, etc.). Il est ainsi quasi impossible de trouver des moteurs standards de 2,8\,kW ou 2,9\,kW : ces valeurs annoncées sur certaines fiches machines correspondent en réalité à un moteur normalisé de \textbf{3,0\,kW} dont une fraction de la puissance est dissipée dans les pertes mécaniques propres de la machine (transmissions, courroies, guidages). De même, pour la scie à ruban (modèle bois \emph{Holzmann HBS470PROFI\_400V}), le constructeur indique une puissance en service intermittent S6 (2,1\,kW) et une puissance en service continu S1 (1,5\,kW) ; c'est cette dernière valeur nominale S1 qui sert de référence pour le dimensionnement électrique.
+
+Par ailleurs, la vitesse de rotation et le couple d'un moteur triphasé dépendent directement de son \textbf{nombre de pôles} (répartition des bobinages) : un moteur à 2~pôles tourne autour de 2\,900\,tr/min (adapté aux entraînements directs rapides comme une aspiration centralisée ou une scie radiale), tandis qu'un moteur à 4~pôles tourne autour de 1\,430\,tr/min avec un couple plus élevé (adapté aux entraînements par courroie comme la scie à panneaux, la scie sur table ou la scie à ruban, dont les vitesses d'outil sont ensuite adaptées mécaniquement par poulies, par exemple 4\,000\,tr/min à la lame). En croisant la vitesse d'outil annoncée sur chaque fiche machine et le type d'entraînement, nous avons associé à chaque machine le moteur IEC 2~ou 4~pôles le plus représentatif.
+
+Deux phénomènes essentiels issus des fiches techniques moteurs ont également été intégrés à notre modélisation :
+\begin{enumerate}
+    \item \textbf{Condensateur permanent sur moteur monophasé} : l'étude de la datasheet du moteur monophasé de la ponceuse à bande (\emph{Leroy-Somer LS 80 P}, 750\,W) révèle la présence d'un condensateur permanent intégré. Ce composant permet à la fois de créer le déphasage nécessaire au démarrage en monophasé et de compenser l'énergie réactive en fonctionnement, ce qui explique un facteur de puissance très élevé ($\cos\varphi = 0{,}95$) malgré un rendement plus faible ($\eta = 70\,\%$). Ce type d'architecture reste toutefois cantonné aux moteurs de faible puissance : sur des puissances industrielles plus élevées (3\,kW et plus), l'usage de gros condensateurs serait coûteux, encombrant et potentiellement dangereux (énergie résiduelle stockée lors des opérations de maintenance), alors que le réseau triphasé génère naturellement un champ tournant sans condensateur.
+    \item \textbf{Comportement non linéaire à charge partielle} : un moteur de 3\,kW ne fonctionne pas en continu à 100\,\% de sa puissance nominale (qui correspond à sa capacité maximale sous pleine charge). Les courbes et tableaux des fiches techniques (norme IEC 60034-2-1) montrent que le rendement $\eta$ et surtout le facteur de puissance $\cos\varphi$ varient de façon non linéaire avec le taux de charge $k$ : par exemple, pour le moteur 3\,kW 4~pôles, $\cos\varphi$ passe de $0{,}79$ à pleine charge à $0{,}66$ à 75\,\% de charge et chute à $0{,}56$ à 50\,\% de charge. Nous avons donc utilisé dans \texttt{data.py} les valeurs exactes de $\eta$ et $\cos\varphi$ correspondant au taux de charge réel $k$ de chaque machine afin de ne pas sous-estimer la puissance réactive et le courant appelé.
+\end{enumerate}
 
 Pour chaque moteur, la puissance active électrique absorbée au réseau en tenant compte du rendement $\eta$ et du taux de charge $k$ est calculée par :
 \begin{equation}
@@ -78,22 +91,24 @@ Le courant nominal efficace de ligne est donné par :
 
 \begin{table}[htbp]
 \centering
-\caption{Paramètres et grandeurs électriques des machines d'atelier (calculs issus de \texttt{main.py})}
+\caption{Paramètres et grandeurs électriques des machines d'atelier aux taux de charge réels (calculs issus de \texttt{main.py})}
 \vspace{0.2cm}
-\begin{tabular}{lccccccr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccr}
 \toprule
-\textbf{Machine} & \textbf{Alim.} & $\mathbf{P_n}$ (W) & \textbf{Charge} & $\mathbf{\cos\varphi}$ & \textbf{Rend.} $\eta$ & $\mathbf{P_{\text{abs}}}$ (W) & $\mathbf{I}$ (A) \\
+\textbf{Machine} & \textbf{Alim.} & $\mathbf{P_n}$ (W) & \textbf{Charge} & \textbf{Vitesse} & $\mathbf{\cos\varphi}$ & \textbf{Rend.} $\eta$ & $\mathbf{P_{\text{abs}}}$ (W) & $\mathbf{I}$ (A) \\
 \midrule
-Scie à panneaux & Tri 400\,V & \ValPnscieapanneaux & \ValChargescieapanneaux\% & \ValCosPhiscieapanneaux & \ValEtascieapanneaux & \ValPabsscieapanneaux & \ValIscieapanneaux \\
-Scie radiale & Tri 400\,V & \ValPnscieradiale & \ValChargescieradiale\% & \ValCosPhiscieradiale & \ValEtascieradiale & \ValPabsscieradiale & \ValIscieradiale \\
-Aspiration centralisée & Tri 400\,V & \ValPnaspirationcentralisee & \ValChargeaspirationcentralisee\% & \ValCosPhiaspirationcentralisee & \ValEtaaspirationcentralisee & \ValPabsaspirationcentralisee & \ValIaspirationcentralisee \\
-Scie sur table & Tri 400\,V & \ValPnsciesurtable & \ValChargesciesurtable\% & \ValCosPhisciesurtable & \ValEtasciesurtable & \ValPabssciesurtable & \ValIsciesurtable \\
-Ponceuse à bande & Mono 230\,V & \ValPnponceuseabande & \ValChargeponceuseabande\% & \ValCosPhiponceuseabande & \ValEtaponceuseabande & \ValPabsponceuseabande & \ValIponceuseabande \\
-Scie à ruban & Tri 400\,V & \ValPnsciearuban & \ValChargesciearuban\% & \ValCosPhisciearuban & \ValEtasciearuban & \ValPabssciearuban & \ValIsciearuban \\
+Scie à panneaux & Tri 400\,V & \ValPnscieapanneaux & \ValChargescieapanneaux\% & \ValRpmscieapanneaux\,tr/min & \ValCosPhiscieapanneaux & \ValEtascieapanneaux & \ValPabsscieapanneaux & \ValIscieapanneaux \\
+Scie radiale & Tri 400\,V & \ValPnscieradiale & \ValChargescieradiale\% & \ValRpmscieradiale\,tr/min & \ValCosPhiscieradiale & \ValEtascieradiale & \ValPabsscieradiale & \ValIscieradiale \\
+Aspiration centralisée & Tri 400\,V & \ValPnaspirationcentralisee & \ValChargeaspirationcentralisee\% & \ValRpmaspirationcentralisee\,tr/min & \ValCosPhiaspirationcentralisee & \ValEtaaspirationcentralisee & \ValPabsaspirationcentralisee & \ValIaspirationcentralisee \\
+Scie sur table & Tri 400\,V & \ValPnsciesurtable & \ValChargesciesurtable\% & \ValRpmsciesurtable\,tr/min & \ValCosPhisciesurtable & \ValEtasciesurtable & \ValPabssciesurtable & \ValIsciesurtable \\
+Ponceuse à bande & Mono 230\,V & \ValPnponceuseabande & \ValChargeponceuseabande\% & \ValRpmponceuseabande\,tr/min & \ValCosPhiponceuseabande & \ValEtaponceuseabande & \ValPabsponceuseabande & \ValIponceuseabande \\
+Scie à ruban & Tri 400\,V & \ValPnsciearuban & \ValChargesciearuban\% & \ValRpmsciearuban\,tr/min & \ValCosPhisciearuban & \ValEtasciearuban & \ValPabssciearuban & \ValIsciearuban \\
 \midrule
-\textbf{Total Atelier} & --- & \textbf{13\,950} & --- & \textbf{\ValCosPhiAtelier} & --- & \textbf{\ValPabsAtelierTotal} & --- \\
+\textbf{Total Atelier} & --- & \textbf{\ValPnAtelierTotal} & --- & --- & \textbf{\ValCosPhiAtelier} & --- & \textbf{\ValPabsAtelierTotal} & --- \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \noindent
@@ -111,7 +126,7 @@ Avec une consommation spécifique de 120\,Wh/km (soit 12\,kWh/100\,km) :
 \begin{equation}
     E_{\text{VE, an}} = 60\,000 \times 120 = \ValEVeAnWh\,\text{Wh/an} = \textbf{\ValEVeAnKWh\,kWh/an}
 \end{equation}
-Rapporté aux 250 jours ouvrés de la menuiserie, cela équivaut à un appel d'énergie journalier d'environ \textbf{\ValEVeDayWh\,Wh/jour} (28,8\,kWh/jour), assuré par des bornes triphasées 11\,kW.
+Rapporté aux 250 jours ouvrés de la menuiserie, cela équivaut à un appel d'énergie journalier d'environ \textbf{\ValEVeDayWh\,Wh/jour} (\ValEVeDayKWh\,kWh/jour), assuré par des bornes triphasées 11\,kW.
 
 \section{Consommation Totale Annuelle}
 Le bilan énergétique total regroupe l'ensemble des postes de dépense énergétique :
@@ -123,10 +138,10 @@ Le bilan énergétique total regroupe l'ensemble des postes de dépense énergé
 \toprule
 \textbf{Poste de consommation} & \textbf{Énergie annuelle (kWh)} & \textbf{Part relative (\%)} \\
 \midrule
-Cuisine & \ValECuisineTotalKWh & 6,8\,\% \\
-Éclairage (LED + Fluo T5) & \ValEEclairageTotal & 19,3\,\% \\
-Machines d'atelier (Moteurs) & \ValEAtelierYear & 32,4\,\% \\
-Recharge Véhicules Électriques & \ValEVeAnKWh & 41,5\,\% \\
+Cuisine & \ValECuisineTotalKWh & \ValPctCuisine\,\% \\
+Éclairage (LED + Fluo T5) & \ValEEclairageTotalKWh & \ValPctEclairage\,\% \\
+Machines d'atelier (Moteurs) & \ValEAtelierYear & \ValPctAtelier\,\% \\
+Recharge Véhicules Électriques & \ValEVeAnKWh & \ValPctVE\,\% \\
 \midrule
 \textbf{Consommation Globale Annuelle} & \textbf{\ValETotalAnKWh\,kWh/an} & \textbf{100,0\,\%} \\
 \bottomrule
@@ -144,20 +159,27 @@ La puissance totale installée s'élève à $\ValPInstalledKW$\,kW ($\ValSInstal
 \end{itemize}
 Un raccordement basse tension triphasé $3 \times 400\,\text{V} + \text{N}$ protégé par un disjoncteur général adapté est préconisé auprès du gestionnaire de réseau de distribution (GRD).
 
+Plusieurs aspects pratiques complémentaires doivent être soulignés pour ce dimensionnement :
+\begin{itemize}
+    \item \textbf{Profil journalier vs nocturne} : la consommation électrique est fortement concentrée en journée pendant les heures d'ouverture de l'atelier, notamment si les véhicules utilitaires arrivent le matin et repartent le soir. La consommation nocturne se limite alors aux faibles puissances de veille (maintien du boiler, veilles résiduelles).
+    \item \textbf{Courants de démarrage des moteurs} : lors de la mise sous tension directe d'un moteur asynchrone, un pic de courant transitoire important est appelé pour magnétiser le circuit et vaincre l'inertie mécanique (les datasheets indiquent un rapport $I_d / I_n$ compris entre $4{,}2$ pour la ponceuse monophasée et $6{,}2$ à $8{,}02$ pour les moteurs triphasés IE3). Les disjoncteurs divisionnaires des machines et le disjoncteur général devront donc présenter une courbe de déclenchement adaptée (type courbe~D ou disjoncteurs moteurs) afin d'encaisser ces pointes de démarrage sans déclenchement intempestif.
+    \item \textbf{Marge de déséquilibre monophasé} : bien que l'éclairage soit réparti de façon équilibrée, les autres appareils monophasés (cuisine, ponceuse) peuvent solliciter légèrement plus une phase que les autres, ce qui justifie de conserver une marge de sécurité sur le calibre souscrit.
+\end{itemize}
+
 \section{Installation Photovoltaïque}
 L'objectif fixé par le cahier des charges est de couvrir \textbf{1/3} de la consommation électrique annuelle de l'entreprise :
 \begin{equation}
     E_{\text{solaire, cible}} = \frac{\ValETotalAnKWh}{3} = \ValSolarTargetKWh\,\text{kWh/an}
 \end{equation}
-Avec un ensoleillement moyen de 1000 heures équivalentes à pleine puissance par an en Belgique ($1000\,\text{kWh/kWc/an}$), la puissance crête nécessaire est de :
+La puissance d'un panneau photovoltaïque s'exprime en \textbf{kilowatt-crête (kWc)}, qui représente la puissance électrique maximale que le module peut délivrer dans les conditions standard de test (STC, issues de la datasheet constructeur). En Belgique, avec un productible moyen d'environ $1000\,\text{kWh/kWc/an}$ (soit 1000 heures équivalentes à pleine puissance par an), la puissance crête nécessaire est de :
 \begin{equation}
-    P_{\text{crête, requise}} = \frac{\ValSolarTargetKWh}{1000} = \ValSolarRequiredKWc\,\text{kWc} \quad (5787{,}5\,\text{Wc})
+    P_{\text{crête, requise}} = \frac{\ValSolarTargetKWh}{1000} = \ValSolarRequiredKWc\,\text{kWc} \quad (\ValSolarRequiredWc\,\text{Wc})
 \end{equation}
 Nous avons sélectionné les modules monocristallins \textbf{CETC Solar NES144-7-535M} délivrant $535\,\text{Wc}$ par panneau.
 \begin{itemize}
-    \item \textbf{Nombre de panneaux requis} : $\lceil \frac{5787{,}5}{535} \rceil = \textbf{\ValSolarPanelCount\text{ panneaux}}$.
-    \item \textbf{Puissance crête installée} : $\ValSolarPanelCount \times 535 = \textbf{\ValSolarActualKWc\,kWc}$ (\ValSolarActualProdKWh\,Wc).
-    \item \textbf{Production annuelle attendue} : environ \textbf{\ValSolarActualProdKWh\,kWh/an} (soit 33,9\,\% de la consommation totale).
+    \item \textbf{Nombre de panneaux requis} : $\lceil \frac{\ValSolarRequiredWc}{535} \rceil = \textbf{\ValSolarPanelCount\text{ panneaux}}$.
+    \item \textbf{Puissance crête installée} : $\ValSolarPanelCount \times 535 = \textbf{\ValSolarActualKWc\,kWc}$ (\ValSolarActualPeakW\,Wc).
+    \item \textbf{Production annuelle attendue} : environ \textbf{\ValSolarActualProdKWh\,kWh/an} (soit \ValSolarActualShare\,\% de la consommation totale).
     \item \textbf{Surface de toiture nécessaire} : environ \textbf{\ValSolarSurfaceMdeux\,m$^2$} (sur base de $2{,}58\,\text{m}^2$ par module).
 \end{itemize}
 
@@ -183,7 +205,7 @@ L'analyse statistique directe du signal mesuré donne :
     \item \textbf{Valeur efficace du courant ($I_{\text{eff}}$)} : $\mathbf{\ValCourantIrms\,\text{A}}$.
     \item \textbf{Valeur de crête positive maximale} : $\mathbf{\ValCourantImax\,\text{A}}$.
     \item \textbf{Valeur de crête négative minimale} : $\mathbf{\ValCourantImin\,\text{A}}$.
-    \item \textbf{Facteur de crête} : $F_c = \frac{I_{\text{max}}}{I_{\text{eff}}} = \frac{\ValCourantImax}{\ValCourantIrms} \approx 1{,}41$.
+    \item \textbf{Facteur de crête} : $F_c = \frac{I_{\text{max}}}{I_{\text{eff}}} = \frac{\ValCourantImax}{\ValCourantIrms} \approx \ValCourantCrestFactor$.
 \end{itemize}
 On observe une distorsion nette par rapport à une sinusoïde pure, due à la présence de charges non-linéaires (onduleurs, variateurs, redresseurs). Conformément au cahier des charges, la caractérisation fréquentielle par transformée de Fourier et le dimensionnement du filtre d'harmoniques associé feront l'objet de l'étape suivante.
 
@@ -195,14 +217,26 @@ On observe une distorsion nette par rapport à une sinusoïde pure, due à la pr
     \item Annexe 3 : Relevé du courant déformé (Groupe 25).
     \item Datasheets et documentations constructeurs :
     \begin{itemize}
+        
+        % machines
+
         \item Scie à panneaux Holzmann : \url{https://www.holzmann-maschinen.at/EN/panel-saw-1412}
         \item Scie radiale triphasée DeWalt DW721KN : \url{https://www.manualslib.com/manual/1171183/Dewalt-Dw721kn.html?page=22#manual}
         \item Aspiration centralisée LTDA : \url{https://www.ltda.fr/wp-content/uploads/2019/01/Catalogue-industriel-LTDA.pdf}
         \item Scie sur table Torros TKS316PRO 400V : \url{https://www.torros.fr/be-fr/scie-a-table-pour-le-bois-o-315-mm-400v-tks316pro400v}
         \item Ponceuse à bande monophasée Scantool : \url{https://scantool.dk/fr/product_pdf/27}
-        \item Scie à ruban triphasée Cormak HBS320 NOTE: PAS DE DATASHEET PDF... AUSSI C'EST UNE SCIE A METAUX PAS A BOIS: \url{https://machinepro.fr/products/scie-ruban-pour-metaux-cormak-hbs320}
+        \item Scie à ruban triphasée \url{https://www.holzmann-maschinen.at/FR/Scie-%C3%A0-ruban-662}
+        
+        % moteurs
+        
+        \item Moteur RS PRO 3\,kW 2 pôles (IE3) : \url{https://docs.rs-online.com/cfbe/A700000006779801.pdf} 
+        \item Moteur RS PRO 3\,kW 4 pôles (IE3) : \url{https://docs.rs-online.com/1f7f/A700000006779805.pdf}
+        \item Moteur Leroy-Somer LS 80 P 750\,W 2 pôles (monophasé) : \url{https://www.motralec.com/public/fichiers/docs/Leroy_Somer_LS-MONO.pdf}
+        \item Moteur RS PRO 1,5\,kW 4 pôles (IE3) : \url{https://docs.rs-online.com/7939/A700000006779781.pdf}
     \end{itemize}
+    \item Consommation passive de maintien en température (boiler) : \url{https://www.c-lecelectrical.co.uk/how-much-electricity-does-a-gas-boiler-use-per-hour}
     \item Datasheet des panneaux solaires CETC Solar NES144-7-535M : \url{https://fr.enfsolar.com/pv/panel-datasheet/crystalline/52116}
+    \item Tube LED T5 (Ledvance) : \url{https://www.ledvance.com/00_Free_To_Use/asset-13282549_Product_Datasheet_--_old_version_of_Product_LED_TUBE_T5_HF_HE35_P_1449_mm_18W_865_en.pdf}
 \end{itemize}
 
 \end{document}
