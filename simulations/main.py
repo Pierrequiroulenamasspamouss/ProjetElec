@@ -69,6 +69,9 @@ def compute_all_results():
     total_s_comp = math.sqrt(total_p_abs_all**2 + total_q_comp**2)
     current_comp = total_s_comp / (math.sqrt(3) * U_reseau)
 
+    #calcul du Z equivalent de toutes les impédanceces triphasées en parralele
+    tri_atelier = [m for m in ATELIER_MACHINES if m.power_type == "tri"]
+    z_eq_atelier = 1/sum(1/m.z_complex for m in tri_atelier)
 
     return {
         "cuisine_e_day": cuisine_e_day,
@@ -105,6 +108,8 @@ def compute_all_results():
         "total_s_comp" : total_s_comp,
         "total_q_comp" : total_q_comp,
         "current_comp" : current_comp,
+
+        "z_eq_atelier": z_eq_atelier,
 
     }
 
@@ -246,6 +251,9 @@ def main():
     print("C =", results["c_atelier"] * 1e6, "µF")
     print("I avant =", results["current_tri_max"], "A")
     print("I après =", results["current_comp"], "A")
+
+    # test z_equivalent
+    print("Z_eq atelier tri =", results["z_eq_atelier"])
 
 
 #    for m in ALL_MACHINES:

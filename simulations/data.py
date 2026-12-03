@@ -132,6 +132,13 @@ class Machine:
         """Inductance (L)/Bobine  équivalente de machine"""
         return self.reactance / (2 * math.pi * frequence)
 
+    @property
+    def z_complex(self) -> complex:
+        """Impédance complexe via Z = R + jX"""
+        return self.resistance + 1j *self.reactance # askip il faut 1j car j ne suffit pas
+
+    
+
     
     @property
     def daily_energy_active_wh(self) -> float:
