@@ -64,7 +64,7 @@ def compute_all_results():
     # Calcul avec cos phi modifié a 0,95
     atelier_qc = atelier_q - atelier_p_abs * math.tan(math.acos(cos_phi_cible))
     c_atelier = atelier_qc/(3*2*math.pi* frequence * U_reseau**2)
-    
+
     total_q_comp = total_q_all - atelier_qc
     total_s_comp = math.sqrt(total_p_abs_all**2 + total_q_comp**2)
     current_comp = total_s_comp / (math.sqrt(3) * U_reseau)
@@ -246,6 +246,10 @@ def main():
     print("C =", results["c_atelier"] * 1e6, "µF")
     print("I avant =", results["current_tri_max"], "A")
     print("I après =", results["current_comp"], "A")
+
+
+#    for m in ALL_MACHINES:
+#        print(f"{m.name:25s} R = {m.resistance:7.1f} Ω   X = {m.reactance:7.1f} Ω   L = {m.inductance*1000:6.1f} mH")
 
 if __name__ == "__main__":
     main()
