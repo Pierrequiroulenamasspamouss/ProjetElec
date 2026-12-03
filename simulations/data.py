@@ -10,6 +10,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SIM_DIR = Path(__file__).resolve().parent
 current_file = BASE_DIR / "CurrentValues.csv"
+
+#valeurs de base
+frequence = 50
+U_reseau = 400
+cos_phi_cible = 0.95
+
 @dataclass
 class Machine:
     """

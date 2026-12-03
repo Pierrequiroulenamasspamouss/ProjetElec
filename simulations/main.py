@@ -61,6 +61,15 @@ def compute_all_results():
     actual_solar_production_kwh = (actual_solar_peak_power_w * solar_system.annual_sun_hours) / 1000.0
     solar_surface_m2 = panel_count * solar_system.panel_surface_m2
 
+    # Calcul avec cos phi modifié a 0,95
+    atelier_qc = atelier_q - atelier_p_abs * math.tan(math.acos(cos_phi_cible))
+    c_atelier = atelier_qc/(3*2*math.pi* frequence * U_reseau**2)
+    
+    total_q_comp = total_q_all - atelier_qc
+    total_s_comp = math.sqrt(total_p_abs_all**2 + total_q_comp**2)
+    current_comp = total_s_comp / (math.sqrt(3) * U_reseau)
+
+
     return {
         "cuisine_e_day": cuisine_e_day,
         "cuisine_e_year": cuisine_e_year,
@@ -90,6 +99,13 @@ def compute_all_results():
         "actual_solar_peak_power_w": actual_solar_peak_power_w,
         "actual_solar_production_kwh": actual_solar_production_kwh,
         "solar_surface_m2": solar_surface_m2,
+
+        "atelier_qc" : atelier_qc,
+        "c_atelier" : c_atelier,
+        "total_s_comp" : total_s_comp,
+        "total_q_comp" : total_q_comp,
+        "current_comp" : current_comp,
+
     }
 
 
@@ -224,6 +240,12 @@ def main():
     print(f"\n[OK] Fichier LaTeX généré : {SIM_DIR / 'results.tex'}")
     print(f"[OK] Graphique généré : {BASE_DIR / 'courant_deforme.png'}")
 
+
+    #test valeurs apres relevement cos phi
+    print("Qc =", results["atelier_qc"], "var")
+    print("C =", results["c_atelier"] * 1e6, "µF")
+    print("I avant =", results["current_tri_max"], "A")
+    print("I après =", results["current_comp"], "A")
 
 if __name__ == "__main__":
     main()
