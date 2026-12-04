@@ -167,9 +167,9 @@ Plusieurs aspects pratiques complémentaires doivent être soulignés pour ce di
 \end{itemize}
 
 \subsection{Compensation de la puissance réactive (Batterie de condensateurs)}
-Avant compensation, l'installation complète présente un facteur de puissance $\cos\varphi_{\text{avant}} = \ValCosPhiAvant$ pour une puissance réactive totale appelée de $Q_{\text{avant}} = \ValQAvantKVar\,\text{kvar}$. Afin d'atteindre l'objectif fixé de $\cos\varphi_{\text{cible}} = 0{,}95$ (soit $Q_{\text{après}} = P_{\text{tot}} \cdot \tan(\arccos(0{,}95)) = \ValQApresKVar\,\text{kvar}$) et d'éviter les pénalités du GRD, la puissance réactive à compenser vaut :
+Avant compensation, l'installation complète présente un facteur de puissance global $\cos\varphi_{\text{avant}} = \ValCosPhiAvant$ (et $\cos\varphi_{\text{atelier}} = \ValCosPhiAtelier$ pour l'atelier seul) pour une puissance réactive totale appelée de $Q_{\text{avant}} = \ValQAvantKVar\,\text{kvar}$. Afin de relever le facteur de puissance de l'atelier à $\cos\varphi_{\text{cible}} = 0{,}95$ et d'éviter les pénalités du GRD, la puissance réactive à compenser (calculée dans \texttt{main.py}) vaut :
 \begin{equation}
-    Q_c = Q_{\text{avant}} - Q_{\text{après}} = \ValQCompKVar\,\text{kvar}
+    Q_c = Q_{\text{atelier}} - P_{\text{atelier}} \cdot \tan(\arccos(0{,}95)) = \ValQCompKVar\,\text{kvar}
 \end{equation}
 Deux modes de couplage triphasé équilibré sont possibles à $f = 50\,\text{Hz}$ ($\omega = 2\pi f$) :
 \begin{itemize}

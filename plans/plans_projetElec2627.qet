@@ -5,7 +5,7 @@
         <property name="saveddate-us" show="1">2026-12-04</property>
         <property name="savedfilename" show="1">plans_projetElec2627</property>
         <property name="savedfilepath" show="1">C:/Users/Pierr/Downloads/ProjetElec/plans/plans_projetElec2627.qet</property>
-        <property name="savedtime" show="1">01:15</property>
+        <property name="savedtime" show="1">01:23</property>
     </properties>
     <newdiagrams>
         <border cols="20" colsize="60" rows="10" displaycols="true" displayrows="true" rowsize="80"/>
