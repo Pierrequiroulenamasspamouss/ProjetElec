@@ -45,8 +45,8 @@ class Machine:
     days_per_year: int = 250
     rpm: Optional[int] = None
     notes: str = ""
-
     def __post_init__(self):
+        # IA ici pour les erreurs 
         if self.power_nominal is None and self.power_mechanical is None:
             raise ValueError(f"{self.name}: spécifier power_nominal ou power_mechanical.")
         if self.voltage is None:
@@ -152,7 +152,7 @@ class SolarSystem:
     """Modélisation de l'installation photovoltaïque."""
     name: str = "CETC Solar NES144-7-535M"
     panel_peak_power_w: float = 535.0  # Wc par panneau
-    panel_surface_m2: float = 2.58     # Surface unitaire indicative (ex: 2.279m x 1.134m)
+    panel_surface_m2: float = 2.58     # Surface unitaire indicative (trouvé dans datasheet) (TODO : A VERIF)
     annual_sun_hours: float = 1000.0   # Heures équivalentes plein soleil en Belgique (h/an)
     target_production_share: float = 1/3  # Objectif 1/3 de la consommation totale annuelle
 
@@ -190,7 +190,7 @@ cafetiere = Machine(
     power_type="mono",
     daily_runtime_hours=(40.0 * 2.0) / 60.0,  # 40 cafés de 2 min = 1.333 h
     standby_power=1.0,
-    notes="AJUSTER AVEC DES VRAIES MESURES. 40 cafés/jour, 1W en veille 24h."
+    notes="AJUSTER AVEC DES VRAIES MESURES. 40 cafés/jour, 1W conso en veille"
 )
 
 bouilloire = Machine(
@@ -209,7 +209,7 @@ micro_ondes = Machine(
     power_type="mono",
     cos_phi=0.95,  # gros transfo dedans donc probablement pas 1. 
     daily_runtime_hours=10.0 / 60.0,  # 10 min = 0.167 h
-    notes="AJUSTER AVEC DES VRAIES MESURES. 10 minutes par jour"
+    notes="AJUSTER AVEC DES VRAIES MESURES. 10 minutes par jour. ajouter conso passive ? "
 )
 
 taque_electrique = Machine(
@@ -219,7 +219,7 @@ taque_electrique = Machine(
     power_type="mono",
     daily_runtime_hours=80.0 / 60.0,  # 80 min = 1.333 h
     standby_power=1.5,  # trouvé sur google
-    notes="80 minutes par jour"
+    notes="80 minutes par jour. Conso passive discutable"
 )
 
 boiler_sous_evier = Machine(
@@ -228,7 +228,7 @@ boiler_sous_evier = Machine(
     power_nominal=140.0,
     power_type="mono",
     daily_runtime_hours=1.0,  # 1h par jour pour chauffer 3L
-    standby_power= 5,
+    standby_power= 5, # 5 W conso passive car petit boiler
     notes="Chauffe de 3L d'eau par jour."
 )
 
@@ -240,7 +240,7 @@ tubes_led = Machine(
     power_type="mono",
     cos_phi=0.95,  # source : internet
     daily_runtime_hours=8.0,
-    notes="80 tubes LED de 15W chacun. Je doute de la conso réeelle 15W ? "
+    notes="80 tubes LED de 15W chacun. "
 )
 
 tubes_fluo_t5 = Machine(
@@ -248,13 +248,13 @@ tubes_fluo_t5 = Machine(
     category="Éclairage",
     power_nominal=70.0 * 18.0,  # 70 tubes LED T5 HF 18W = 1260W (Ledvance)
     power_type="mono",
-    cos_phi=0.90,  # Datasheet Ledvance : lambda > 0.90
+    cos_phi=0.90,  # Datasheet Ledvance : lambda > 0.90. TODO : Pas certain que ce soit la bonne valeur ? 
     daily_runtime_hours=8.0,
     notes="70 tubes LED T5 HF HE35 P 1449 mm 18W 865 (Ledvance)."
 )
 
 # 3. MACHINES D'ATELIER (Moteurs triphasés et monophasé)
-# Données issues des fiches constructeurs des moteurs IEC équivalents aux taux de charge réels (voir rapport.tex)
+# Données issues des fiches constructeurs des moteurs avec puissance mécanique équivalente.  
 scie_a_panneaux = Machine(
     name="Scie à panneaux",
     category="Atelier",
@@ -264,7 +264,7 @@ scie_a_panneaux = Machine(
     load_factor=0.75,
     daily_runtime_hours=1.0,
     rpm=1430,
-    notes="Holzmann FKS400VF3200 (2,9 kW utiles, lame ~4000 tr/min) - Moteur RS PRO 3 kW 4P IE3 (100L, 1430 tr/min, In=6.98A, Id/In=6.2)"
+    notes="Holzmann FKS400VF3200 (2,9 kW utiles, lame ~4000 tr/min) - Moteur RS PRO 3 kW 4P"
 )
 
 scie_radiale = Machine(
@@ -276,7 +276,7 @@ scie_radiale = Machine(
     load_factor=0.50,
     daily_runtime_hours=3.0,
     rpm=2900,
-    notes="DeWalt DW721KN, 3x400V - Moteur RS PRO 3 kW 2P IE3 (100L, 2900 tr/min, In=6.28A, Id/In=7.86)"
+    notes="DeWalt DW721KN, 3x400V - Moteur RS PRO 3 kW 2P )"
 )
 
 aspiration_centralisee = Machine(
@@ -288,7 +288,7 @@ aspiration_centralisee = Machine(
     load_factor=1.0,
     daily_runtime_hours=90.0 / 60.0,  # 1.5 h
     rpm=2900,
-    notes="LTDA industriel, 3x400V - Moteur RS PRO 3 kW 2P IE3 (100L, 2900 tr/min, In=6.28A, Id/In=7.86)"
+    notes="LTDA industriel, 3x400V - Moteur RS PRO 3 kW 2P "
 )
 
 scie_sur_table = Machine(
@@ -300,7 +300,7 @@ scie_sur_table = Machine(
     load_factor=0.50,
     daily_runtime_hours=3.0,
     rpm=1430,
-    notes="Torros TKS316PRO 400V (2,8 kW utiles) - Moteur RS PRO 3 kW 4P IE3 (100L, 1430 tr/min, In=6.98A, Id/In=6.2)"
+    notes="Torros TKS316PRO 400V (2,8 kW utiles) - Moteur RS PRO 3 kW 4P "
 )
 
 ponceuse = Machine(
@@ -311,9 +311,9 @@ ponceuse = Machine(
     cos_phi=0.95,
     efficiency=0.70,
     load_factor=1.0,
-    daily_runtime_hours=20.0 / 60.0,  # 0.333 h
+    daily_runtime_hours=20.0 / 60.0,  # Oui je suis chiant à remettre le calcul 
     rpm=2780,
-    notes="Scantool 230V mono - Moteur Leroy-Somer LS 80 P 2P (0,75 kW, 2780 tr/min, In=4.85A, Id/In=4.2)"
+    notes="Scantool 230V mono - Moteur Leroy-Somer LS 80 P 2P "
 )
 
 scie_a_ruban = Machine(
@@ -325,7 +325,7 @@ scie_a_ruban = Machine(
     load_factor=0.75,
     daily_runtime_hours=3.0,
     rpm=1445,
-    notes="Holzmann HBS470PROFI_400V (1,5 kW S1 / 2,1 kW S6) - Moteur RS PRO 1,5 kW 4P IE3 (90L, 1445 tr/min, In=3.58A, Id/In=8.02)"
+    notes="Holzmann HBS470PROFI_400V (1,5 kW S1 / 2,1 kW S6) - Moteur RS PRO 1,5 kW 4P "
 )
 
 # 4. VÉHICULES ÉLECTRIQUES ET SOLAIRE

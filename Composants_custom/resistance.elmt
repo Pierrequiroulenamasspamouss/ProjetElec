@@ -1,0 +1,38 @@
+<definition type="element" link_type="simple" hotspot_x="15" hotspot_y="32" width="30" height="70" version="0.100.0">
+    <uuid uuid="{6fe956b4-f5fd-4cf9-91ed-928d56ca3018}"/>
+    <names>
+        <name lang="ar">مُقاومة</name>
+        <name lang="ca">Resistència</name>
+        <name lang="cs">Odpor</name>
+        <name lang="de">Widerstand</name>
+        <name lang="el">Αντίσταση</name>
+        <name lang="en">Resistor</name>
+        <name lang="es">Resistencia</name>
+        <name lang="fr">Résistance</name>
+        <name lang="it">Resistore</name>
+        <name lang="nl">Weerstand</name>
+        <name lang="pl">Rezystor</name>
+        <name lang="pt">Resistência</name>
+        <name lang="ru">Резистор</name>
+    </names>
+    <elementInformations/>
+    <informations>EN 60617: 04-01-01</informations>
+    <description>
+        <line end1="none" end2="none" y1="-6" antialias="false" y2="-2" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-9" length1="1.5" x2="9" length2="1.5"/>
+        <line end1="none" end2="none" y1="4" antialias="false" y2="8" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-9" length1="1.5" x2="9" length2="1.5"/>
+        <line end1="none" end2="none" y1="4" antialias="false" y2="-2" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-9" length1="1.5" x2="9" length2="1.5"/>
+        <line end1="none" end2="none" y1="14" antialias="false" y2="8" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-9" length1="1.5" x2="9" length2="1.5"/>
+        <line end1="none" end2="none" y1="20" antialias="false" y2="18" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="0" length1="1.5" x2="9" length2="1.5"/>
+        <line end1="none" end2="none" y1="14" antialias="false" y2="18" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-9" length1="1.5" x2="9" length2="1.5"/>
+        <dynamic_text frame="false" Halignment="AlignLeft" x="-2" y="-10" z="7" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{570cd854-578d-4c4b-bd2a-3498353e46b6}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+            <text></text>
+            <info_name>label</info_name>
+        </dynamic_text>
+        <line end1="none" end2="none" y1="-15" antialias="false" y2="-12" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="0" length1="1.5" x2="9" length2="1.5"/>
+        <line end1="none" end2="none" y1="-6" antialias="false" y2="-12" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-9" length1="1.5" x2="9" length2="1.5"/>
+        <line end1="none" end2="none" y1="20" antialias="false" y2="26" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="0" length1="1.5" x2="0" length2="1.5"/>
+        <line end1="none" end2="none" y1="-21" antialias="false" y2="-15" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="0" length1="1.5" x2="0" length2="1.5"/>
+        <terminal type="Generic" x="0" y="30" name="A2" uuid="{09a3060b-a0fd-41ad-b605-f5c0ae63901e}" orientation="s"/>
+        <terminal type="Generic" x="0" y="-25" name="A1" uuid="{4410c57c-3796-4696-b63b-d8d5a0c9b788}" orientation="n"/>
+    </description>
+</definition>

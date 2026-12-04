@@ -126,7 +126,7 @@ Avec une consommation spécifique de 120\,Wh/km (soit 12\,kWh/100\,km) :
 \begin{equation}
     E_{\text{VE, an}} = 60\,000 \times 120 = \ValEVeAnWh\,\text{Wh/an} = \textbf{\ValEVeAnKWh\,kWh/an}
 \end{equation}
-Rapporté aux 250 jours ouvrés de la menuiserie, cela équivaut à un appel d'énergie journalier d'environ \textbf{\ValEVeDayWh\,Wh/jour} (\ValEVeDayKWh\,kWh/jour), assuré par des bornes triphasées 11\,kW.
+Rapporté aux 250 jours ouvrés de la menuiserie, cela équivaut à un appel d'énergie journalier d'environ \textbf{\ValEVeDayWh\,Wh/jour} (\ValEVeDayKWh\,kWh/jour), assuré par une borne triphasée 11\,kW de type \textbf{MENNEKES AMTRON Compact 2.0 11 C2} ($3 \times 400\,\text{V}$, $I_n = 16\,\text{A}$, calibre maximal amont $20\,\text{A}$, détection intégrée de courant résiduel DC $> 6\,\text{mA}$).
 
 \section{Consommation Totale Annuelle}
 Le bilan énergétique total regroupe l'ensemble des postes de dépense énergétique :
@@ -157,13 +157,46 @@ La puissance totale installée s'élève à $\ValPInstalledKW$\,kW ($\ValSInstal
     \item Puissance apparente totale : \textbf{\ValSSouscriteKVA\,kVA}.
     \item Courant nominal requis : \textbf{\ValISouscritA\,A}.
 \end{itemize}
-Un raccordement basse tension triphasé $3 \times 400\,\text{V} + \text{N}$ protégé par un disjoncteur général adapté est préconisé auprès du gestionnaire de réseau de distribution (GRD).
+Un raccordement basse tension triphasé $3 \times 400\,\text{V} + \text{N}$ protégé par un disjoncteur général adapté est préconisé auprès du gestionnaire de réseau de distribution (GRD, ex. RESA ou ORES). En comparaison avec une installation résidentielle standard (généralement raccordée en monophasé $230\,\text{V}$ / $40\,\text{A}$ soit $9{,}2\,\text{kVA}$, ou en triphasé $3 \times 400\,\text{V}$ / $16$ à $25\,\text{A}$ soit $10$ à $17\,\text{kVA}$, pour une consommation annuelle moyenne d'environ $3\,500$ à $4\,500\,\text{kWh/an}$), la menuiserie requiert une puissance souscrite environ 2 à 3 fois supérieure ($\ValSSouscriteKVA\,\text{kVA}$ avant compensation, $\ValSApresCompKVA\,\text{kVA}$ après compensation) et consomme près de 4 à 5 fois plus d'énergie annuelle (\ValETotalAnMWh\,MWh/an), ce qui reste cohérent pour un atelier artisanal équipé de machines triphasées et d'une borne VE 11\,kW (photos comparatives de l'installation domestique à insérer en annexe).
 
 Plusieurs aspects pratiques complémentaires doivent être soulignés pour ce dimensionnement :
 \begin{itemize}
     \item \textbf{Profil journalier vs nocturne} : la consommation électrique est fortement concentrée en journée pendant les heures d'ouverture de l'atelier, notamment si les véhicules utilitaires arrivent le matin et repartent le soir. La consommation nocturne se limite alors aux faibles puissances de veille (maintien du boiler, veilles résiduelles).
-    \item \textbf{Courants de démarrage des moteurs} : lors de la mise sous tension directe d'un moteur asynchrone, un pic de courant transitoire important est appelé pour magnétiser le circuit et vaincre l'inertie mécanique (les datasheets indiquent un rapport $I_d / I_n$ compris entre $4{,}2$ pour la ponceuse monophasée et $6{,}2$ à $8{,}02$ pour les moteurs triphasés IE3). Les disjoncteurs divisionnaires des machines et le disjoncteur général devront donc présenter une courbe de déclenchement adaptée (type courbe~D ou disjoncteurs moteurs) afin d'encaisser ces pointes de démarrage sans déclenchement intempestif.
-    \item \textbf{Marge de déséquilibre monophasé} : bien que l'éclairage soit réparti de façon équilibrée, les autres appareils monophasés (cuisine, ponceuse) peuvent solliciter légèrement plus une phase que les autres, ce qui justifie de conserver une marge de sécurité sur le calibre souscrit.
+    \item \textbf{Hypothèse sur le courant de démarrage} : conformément aux consignes du projet, le dimensionnement des disjoncteurs et du raccordement est effectué sur base du courant nominal $I$ en fonctionnement établi (sans surdimensionnement pour les pics transitoires de démarrage).
+    \item \textbf{Équilibrage des charges monophasées} : afin de limiter le déséquilibre entre phases sur le réseau $3 \times 400\,\text{V} + \text{N}$, les récepteurs monophasés sont répartis de manière équilibrée sur les trois phases : l'éclairage est divisé en trois circuits égaux ($L_1$, $L_2$, $L_3$ en étoile), les trois circuits de prises de 20\,A sont respectivement raccordés sur $L_1$, $L_2$ et $L_3$, la taque électrique est sur $L_1$, tandis que la ponceuse à bande et le boiler sous évier sont raccordés sur $L_2$. Une légère marge de sécurité reste conservée sur le calibre souscrit.
+\end{itemize}
+
+\subsection{Compensation de la puissance réactive (Batterie de condensateurs)}
+Avant compensation, l'installation complète présente un facteur de puissance $\cos\varphi_{\text{avant}} = \ValCosPhiAvant$ pour une puissance réactive totale appelée de $Q_{\text{avant}} = \ValQAvantKVar\,\text{kvar}$. Afin d'atteindre l'objectif fixé de $\cos\varphi_{\text{cible}} = 0{,}95$ (soit $Q_{\text{après}} = P_{\text{tot}} \cdot \tan(\arccos(0{,}95)) = \ValQApresKVar\,\text{kvar}$) et d'éviter les pénalités du GRD, la puissance réactive à compenser vaut :
+\begin{equation}
+    Q_c = Q_{\text{avant}} - Q_{\text{après}} = \ValQCompKVar\,\text{kvar}
+\end{equation}
+Deux modes de couplage triphasé équilibré sont possibles à $f = 50\,\text{Hz}$ ($\omega = 2\pi f$) :
+\begin{itemize}
+    \item \textbf{Couplage en triangle ($\Delta$)} entre phases ($L_1\text{–}L_2$, $L_2\text{–}L_3$, $L_3\text{–}L_1$ sous $U = 400\,\text{V}$) :
+    \begin{equation}
+        C_{\Delta} = \frac{Q_c}{3 \cdot \omega \cdot U^2} = \ValCapDeltaUF\,\mu\text{F par branche}
+    \end{equation}
+    \item \textbf{Couplage en étoile ($Y$)} entre phase et neutre ($L_1\text{–}N$, $L_2\text{–}N$, $L_3\text{–}N$ sous $V = 230\,\text{V}$) :
+    \begin{equation}
+        C_{Y} = \frac{Q_c}{3 \cdot \omega \cdot V^2} = \ValCapStarUF\,\mu\text{F par branche}
+    \end{equation}
+\end{itemize}
+Le couplage en \textbf{triangle ($\Delta$)} est retenu car il nécessite une capacité trois fois moindre par condensateur pour fournir la même puissance réactive. Après compensation, la puissance apparente totale appelée est réduite à $\mathbf{\ValSApresCompKVA\,\text{kVA}}$ et le courant de ligne à $\mathbf{\ValIApresCompA\,\text{A}}$.
+
+\subsection{Choix des composants pour les plans électriques (RGIE)}
+Les schémas unifilaires et le plan d'implantation réalisés sous QElectroTech respectent les prescriptions du RGIE avec les composants suivants :
+\begin{itemize}
+    \item \textbf{Comptage et tête de tableau} : compteur triphasé en tête d'installation, disjoncteur général $Q_0$ tétrapolaire (\textbf{4P 63\,A}) adapté au courant maximal de $\ValISouscritA\,\text{A}$, suivi d'un interrupteur différentiel général $ID_1$ (\textbf{4P 63\,A -- 300\,mA Type A}) et d'une prise de terre ($< 30\,\Omega$) reliée à la barrette de terre du TGBT.
+    \item \textbf{Protections différentielles 30\,mA} : un interrupteur différentiel $ID_2$ (\textbf{4P 40\,A -- 30\,mA Type A}) protège les circuits de prises, la taque électrique et le boiler (pièce d'eau) ; un interrupteur différentiel $ID_3$ (\textbf{4P 40\,A -- 30\,mA Type B}) protège spécifiquement la borne de recharge VE.
+    \item \textbf{Disjoncteurs divisionnaires et câbles} :
+    \begin{itemize}
+        \item Machines d'atelier triphasées ($Q_1$ à $Q_5$) : disjoncteurs \textbf{4P 16\,A}, câbles \textbf{5G2,5\,mm$^2$} ; ponceuse monophasée ($Q_6$) : \textbf{2P 16\,A (L2-N)}, câble \textbf{3G2,5\,mm$^2$}.
+        \item Éclairage ($Q_7$ à $Q_9$) : disjoncteurs \textbf{2P 16\,A} répartis sur $L_1$, $L_2$ et $L_3$, commandés par des interrupteurs unipolaires dédiés, câbles \textbf{3G1,5\,mm$^2$}.
+        \item Prises avec terre ($Q_{12}$ à $Q_{14}$) : 20 socles répartis en 3 circuits de maximum 8 prises ($8 + 8 + 4$), disjoncteurs \textbf{2P 20\,A} sur $L_1$, $L_2$ et $L_3$, câbles \textbf{3G2,5\,mm$^2$}.
+        \item Cuisine dédiée : taque électrique ($Q_{15}$, \textbf{2P 20\,A}, $L_1$-N) et boiler ($Q_{16}$, \textbf{2P 16\,A}, $L_2$-N), câbles \textbf{3G2,5\,mm$^2$}.
+        \item Gradins de condensateurs ($Q_{10}$) : \textbf{4P 25\,A}, câble \textbf{5G4\,mm$^2$}. Installation photovoltaïque ($Q_{11}$) : \textbf{4P 16\,A}, câble \textbf{5G2,5\,mm$^2$}. Borne VE 11\,kW ($Q_{17}$) : \textbf{4P 20\,A}, câble \textbf{5G4\,mm$^2$}.
+    \end{itemize}
 \end{itemize}
 
 \section{Installation Photovoltaïque}
@@ -175,13 +208,27 @@ La puissance d'un panneau photovoltaïque s'exprime en \textbf{kilowatt-crête (
 \begin{equation}
     P_{\text{crête, requise}} = \frac{\ValSolarTargetKWh}{1000} = \ValSolarRequiredKWc\,\text{kWc} \quad (\ValSolarRequiredWc\,\text{Wc})
 \end{equation}
-Nous avons sélectionné les modules monocristallins \textbf{CETC Solar NES144-7-535M} délivrant $535\,\text{Wc}$ par panneau.
+Nous avons sélectionné les modules  \textbf{CETC Solar NES144-7-535M} délivrant $535\,\text{Wc}$ par panneau.
 \begin{itemize}
     \item \textbf{Nombre de panneaux requis} : $\lceil \frac{\ValSolarRequiredWc}{535} \rceil = \textbf{\ValSolarPanelCount\text{ panneaux}}$.
     \item \textbf{Puissance crête installée} : $\ValSolarPanelCount \times 535 = \textbf{\ValSolarActualKWc\,kWc}$ (\ValSolarActualPeakW\,Wc).
     \item \textbf{Production annuelle attendue} : environ \textbf{\ValSolarActualProdKWh\,kWh/an} (soit \ValSolarActualShare\,\% de la consommation totale).
     \item \textbf{Surface de toiture nécessaire} : environ \textbf{\ValSolarSurfaceMdeux\,m$^2$} (sur base de $2{,}58\,\text{m}^2$ par module).
 \end{itemize}
+\noindent
+À titre de comparaison avec les fiches fournies (\emph{Belga Solar Performance 450\,Wc}, $1{,}99\,\text{m}^2$ par panneau), il faudrait 15 modules ($6{,}75\,\text{kWc}$, $29{,}8\,\text{m}^2$).
+
+\subsection{Onduleur, pertes et autoconsommation (directe vs indirecte)}
+Les panneaux photovoltaïques produisant du courant continu (DC), un \textbf{onduleur triphasé} d'environ $6\,\text{kVA}$ (raccordé sur le départ $Q_{11}$ du TGBT) est indispensable pour convertir l'énergie en courant alternatif $3 \times 400\,\text{V} + \text{N}$ synchronisé sur le réseau 50\,Hz. Cet onduleur introduit des pertes de conversion (rendement européen typique $\eta_{\text{ond}} \approx 97\,\%$, soit environ $3\,\%$ de pertes), auxquelles s'ajoutent les pertes ohmiques dans les câbles DC/AC.
+
+Par ailleurs, la production solaire étant concentrée en journée, elle coïncide directement avec les heures d'ouverture de la menuiserie (machines d'atelier, éclairage et recharge de la camionnette électrique) : une grande part de l'électricité produite est donc \textbf{consommée directement} sur place (autoconsommation), réduisant l'appel au réseau. Le surplus produit lors des périodes creuses (week-ends ou pauses) est injecté sur le réseau (\textbf{consommation indirecte} / injection).
+
+\section{Tableau rassemblant la totalité des données calculées. }
+
+\centering
+
+
+
 
 \section{Analyse du Signal de Courant Réel (Annexe 3 - Groupe 25)}
 Un enregistrement du courant d'alimentation de la menuiserie a été fourni dans l'Annexe 3 (fichier \texttt{CurrentValues.txt}). Le signal a été échantillonné sur plus de deux périodes du réseau 50\,Hz (423 points de mesure, avec un pas d'échantillonnage de $\Delta t = 0{,}1$\,ms).
@@ -198,6 +245,7 @@ La figure~\ref{fig:courant} présente la forme d'onde tracée via le script \tex
 \caption{Relevé temporel du courant déformé absorbé à la menuiserie (Groupe 25).}
 \label{fig:courant}
 \end{figure}
+
 
 \noindent
 L'analyse statistique directe du signal mesuré donne :

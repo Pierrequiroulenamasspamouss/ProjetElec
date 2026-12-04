@@ -55,12 +55,22 @@ Il faut donc prendre les valeurs de rendement et cos(phi) correspondant au vrai 
 - Profil jour / nuit : La consommation est maximale en journée pendant les heures de travail (atelier + éclairage + cuisine + bornes si les voitures arrivent le matin et repartent le soir), 
 et quasi nulle la nuit (juste les petites veilles comme le boiler).
 
-- Courants de démarrage : Les moteurs triphasés prennent un gros pic de courant au démarrage.
- Il faut donc choisir des disjoncteurs adaptés (courbe D ou disjoncteurs moteurs) pour ne pas que ça saute à chaque fois qu'on démarre une machine.
+- Répartition des charges monophasées et équilibrage : En plus de l'éclairage réparti en étoile sur L1, L2 et L3, on répartit les appareils monophasés (taque sur L1, ponceuse et boiler sur L2, prises cuisine/pause sur L3) et les circuits de prises (L sur L1, M sur L2, N sur L3) de façon équilibrée sur les 3 phases pour limiter le déséquilibre de courant.
+
+- Courants de démarrage : Conformément aux consignes du projet, on ne dimensionne pas les protections et le raccordement pour les pics de courant de démarrage (5I à 8I), on considère que les machines démarrent avec leur courant nominal I.
+
+- Compensation de puissance réactive (condensateurs) : Pour remonter le facteur de puissance global jusqu'à cos(phi) = 0,95 et éviter les pénalités de réactif, on installe une batterie de condensateurs triphasée. On compare le couplage en triangle (condensateurs entre L1-L2, L2-L3, L3-L1 sous 400 V) et en étoile (entre L1-N, L2-N, L3-N sous 230 V) : le couplage en triangle nécessite une capacité 3 fois plus faible par branche pour fournir la même puissance réactive Qc.
+--> PAS NECESSAIRE D'EN PARLER
+
 
 - Simultanéité : Additionner toutes les machines et la borne VE en même temps donne le pire cas. 
 Comme on n'a pas de batterie tampon pour absorber les pics, il faut que le raccordement tienne la puissance max appelée. 
 Peut être les panneaux solaires peuvent apporter le restant, mais j'ai des doutes sur la "fiablité" de la méthode. Attendre le soleil pour démarrer des machines, bof bof... 
+
+- Calcul des condensateurs de l'installation. Relever le cos(phi) et redonner un tableau des consommations avec cos(phi) relevé par les condensateurs calculés. 
+
+- Discuter des différents câbles qu'on a utilisé dans le plan. parler de l'interrupteur va-et-vient pour les portes, ainsi que les doutes concernant la capacité à encaisser 800W d'éclairage d'interrupteurs basiques
+
 
 
 --- PHOTOVOLTAÏQUE ET COURANT DÉFORMÉ ---
@@ -68,6 +78,18 @@ Peut être les panneaux solaires peuvent apporter le restant, mais j'ai des dout
 - Kilowatt-crête (kWc) : Les panneaux sont donnés en Wc / kWc, c'est-à-dire la puissance maximale qu'ils peuvent produire dans les conditions standard de test (STC) de la datasheet. En Belgique, on compte environ 1000 kWh/kWc/an pour estimer la production annuelle et viser 1/3 de la consommation totale.
 
 - Courant déformé (Annexe 3) : Le signal mesuré n'est pas une sinusoïde pure à cause des charges non-linéaires (variateurs, onduleurs, redresseurs, éclairage électronique). La suite du projet consistera à faire la transformée de Fourier pour voir les harmoniques et dimensionner un filtre.
+
+- Onduleur et pertes liées à l'onduleur. 
+- Consommation directe et indirecte de l'électricité générée par l'installation électrique. 
+
+[Insérer ici tableau regroupant toutes les consommations électriques de toute l'installation]
+[insérer ici aussi un diagramme de répartition en % des différents types de postes (4-5 postes sont suffisants).]
+
+
+--- DIMENSIONNEMENT ---
+On a toutes les valeurs qu'on a calculé plus tôt quant il s'agit de la consommation de chacune des parties. On peut sommer, discuter ici de ce que je disais
+plus haut sur le raccordement réseau. Aller regarder sur un site de distributeur d'électricité et voir si les données sont cohérentes, et faire un parallèle avec par exemple 
+la conso d'une maison, avec des photos de ce qu'on a chez nous comme installation
 
 --- FOURIER ---
 
@@ -77,12 +99,35 @@ Je suis pas certain de comment aborder le problème. Je pense que ce qui serait 
 Ensuite on voit quelles sont les fréquences dominantes et lesquelles sont indésirables. Je suppose que le but serait d'avoir un signal propre à la fin
 - Etape 1 : Convertir le csv des valeurs en fonction discrète.
 - Etape 2 : Fourier sur valeurs discrètes.
-- Etape 3 : Mettre en évidence les harmoniques.
+- Etape 3 : Mettre en évidence les harmoniques avec graphiques.
 - Etape 4 : Calculs de correction des harmoniques.
 - Etape 5 : Présentation des données. Hypothèses sur comment filtrer ces harmoniques (condensateurs ?)
 - Etape 6 : Profit
 
 
+--- USAGE DE L'IA ---
+
+J'ai utilisé l'IA pour : 
+- Correction de typos
+- Débogage du code et correction d'erreurs en python
+- Mise en page du rapport, lorsqu'il s'agissait de remettre de façon propre les informations que j'ai mis dans mes brouillons
+- Mise en page des données générées par le code python
+- Avis sur les formulations utilisées pour le rapport
+- Questions générales sur le fonctionnement de Qelectrotech
+- Questions de mise en plan de certains aspects du plan. (ex : où faut-il mettre les dimensions des câbles)
+
+--- Travail individuel ---
+Pierre : 
+- code python de main.py et data.py
+- rapport
+- recherche de datasheets
+- Reformulation du problème sous forme mathématique et 
+- Plan qelectrotech
+- Recherche des bonnes dimensions de câble
+
+Vincent : 
+Gauthier : 
+
+
 --- QUESTIONS ---
-- Pour fourier, doit-on dans le rapport mettre la rédaction calculatoire de la méthode de fourier discrète ? 
-- 
+- Pour fourier, doit-on dans le rapport mettre la rédaction calculatoire de la méthode de fourier discrète ?  --> PAS BESOIN. 

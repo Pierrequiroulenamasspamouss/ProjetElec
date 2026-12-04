@@ -1,6 +1,13 @@
 - Plan de l'installation sur Qelectrotech
 
-Datasheet + données de machines: (GOAThier)
 - Mesures précises de cos phi et autres
 - vérification des données inscrites pour chacune des machines ( ex : le cos phi, etc... )
 - vérification que ce qui est fait est bien ce qu'on nous demande
+- Tableaux comme demandé
+- Fourier
+- Refaire parties du rapport
+- prendre photos de l'installation électrique à domicile chez l'un d'entre nous.
+- Verif les conso passives dans data.py
+- Modifier votre participation individuelle dans brouillon.txt.
+- Faire une annexe au rapport pour parler de trucs intéressants qu'on a trouvé qui ne sont pas pertinents dans le dossier (ex : courant de démarrage)
+

@@ -6,7 +6,7 @@ from data import *
 from fourier import *
 
 def compute_all_results():
-    """Effectue l'ensemble des calculs de bilan de puissance et d'énergie."""
+    """Calcule l'ensemble des calculs de bilan de puissance et d'énergie."""
     # Energie cuisine 
     cuisine_e_day = sum(m.daily_energy_active_wh for m in CUISINE_MACHINES)
     cuisine_e_year = sum(m.annual_energy_active_kwh for m in CUISINE_MACHINES)
@@ -53,7 +53,25 @@ def compute_all_results():
     s_souscrite_kva = total_s_all / 1000.0
     i_souscrit_a = current_tri_max
 
-    # 3. Dimensionnement Panneaux Solaires
+
+    # --- COSPHI ---
+
+    # Compensation de puissance réactive (objectif cos phi = 0.95)
+    cos_phi_before = (total_p_abs_all / total_s_all) if total_s_all > 0 else 1.0
+    target_cos_phi = 0.95
+    q_target_var = total_p_abs_all * math.tan(math.acos(target_cos_phi))
+    q_comp_var = max(0.0, total_q_all - q_target_var)
+    omega = 2.0 * math.pi * 50.0
+    # Triangle (entre L1-L2, L2-L3, L3-L1 sous U = 400 V) et Etoile (entre L1-N, L2-N, L3-N sous V = 230 V)
+    cap_delta_uf = (q_comp_var / (3.0 * omega * (400.0 ** 2))) * 1e6
+    cap_star_uf = (q_comp_var / (3.0 * omega * (230.0 ** 2))) * 1e6
+    s_after_comp_va = math.sqrt(total_p_abs_all**2 + q_target_var**2)
+    i_after_comp_a = s_after_comp_va / (math.sqrt(3.0) * 400.0)
+
+
+
+    #  --- SOLAIRE ET DIMENSIONNEMENT PANNEAUX ---
+
     target_solar_kwh = total_annual_kwh * solar_system.target_production_share
     required_peak_power_w = (target_solar_kwh * 1000.0) / solar_system.annual_sun_hours
     panel_count = math.ceil(required_peak_power_w / solar_system.panel_peak_power_w)
@@ -84,6 +102,13 @@ def compute_all_results():
         "current_tri_max": current_tri_max,
         "s_souscrite_kva": s_souscrite_kva,
         "i_souscrit_a": i_souscrit_a,
+        "cos_phi_before": cos_phi_before,
+        "q_target_var": q_target_var,
+        "q_comp_var": q_comp_var,
+        "cap_delta_uf": cap_delta_uf,
+        "cap_star_uf": cap_star_uf,
+        "s_after_comp_va": s_after_comp_va,
+        "i_after_comp_a": i_after_comp_a,
         "target_solar_kwh": target_solar_kwh,
         "required_peak_power_w": required_peak_power_w,
         "panel_count": panel_count,
@@ -188,6 +213,16 @@ def generate_latex_results_file(res: dict, cur: dict):
         f.write(f"\\newcommand{{\\ValIMaxTotalA}}{{{res['current_tri_max']:.1f}}}\n")
         f.write(f"\\newcommand{{\\ValSSouscriteKVA}}{{{res['s_souscrite_kva']:.1f}}}\n")
         f.write(f"\\newcommand{{\\ValISouscritA}}{{{res['i_souscrit_a']:.1f}}}\n\n")
+
+        f.write("% --- Compensation Réactive (Condensateurs) ---\n")
+        f.write(f"\\newcommand{{\\ValCosPhiAvant}}{{{res['cos_phi_before']:.2f}}}\n")
+        f.write(f"\\newcommand{{\\ValQAvantKVar}}{{{res['total_q_all'] / 1000.0:.2f}}}\n")
+        f.write(f"\\newcommand{{\\ValQApresKVar}}{{{res['q_target_var'] / 1000.0:.2f}}}\n")
+        f.write(f"\\newcommand{{\\ValQCompKVar}}{{{res['q_comp_var'] / 1000.0:.2f}}}\n")
+        f.write(f"\\newcommand{{\\ValCapDeltaUF}}{{{res['cap_delta_uf']:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValCapStarUF}}{{{res['cap_star_uf']:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValSApresCompKVA}}{{{res['s_after_comp_va'] / 1000.0:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValIApresCompA}}{{{res['i_after_comp_a']:.1f}}}\n\n")
 
         f.write("% --- Photovoltaïque ---\n")
         solar_share = (res['actual_solar_production_kwh'] / tot_an * 100.0) if tot_an > 0 else 0.0
