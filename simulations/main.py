@@ -53,23 +53,6 @@ def compute_all_results():
     s_souscrite_kva = total_s_all / 1000.0
     i_souscrit_a = current_tri_max
 
-
-    # --- COSPHI ---
-
-    # Compensation de puissance réactive (objectif cos phi = 0.95)
-    cos_phi_before = (total_p_abs_all / total_s_all) if total_s_all > 0 else 1.0
-    target_cos_phi = 0.95
-    q_target_var = total_p_abs_all * math.tan(math.acos(target_cos_phi))
-    q_comp_var = max(0.0, total_q_all - q_target_var)
-    omega = 2.0 * math.pi * 50.0
-    # Triangle (entre L1-L2, L2-L3, L3-L1 sous U = 400 V) et Etoile (entre L1-N, L2-N, L3-N sous V = 230 V)
-    cap_delta_uf = (q_comp_var / (3.0 * omega * (400.0 ** 2))) * 1e6
-    cap_star_uf = (q_comp_var / (3.0 * omega * (230.0 ** 2))) * 1e6
-    s_after_comp_va = math.sqrt(total_p_abs_all**2 + q_target_var**2)
-    i_after_comp_a = s_after_comp_va / (math.sqrt(3.0) * 400.0)
-
-
-
     #  --- SOLAIRE ET DIMENSIONNEMENT PANNEAUX ---
 
     target_solar_kwh = total_annual_kwh * solar_system.target_production_share
@@ -78,6 +61,18 @@ def compute_all_results():
     actual_solar_peak_power_w = panel_count * solar_system.panel_peak_power_w
     actual_solar_production_kwh = (actual_solar_peak_power_w * solar_system.annual_sun_hours) / 1000.0
     solar_surface_m2 = panel_count * solar_system.panel_surface_m2
+
+    # Calcul avec cos phi modifié a 0,95
+    atelier_qc = atelier_q - atelier_p_abs * math.tan(math.acos(cos_phi_cible))
+    c_atelier = atelier_qc/(3*2*math.pi* frequence * U_reseau**2)
+
+    total_q_comp = total_q_all - atelier_qc
+    total_s_comp = math.sqrt(total_p_abs_all**2 + total_q_comp**2)
+    current_comp = total_s_comp / (math.sqrt(3) * U_reseau)
+
+    #calcul du Z equivalent de toutes les impédanceces triphasées en parralele
+    tri_atelier = [m for m in ATELIER_MACHINES if m.power_type == "tri"]
+    z_eq_atelier = 1/sum(1/m.z_complex for m in tri_atelier)
 
     return {
         "cuisine_e_day": cuisine_e_day,
@@ -102,19 +97,21 @@ def compute_all_results():
         "current_tri_max": current_tri_max,
         "s_souscrite_kva": s_souscrite_kva,
         "i_souscrit_a": i_souscrit_a,
-        "cos_phi_before": cos_phi_before,
-        "q_target_var": q_target_var,
-        "q_comp_var": q_comp_var,
-        "cap_delta_uf": cap_delta_uf,
-        "cap_star_uf": cap_star_uf,
-        "s_after_comp_va": s_after_comp_va,
-        "i_after_comp_a": i_after_comp_a,
         "target_solar_kwh": target_solar_kwh,
         "required_peak_power_w": required_peak_power_w,
         "panel_count": panel_count,
         "actual_solar_peak_power_w": actual_solar_peak_power_w,
         "actual_solar_production_kwh": actual_solar_production_kwh,
         "solar_surface_m2": solar_surface_m2,
+
+        "atelier_qc" : atelier_qc,
+        "c_atelier" : c_atelier,
+        "total_s_comp" : total_s_comp,
+        "total_q_comp" : total_q_comp,
+        "current_comp" : current_comp,
+
+        "z_eq_atelier": z_eq_atelier,
+
     }
 
 
@@ -214,15 +211,18 @@ def generate_latex_results_file(res: dict, cur: dict):
         f.write(f"\\newcommand{{\\ValSSouscriteKVA}}{{{res['s_souscrite_kva']:.1f}}}\n")
         f.write(f"\\newcommand{{\\ValISouscritA}}{{{res['i_souscrit_a']:.1f}}}\n\n")
 
-        f.write("% --- Compensation Réactive (Condensateurs) ---\n")
-        f.write(f"\\newcommand{{\\ValCosPhiAvant}}{{{res['cos_phi_before']:.2f}}}\n")
+        f.write("% --- Compensation Réactive (Condensateurs - calcul Gauthier) ---\n")
+        cos_phi_avant = (res['total_p_abs_all'] / res['total_s_all']) if res['total_s_all'] > 0 else 1.0
+        cap_delta_uf = res['c_atelier'] * 1e6
+        cap_star_uf = cap_delta_uf * 3.0
+        f.write(f"\\newcommand{{\\ValCosPhiAvant}}{{{cos_phi_avant:.2f}}}\n")
         f.write(f"\\newcommand{{\\ValQAvantKVar}}{{{res['total_q_all'] / 1000.0:.2f}}}\n")
-        f.write(f"\\newcommand{{\\ValQApresKVar}}{{{res['q_target_var'] / 1000.0:.2f}}}\n")
-        f.write(f"\\newcommand{{\\ValQCompKVar}}{{{res['q_comp_var'] / 1000.0:.2f}}}\n")
-        f.write(f"\\newcommand{{\\ValCapDeltaUF}}{{{res['cap_delta_uf']:.1f}}}\n")
-        f.write(f"\\newcommand{{\\ValCapStarUF}}{{{res['cap_star_uf']:.1f}}}\n")
-        f.write(f"\\newcommand{{\\ValSApresCompKVA}}{{{res['s_after_comp_va'] / 1000.0:.1f}}}\n")
-        f.write(f"\\newcommand{{\\ValIApresCompA}}{{{res['i_after_comp_a']:.1f}}}\n\n")
+        f.write(f"\\newcommand{{\\ValQApresKVar}}{{{res['total_q_comp'] / 1000.0:.2f}}}\n")
+        f.write(f"\\newcommand{{\\ValQCompKVar}}{{{res['atelier_qc'] / 1000.0:.2f}}}\n")
+        f.write(f"\\newcommand{{\\ValCapDeltaUF}}{{{cap_delta_uf:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValCapStarUF}}{{{cap_star_uf:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValSApresCompKVA}}{{{res['total_s_comp'] / 1000.0:.1f}}}\n")
+        f.write(f"\\newcommand{{\\ValIApresCompA}}{{{res['current_comp']:.1f}}}\n\n")
 
         f.write("% --- Photovoltaïque ---\n")
         solar_share = (res['actual_solar_production_kwh'] / tot_an * 100.0) if tot_an > 0 else 0.0
@@ -259,6 +259,19 @@ def main():
     print(f"\n[OK] Fichier LaTeX généré : {SIM_DIR / 'results.tex'}")
     print(f"[OK] Graphique généré : {BASE_DIR / 'courant_deforme.png'}")
 
+
+    #test valeurs apres relevement cos phi
+    print("Qc =", results["atelier_qc"], "var")
+    print("C =", results["c_atelier"] * 1e6, "µF")
+    print("I avant =", results["current_tri_max"], "A")
+    print("I après =", results["current_comp"], "A")
+
+    # test z_equivalent
+    print("Z_eq atelier tri =", results["z_eq_atelier"])
+
+
+#    for m in ALL_MACHINES:
+#        print(f"{m.name:25s} R = {m.resistance:7.1f} Ω   X = {m.reactance:7.1f} Ω   L = {m.inductance*1000:6.1f} mH")
 
 if __name__ == "__main__":
     main()

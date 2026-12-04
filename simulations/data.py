@@ -10,6 +10,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SIM_DIR = Path(__file__).resolve().parent
 current_file = BASE_DIR / "CurrentValues.csv"
+
+#valeurs de base
+frequence = 50
+U_reseau = 400
+cos_phi_cible = 0.95
+
 @dataclass
 class Machine:
     """
@@ -99,6 +105,41 @@ class Machine:
             # I = S / V
             return self.apparent_power / self.voltage
 
+    @property
+    def phase_voltage(self) -> float:
+        """Tension vue par une impédance (V) : étoile en tri, directe en mono."""
+        if self.power_type.lower() == "tri":
+            return self.voltage / math.sqrt(3.0)
+        return self.voltage
+
+    @property
+    def impedance(self) -> float:
+        """Module de l'impédance équivalente par phase |Z| (ohms)."""
+        return self.phase_voltage / self.current
+    
+    @property
+    def resistance(self) -> float:
+        """Resistance (R) équivalente de machine"""
+        return self.impedance * self.cos_phi
+    
+    @property
+    def reactance(self) -> float:
+        """Reactance (X) équivalente de machine"""
+        return  self.impedance * math.sin(math.acos(self.cos_phi))
+    
+    @property
+    def inductance(self) -> float:
+        """Inductance (L)/Bobine  équivalente de machine"""
+        return self.reactance / (2 * math.pi * frequence)
+
+    @property
+    def z_complex(self) -> complex:
+        """Impédance complexe via Z = R + jX"""
+        return self.resistance + 1j *self.reactance # askip il faut 1j car j ne suffit pas
+
+    
+
+    
     @property
     def daily_energy_active_wh(self) -> float:
         """Énergie active consommée par jour ouvré (Wh), veille. incluse"""
