@@ -28,12 +28,13 @@ def compute_all_results():
     auxiliaires_e_year = cuisine_e_year + eclairage_e_year
 
     # Charge des voitures. 
-    ev_e_year = ev_system.annual_energy_kwh
     ev_e_day = ev_system.daily_energy_kwh * 1000.0  # Wh/jour
+    ev_e_year = ev_system.annual_energy_kwh
+
 
     # Consommation globale
-    total_annual_kwh = auxiliaires_e_year + atelier_e_year + ev_e_year
     total_daily_wh = auxiliaires_e_day + atelier_e_day + ev_e_day
+    total_annual_kwh = auxiliaires_e_year + atelier_e_year + ev_e_year
 
     # Dimensionnement raccordement (puissance appelée simultanée)
     
