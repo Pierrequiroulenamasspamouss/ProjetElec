@@ -1,11 +1,11 @@
 <project title="Plans_Elec" version="0.100.0">
     <properties>
-        <property name="saveddate" show="1">12-12-26</property>
-        <property name="saveddate-eu" show="1">12-12-2026</property>
-        <property name="saveddate-us" show="1">2026-12-12</property>
+        <property name="saveddate" show="1">13-12-26</property>
+        <property name="saveddate-eu" show="1">13-12-2026</property>
+        <property name="saveddate-us" show="1">2026-12-13</property>
         <property name="savedfilename" show="1">Plans_Elec</property>
         <property name="savedfilepath" show="1">C:/Users/Vincent/OneDrive/Documents/HELMo/Bloc 2/ELec App/Projet (groupe 25)/Github/ProjetElec/plans/Plans_Elec.qet</property>
-        <property name="savedtime" show="1">23:14</property>
+        <property name="savedtime" show="1">01:09</property>
     </properties>
     <newdiagrams>
         <border cols="17" colsize="60" rows="8" displaycols="true" displayrows="true" rowsize="80"/>
@@ -24,11 +24,144 @@
     <diagram colsize="60" indexrev="" displaycols="true" plant="" locmach="" title="Schéma Unifilaire (1/3)" rows="8" rowsize="80" height="660" filename="" order="1" date="null" author="Vincent Prick" version="0.100.0" freezeNewConductor="false" cols="17" displayAt="bottom" auto_page_num="Créer un Folio Numérotation Auto" folio="%id/%total" displayrows="true" freezeNewElement="false">
         <defaultconductor num="_" conductor_color="" type="multi" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" bicolor="false" condsize="1" numsize="7" tension_protocol="" bus="" dash-size="2" conductor_section="" vertical-alignment="AlignRight" function="" horizontal-alignment="AlignBottom" text_color="#000000" cable="" formula=""/>
         <elements>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="180" y="390" z="10" freezeLabel="false" prefix="" uuid="{48a068e3-3afa-40b0-9ea2-0edccebf92b4}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="0" orientation="0"/>
+                    <terminal x="2" y="0" id="1" orientation="3"/>
+                    <terminal x="-2" y="0" id="2" orientation="1"/>
+                    <terminal x="0" y="-2" id="3" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">B</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="3" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{20d5184f-1baf-4b53-80e1-6c64cf62d242}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>B</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="520" y="390" z="10" freezeLabel="false" prefix="" uuid="{dd989beb-f023-4703-9834-a5009ce08da4}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="4" orientation="0"/>
+                    <terminal x="2" y="0" id="5" orientation="3"/>
+                    <terminal x="-2" y="0" id="6" orientation="1"/>
+                    <terminal x="0" y="-2" id="7" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">E</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="3" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{6bc737ab-4eb3-47d4-9100-6b6c0eddfb4b}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>E</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="290" y="390" z="10" freezeLabel="false" prefix="" uuid="{cb466ca4-fd03-422f-bd54-90fcd5f30c69}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="8" orientation="0"/>
+                    <terminal x="2" y="0" id="9" orientation="3"/>
+                    <terminal x="-2" y="0" id="10" orientation="1"/>
+                    <terminal x="0" y="-2" id="11" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">C</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="3" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{b4f29a92-4b0f-4153-ba0c-2e90ff350adb}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>C</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="780" y="390" z="10" freezeLabel="false" prefix="" uuid="{e6f53360-785a-410d-89e7-1c0a4715121f}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="12" orientation="0"/>
+                    <terminal x="2" y="0" id="13" orientation="3"/>
+                    <terminal x="-2" y="0" id="14" orientation="1"/>
+                    <terminal x="0" y="-2" id="15" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">G</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="7" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{c6ae8751-f757-4dad-8420-f0a925eff9a6}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>G</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="80" y="390" z="10" freezeLabel="false" prefix="" uuid="{9a831d5e-1bd6-48ac-b806-bba12d7afe25}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="16" orientation="0"/>
+                    <terminal x="2" y="0" id="17" orientation="3"/>
+                    <terminal x="-2" y="0" id="18" orientation="1"/>
+                    <terminal x="0" y="-2" id="19" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">A</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="3" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{2891594f-c92a-4eb8-a028-7a8c752031ec}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>A</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="400" y="390" z="10" freezeLabel="false" prefix="" uuid="{fa62630f-ae05-4fd0-9e73-07bd7f25a6d0}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="20" orientation="0"/>
+                    <terminal x="2" y="0" id="21" orientation="3"/>
+                    <terminal x="-2" y="0" id="22" orientation="1"/>
+                    <terminal x="0" y="-2" id="23" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">D</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="2" y="-12.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{f743de6f-7017-4cb8-8888-f0e466a274af}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>D</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="640" y="390" z="10" freezeLabel="false" prefix="" uuid="{34cd4107-50f8-40df-be20-1ca164a1d59f}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="24" orientation="0"/>
+                    <terminal x="2" y="0" id="25" orientation="3"/>
+                    <terminal x="-2" y="0" id="26" orientation="1"/>
+                    <terminal x="0" y="-2" id="27" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">F</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="3" y="-12.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{57832619-c215-465c-8b9c-87d811f4cb46}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>F</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="180" y="410" z="10" freezeLabel="false" prefix="" uuid="{947f39ad-3e2d-4621-a245-2b8eed8ebe0d}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="0" orientation="3"/>
-                    <terminal x="16" y="-20" id="1" orientation="1"/>
-                    <terminal x="0" y="-4" id="2" orientation="2"/>
+                    <terminal x="-16" y="-20" id="28" orientation="3"/>
+                    <terminal x="16" y="-20" id="29" orientation="1"/>
+                    <terminal x="0" y="-4" id="30" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -42,9 +175,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="100" y="430" z="10" freezeLabel="false" prefix="" uuid="{6705ed80-80a6-4594-a5af-3b3d6a816650}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="3" orientation="3"/>
-                    <terminal x="16" y="-20" id="4" orientation="1"/>
-                    <terminal x="0" y="-4" id="5" orientation="2"/>
+                    <terminal x="-16" y="-20" id="31" orientation="3"/>
+                    <terminal x="16" y="-20" id="32" orientation="1"/>
+                    <terminal x="0" y="-4" id="33" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -58,57 +191,15 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="360" y="590" z="10" freezeLabel="false" prefix="" uuid="{0f71826e-2bbe-4acc-89af-7dc2f9ab5d47}" orientation="1">
                 <terminals>
-                    <terminal x="-16" y="-20" id="6" orientation="3"/>
-                    <terminal x="16" y="-20" id="7" orientation="1"/>
-                    <terminal x="0" y="-4" id="8" orientation="2"/>
+                    <terminal x="-16" y="-20" id="34" orientation="3"/>
+                    <terminal x="16" y="-20" id="35" orientation="1"/>
+                    <terminal x="0" y="-4" id="36" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
                 <dynamic_texts>
                     <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{5d2bc439-1be6-4b45-96d2-d6f19b506b98}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
                         <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_02.elmt" x="180" y="390" z="10" freezeLabel="false" prefix="" uuid="{92fa9c3c-d9b2-4d5b-8014-9bd80436ecf9}" orientation="0">
-                <terminals/>
-                <inputs/>
-                <elementInformations>
-                    <elementInformation name="label" show="1">B</elementInformation>
-                </elementInformations>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="6" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{ced6f813-fe81-4932-aad2-175e3193c33b}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text>B</text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_02.elmt" x="80" y="390" z="10" freezeLabel="false" prefix="" uuid="{b18cd490-c721-4d25-963f-eddd6136c881}" orientation="0">
-                <terminals/>
-                <inputs/>
-                <elementInformations>
-                    <elementInformation name="label" show="1">A</elementInformation>
-                </elementInformations>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="7" y="-12.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{4480cfbe-be9c-45de-9a63-14cb025bc6b2}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text>A</text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_02.elmt" x="290" y="390" z="10" freezeLabel="false" prefix="" uuid="{d7136e0a-cc6e-477d-8d39-402c4526fedb}" orientation="0">
-                <terminals/>
-                <inputs/>
-                <elementInformations>
-                    <elementInformation name="label" show="1">C</elementInformation>
-                </elementInformations>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="7" y="-10.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{5164fc23-e0a2-4538-acee-7ec599b6f1bc}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text>C</text>
                         <info_name>label</info_name>
                     </dynamic_elmt_text>
                 </dynamic_texts>
@@ -130,9 +221,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="290" y="410" z="10" freezeLabel="false" prefix="" uuid="{3bf1496e-4e80-4b3a-9dba-14d57b917030}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="9" orientation="3"/>
-                    <terminal x="16" y="-20" id="10" orientation="1"/>
-                    <terminal x="0" y="-4" id="11" orientation="2"/>
+                    <terminal x="-16" y="-20" id="37" orientation="3"/>
+                    <terminal x="16" y="-20" id="38" orientation="1"/>
+                    <terminal x="0" y="-4" id="39" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -146,8 +237,8 @@
             </element>
             <element type="embed://import/import/10_electric/11_singlepole/500_home_installation/40_meters/compteur_energie.elmt" x="160" y="530" z="10" freezeLabel="false" prefix="" uuid="{738d6230-9620-4b3c-b186-7c7945562781}" orientation="0">
                 <terminals>
-                    <terminal x="0" y="36" id="12" orientation="2"/>
-                    <terminal x="20" y="36" id="13" orientation="2"/>
+                    <terminal x="0" y="36" id="40" orientation="2"/>
+                    <terminal x="20" y="36" id="41" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <dynamic_texts>
@@ -160,9 +251,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="520" y="410" z="10" freezeLabel="false" prefix="" uuid="{c5b758b3-fdf8-42c6-851f-5bfaa100f9fb}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="14" orientation="3"/>
-                    <terminal x="16" y="-20" id="15" orientation="1"/>
-                    <terminal x="0" y="-4" id="16" orientation="2"/>
+                    <terminal x="-16" y="-20" id="42" orientation="3"/>
+                    <terminal x="16" y="-20" id="43" orientation="1"/>
+                    <terminal x="0" y="-4" id="44" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -176,9 +267,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="640" y="410" z="10" freezeLabel="false" prefix="" uuid="{d1758da1-6c36-40e8-8607-ac664eb6f249}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="17" orientation="3"/>
-                    <terminal x="16" y="-20" id="18" orientation="1"/>
-                    <terminal x="0" y="-4" id="19" orientation="2"/>
+                    <terminal x="-16" y="-20" id="45" orientation="3"/>
+                    <terminal x="16" y="-20" id="46" orientation="1"/>
+                    <terminal x="0" y="-4" id="47" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -190,39 +281,11 @@
                 </dynamic_texts>
                 <texts_groups/>
             </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_02.elmt" x="520" y="390" z="10" freezeLabel="false" prefix="" uuid="{02806a2f-6860-4a95-8473-cfb2228eedc7}" orientation="0">
-                <terminals/>
-                <inputs/>
-                <elementInformations>
-                    <elementInformation name="label" show="1">E</elementInformation>
-                </elementInformations>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="-10.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{61105149-f402-4707-b741-6dd99dfbab6c}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text>E</text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_02.elmt" x="640" y="390" z="10" freezeLabel="false" prefix="" uuid="{5b6d02eb-92f1-45e8-bea1-e741ae1c3100}" orientation="0">
-                <terminals/>
-                <inputs/>
-                <elementInformations>
-                    <elementInformation name="label" show="1">F</elementInformation>
-                </elementInformations>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="4" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{c5d2be86-346a-43c9-b50c-735c08d76a6e}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text>F</text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="780" y="410" z="10" freezeLabel="false" prefix="" uuid="{8c1c1378-8963-4ea0-a324-ec451ceb7ab4}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="20" orientation="3"/>
-                    <terminal x="16" y="-20" id="21" orientation="1"/>
-                    <terminal x="0" y="-4" id="22" orientation="2"/>
+                    <terminal x="-16" y="-20" id="48" orientation="3"/>
+                    <terminal x="16" y="-20" id="49" orientation="1"/>
+                    <terminal x="0" y="-4" id="50" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -234,25 +297,11 @@
                 </dynamic_texts>
                 <texts_groups/>
             </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_02.elmt" x="400" y="390" z="10" freezeLabel="false" prefix="" uuid="{626ffc26-9b43-4aa2-8db5-e32a69a1f3ba}" orientation="0">
-                <terminals/>
-                <inputs/>
-                <elementInformations>
-                    <elementInformation name="label" show="1">D</elementInformation>
-                </elementInformations>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="4" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{80d6cb09-3785-4f12-b4cb-397b09587b41}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text>D</text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="400" y="410" z="10" freezeLabel="false" prefix="" uuid="{4399012c-401a-4e90-a5e5-a483f5e9f8f1}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="23" orientation="3"/>
-                    <terminal x="16" y="-20" id="24" orientation="1"/>
-                    <terminal x="0" y="-4" id="25" orientation="2"/>
+                    <terminal x="-16" y="-20" id="51" orientation="3"/>
+                    <terminal x="16" y="-20" id="52" orientation="1"/>
+                    <terminal x="0" y="-4" id="53" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -266,8 +315,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="250" y="590" z="10" freezeLabel="false" prefix="" uuid="{d55643eb-9ac8-44ac-b83c-0f6d5167d952}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-26" id="26" orientation="0"/>
-                    <terminal x="0" y="16" id="27" orientation="2"/>
+                    <terminal x="0" y="-26" id="54" orientation="0"/>
+                    <terminal x="0" y="16" id="55" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -283,8 +332,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="520" y="290" z="10" freezeLabel="false" prefix="" uuid="{2d74d337-dc9a-4aa2-8988-1bf90e0c060e}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="28" orientation="0"/>
-                    <terminal x="0" y="16" id="29" orientation="2"/>
+                    <terminal x="0" y="-26" id="56" orientation="0"/>
+                    <terminal x="0" y="16" id="57" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -300,8 +349,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="640" y="290" z="10" freezeLabel="false" prefix="" uuid="{cf1992eb-dab3-4205-af14-9b8888c148db}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="30" orientation="0"/>
-                    <terminal x="0" y="16" id="31" orientation="2"/>
+                    <terminal x="0" y="-26" id="58" orientation="0"/>
+                    <terminal x="0" y="16" id="59" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -317,8 +366,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="180" y="290" z="10" freezeLabel="false" prefix="" uuid="{cecaf2a5-93fb-46ae-ac27-c1a7819d22f2}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="32" orientation="0"/>
-                    <terminal x="0" y="16" id="33" orientation="2"/>
+                    <terminal x="0" y="-26" id="60" orientation="0"/>
+                    <terminal x="0" y="16" id="61" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -334,7 +383,7 @@
             </element>
             <element type="embed://import/10_electric/10_allpole/110_network_supplies/terre.elmt" x="380" y="650" z="10" freezeLabel="false" prefix="" uuid="{59ea254e-0ed8-4cbb-bb82-29b8791bacaf}" orientation="0">
                 <terminals>
-                    <terminal x="0" y="-7" id="34" orientation="0"/>
+                    <terminal x="0" y="-7" id="62" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -353,8 +402,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="780" y="290" z="10" freezeLabel="false" prefix="" uuid="{1078935f-1bba-4def-8056-a5cb39b5d59b}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="35" orientation="0"/>
-                    <terminal x="0" y="16" id="36" orientation="2"/>
+                    <terminal x="0" y="-26" id="63" orientation="0"/>
+                    <terminal x="0" y="16" id="64" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -370,8 +419,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="80" y="290" z="10" freezeLabel="false" prefix="" uuid="{b581b86b-7d79-4e6c-b7dc-92df4ffb8eb5}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="37" orientation="0"/>
-                    <terminal x="0" y="16" id="38" orientation="2"/>
+                    <terminal x="0" y="-26" id="65" orientation="0"/>
+                    <terminal x="0" y="16" id="66" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -387,7 +436,7 @@
             </element>
             <element type="embed://import/10_electric/10_allpole/100_folio_referencing/01coming_arrow.elmt" x="1020" y="430" z="10" freezeLabel="false" prefix="" uuid="{08e316cc-d025-485e-8ca8-499efdf19f9f}" orientation="2">
                 <terminals>
-                    <terminal x="9" y="0" id="39" orientation="1"/>
+                    <terminal x="9" y="0" id="67" orientation="1"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -401,8 +450,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="400" y="290" z="10" freezeLabel="false" prefix="" uuid="{b3cf9597-2950-46c4-8705-fe27cd552777}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="40" orientation="0"/>
-                    <terminal x="0" y="16" id="41" orientation="2"/>
+                    <terminal x="0" y="-26" id="68" orientation="0"/>
+                    <terminal x="0" y="16" id="69" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -418,8 +467,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="290" y="290" z="10" freezeLabel="false" prefix="" uuid="{52c8df12-ea46-431c-8760-0e79431729f9}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="42" orientation="0"/>
-                    <terminal x="0" y="16" id="43" orientation="2"/>
+                    <terminal x="0" y="-26" id="70" orientation="0"/>
+                    <terminal x="0" y="16" id="71" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -435,8 +484,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="910" y="290" z="10" freezeLabel="false" prefix="" uuid="{b7dd0daa-4854-4556-90fd-ac8477a0a2de}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="44" orientation="0"/>
-                    <terminal x="0" y="16" id="45" orientation="2"/>
+                    <terminal x="0" y="-26" id="72" orientation="0"/>
+                    <terminal x="0" y="16" id="73" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -452,8 +501,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/50_residual_current_circuit_breaker/int_diff1.elmt" x="310" y="590" z="10" freezeLabel="false" prefix="" uuid="{a7aa361a-8918-4164-aa7b-5cc9c6e75efe}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-17" id="46" orientation="0"/>
-                    <terminal x="0" y="17" id="47" orientation="2"/>
+                    <terminal x="0" y="-17" id="74" orientation="0"/>
+                    <terminal x="0" y="17" id="75" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -469,7 +518,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/moteur.elmt" x="340" y="150" z="10" freezeLabel="false" prefix="" uuid="{bc5e7a3b-804d-426a-8646-6c89e75afbe9}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="48" orientation="0"/>
+                    <terminal x="0" y="-16" id="76" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -485,7 +534,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/moteur.elmt" x="570" y="150" z="10" freezeLabel="false" prefix="" uuid="{345c3060-df94-4b4e-ba40-6907d9831f51}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="49" orientation="0"/>
+                    <terminal x="0" y="-16" id="77" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -501,7 +550,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/moteur.elmt" x="690" y="150" z="10" freezeLabel="false" prefix="" uuid="{b3a34331-dcd2-46df-9f50-e8d05c4faace}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="50" orientation="0"/>
+                    <terminal x="0" y="-16" id="78" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -517,7 +566,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/395_electronics_semiconductors/20_capacitors/capacite.elmt" x="830" y="150" z="10" freezeLabel="false" prefix="" uuid="{0989d7ce-6f33-4bd0-b4bf-55c744cb8182}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-17" id="51" orientation="0"/>
+                    <terminal x="0" y="-17" id="79" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -547,9 +596,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="910" y="410" z="10" freezeLabel="false" prefix="" uuid="{0d1979cf-134e-4e79-8203-66d371767c7f}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="52" orientation="3"/>
-                    <terminal x="16" y="-20" id="53" orientation="1"/>
-                    <terminal x="0" y="-4" id="54" orientation="2"/>
+                    <terminal x="-16" y="-20" id="80" orientation="3"/>
+                    <terminal x="16" y="-20" id="81" orientation="1"/>
+                    <terminal x="0" y="-4" id="82" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -563,7 +612,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/moteur.elmt" x="120" y="150" z="10" freezeLabel="false" prefix="" uuid="{53c9d5a8-c41e-4f27-8725-435b1aec741e}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="55" orientation="0"/>
+                    <terminal x="0" y="-16" id="83" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -579,7 +628,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/moteur.elmt" x="230" y="150" z="10" freezeLabel="false" prefix="" uuid="{9ddb2c7a-1e3b-41f1-811c-adbf102cf230}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="56" orientation="0"/>
+                    <terminal x="0" y="-16" id="84" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -605,23 +654,9 @@
                 </dynamic_texts>
                 <texts_groups/>
             </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_02.elmt" x="780" y="390" z="10" freezeLabel="false" prefix="" uuid="{8aeb2809-9dd9-4e4c-b806-4eae1f53d1e2}" orientation="0">
-                <terminals/>
-                <inputs/>
-                <elementInformations>
-                    <elementInformation name="label" show="1">G</elementInformation>
-                </elementInformations>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="6" y="-8.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{b0127dfe-6f32-42b6-8510-4637b1d1ba0c}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text>G</text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/moteur.elmt" x="450" y="150" z="10" freezeLabel="false" prefix="" uuid="{6353af40-c8f2-4e8d-b848-c78ad826da06}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="57" orientation="0"/>
+                    <terminal x="0" y="-16" id="85" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -637,9 +672,6 @@
             </element>
         </elements>
         <conductors>
-            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{6705ed80-80a6-4594-a5af-3b3d6a816650}" condsize="1" numsize="7" element2="{b581b86b-7d79-4e6c-b7dc-92df4ffb8eb5}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q1    4P 16A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Terre" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{0f71826e-2bbe-4acc-89af-7dc2f9ab5d47}" condsize="1" numsize="7" element2="{59ea254e-0ed8-4cbb-bb82-29b8791bacaf}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{f52570dd-b18e-012e-919f-8d749298ae42}" terminalname2="PE" element2_label="Terre   &lt; 30 Ohm" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
@@ -649,7 +681,7 @@
             <conductor num="" conductor_color="" type="multi" element2_name="Interrupteur différentiel" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{0f71826e-2bbe-4acc-89af-7dc2f9ab5d47}" condsize="1" numsize="7" element2="{a7aa361a-8918-4164-aa7b-5cc9c6e75efe}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{ce7c90e8-3925-4949-aaf6-0e28274b050f}" terminalname2="" element2_label="ID14P 63A 300 mA Type A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{8c1c1378-8963-4ea0-a324-ec451ceb7ab4}" condsize="1" numsize="7" element2="{1078935f-1bba-4def-8056-a5cb39b5d59b}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q10    4P 25A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{34cd4107-50f8-40df-be20-1ca164a1d59f}" condsize="1" numsize="7" element2="{cf1992eb-dab3-4205-af14-9b8888c148db}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q6    2P 16A  (L2-N)" element1_label="F" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{8c1c1378-8963-4ea0-a324-ec451ceb7ab4}" condsize="1" numsize="7" element2="{d1758da1-6c36-40e8-8607-ac664eb6f249}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -670,6 +702,9 @@
             <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{0d1979cf-134e-4e79-8203-66d371767c7f}" condsize="1" numsize="7" element2="{b7dd0daa-4854-4556-90fd-ac8477a0a2de}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q11    4P 16A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{dd989beb-f023-4703-9834-a5009ce08da4}" condsize="1" numsize="7" element2="{c5b758b3-fdf8-42c6-851f-5bfaa100f9fb}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="E" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{0d1979cf-134e-4e79-8203-66d371767c7f}" condsize="1" numsize="7" element2="{8c1c1378-8963-4ea0-a324-ec451ceb7ab4}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
@@ -685,16 +720,16 @@
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{d1758da1-6c36-40e8-8607-ac664eb6f249}" condsize="1" numsize="7" element2="{c5b758b3-fdf8-42c6-851f-5bfaa100f9fb}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{c5b758b3-fdf8-42c6-851f-5bfaa100f9fb}" condsize="1" numsize="7" element2="{2d74d337-dc9a-4aa2-8988-1bf90e0c060e}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q5    4P 16A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{d1758da1-6c36-40e8-8607-ac664eb6f249}" condsize="1" numsize="7" element2="{cf1992eb-dab3-4205-af14-9b8888c148db}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q6    2P 16A  (L2-N)" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{dd989beb-f023-4703-9834-a5009ce08da4}" condsize="1" numsize="7" element2="{2d74d337-dc9a-4aa2-8988-1bf90e0c060e}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q5    4P 16A" element1_label="E" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Folio précédent" bicolor="false" element1="{08e316cc-d025-485e-8ca8-499efdf19f9f}" condsize="1" numsize="7" element2="{0d1979cf-134e-4e79-8203-66d371767c7f}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d7fd0bec-9f05-4651-a50b-29d7ffabeb41}" terminalname1="1" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{4399012c-401a-4e90-a5e5-a483f5e9f8f1}" condsize="1" numsize="7" element2="{b3cf9597-2950-46c4-8705-fe27cd552777}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q4    4P 16A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{e6f53360-785a-410d-89e7-1c0a4715121f}" condsize="1" numsize="7" element2="{8c1c1378-8963-4ea0-a324-ec451ceb7ab4}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="G" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{9a831d5e-1bd6-48ac-b806-bba12d7afe25}" condsize="1" numsize="7" element2="{b581b86b-7d79-4e6c-b7dc-92df4ffb8eb5}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q1    4P 16A" element1_label="A" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{3bf1496e-4e80-4b3a-9dba-14d57b917030}" condsize="1" numsize="7" element2="{947f39ad-3e2d-4621-a245-2b8eed8ebe0d}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -703,22 +738,43 @@
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{947f39ad-3e2d-4621-a245-2b8eed8ebe0d}" condsize="1" numsize="7" element2="{6705ed80-80a6-4594-a5af-3b3d6a816650}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{3bf1496e-4e80-4b3a-9dba-14d57b917030}" condsize="1" numsize="7" element2="{52c8df12-ea46-431c-8760-0e79431729f9}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q3    4P 16A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Moteur" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{b581b86b-7d79-4e6c-b7dc-92df4ffb8eb5}" condsize="1" numsize="7" element2="{53c9d5a8-c41e-4f27-8725-435b1aec741e}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{70eb495d-96f1-4ccf-b66e-302f53908a73}" terminalname1="" terminal2="{2d1c1b0c-7cb9-4faf-b585-d0397a200694}" terminalname2="" element2_label="M1 - Scie à panneaux            Tri 400V | 3,0 kW (75%)                  In = 5,63 A" element1_label="Q1    4P 16A" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{6705ed80-80a6-4594-a5af-3b3d6a816650}" condsize="1" numsize="7" element2="{0f71826e-2bbe-4acc-89af-7dc2f9ab5d47}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{947f39ad-3e2d-4621-a245-2b8eed8ebe0d}" condsize="1" numsize="7" element2="{cecaf2a5-93fb-46ae-ac27-c1a7819d22f2}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q2    4P 16A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{34cd4107-50f8-40df-be20-1ca164a1d59f}" condsize="1" numsize="7" element2="{d1758da1-6c36-40e8-8607-ac664eb6f249}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="F" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{9a831d5e-1bd6-48ac-b806-bba12d7afe25}" condsize="1" numsize="7" element2="{6705ed80-80a6-4594-a5af-3b3d6a816650}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="A" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{48a068e3-3afa-40b0-9ea2-0edccebf92b4}" condsize="1" numsize="7" element2="{cecaf2a5-93fb-46ae-ac27-c1a7819d22f2}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q2    4P 16A" element1_label="B" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{48a068e3-3afa-40b0-9ea2-0edccebf92b4}" condsize="1" numsize="7" element2="{947f39ad-3e2d-4621-a245-2b8eed8ebe0d}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="B" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{e6f53360-785a-410d-89e7-1c0a4715121f}" condsize="1" numsize="7" element2="{1078935f-1bba-4def-8056-a5cb39b5d59b}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q10    4P 25A" element1_label="G" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{fa62630f-ae05-4fd0-9e73-07bd7f25a6d0}" condsize="1" numsize="7" element2="{b3cf9597-2950-46c4-8705-fe27cd552777}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q4    4P 16A" element1_label="D" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Compteur d’énergie" bicolor="false" element1="{738d6230-9620-4b3c-b186-7c7945562781}" condsize="1" numsize="7" element2="{d55643eb-9ac8-44ac-b83c-0f6d5167d952}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{9147321c-fa93-4da0-b766-ac8c3d05d7ad}" terminalname1="" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q0   4P 63A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Interrupteur différentiel" bicolor="false" element1="{a7aa361a-8918-4164-aa7b-5cc9c6e75efe}" condsize="1" numsize="7" element2="{d55643eb-9ac8-44ac-b83c-0f6d5167d952}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{fb125811-0f72-4818-a8fb-61d094e03425}" terminalname1="" terminal2="{70eb495d-96f1-4ccf-b66e-302f53908a73}" terminalname2="" element2_label="Q0   4P 63A" element1_label="ID14P 63A 300 mA Type A" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{fa62630f-ae05-4fd0-9e73-07bd7f25a6d0}" condsize="1" numsize="7" element2="{4399012c-401a-4e90-a5e5-a483f5e9f8f1}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="D" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{cb466ca4-fd03-422f-bd54-90fcd5f30c69}" condsize="1" numsize="7" element2="{3bf1496e-4e80-4b3a-9dba-14d57b917030}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="C" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{cb466ca4-fd03-422f-bd54-90fcd5f30c69}" condsize="1" numsize="7" element2="{52c8df12-ea46-431c-8760-0e79431729f9}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q3    4P 16A" element1_label="C" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
         </conductors>
@@ -747,9 +803,85 @@
     <diagram colsize="60" indexrev="" displaycols="true" plant="" locmach="" title="Schéma Unifilaire (2/3)" rows="8" rowsize="80" height="660" filename="" order="2" date="null" author="Vincent Prick" version="0.100.0" freezeNewConductor="false" cols="17" displayAt="bottom" auto_page_num="Créer un Folio Numérotation Auto" folio="%id/%total" displayrows="true" freezeNewElement="false">
         <defaultconductor num="_" conductor_color="" type="multi" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" bicolor="false" condsize="1" numsize="7" tension_protocol="" bus="" dash-size="2" conductor_section="" vertical-alignment="AlignRight" function="" horizontal-alignment="AlignBottom" text_color="#000000" cable="" formula=""/>
         <elements>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="250" y="570" z="10" freezeLabel="false" prefix="" uuid="{d166dd5b-774b-4e34-802f-14f10ff4b54e}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="0" orientation="0"/>
+                    <terminal x="2" y="0" id="1" orientation="3"/>
+                    <terminal x="-2" y="0" id="2" orientation="1"/>
+                    <terminal x="0" y="-2" id="3" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">J</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="4" y="-13.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{c4568748-269a-419b-9dd3-039a6b94f192}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>J</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="140" y="570" z="10" freezeLabel="false" prefix="" uuid="{4f4b81c5-1a8e-4c42-8362-0e86be0019eb}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="4" orientation="0"/>
+                    <terminal x="2" y="0" id="5" orientation="3"/>
+                    <terminal x="-2" y="0" id="6" orientation="1"/>
+                    <terminal x="0" y="-2" id="7" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">I</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="2" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{b8e8c797-7e43-4d3a-bfee-8b44440774cb}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>I</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="350" y="570" z="10" freezeLabel="false" prefix="" uuid="{cbdc0380-5c72-40f4-9590-2776ebed3730}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="8" orientation="0"/>
+                    <terminal x="2" y="0" id="9" orientation="3"/>
+                    <terminal x="-2" y="0" id="10" orientation="1"/>
+                    <terminal x="0" y="-2" id="11" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">K</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="6" y="-14.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{f266368c-39ff-422b-97ea-367f7357cfca}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>K</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="640" y="570" z="10" freezeLabel="false" prefix="" uuid="{2be678f4-6914-48b0-8cb4-737f793ca9b9}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="12" orientation="0"/>
+                    <terminal x="2" y="0" id="13" orientation="3"/>
+                    <terminal x="-2" y="0" id="14" orientation="1"/>
+                    <terminal x="0" y="-2" id="15" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">L</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="7" y="-12.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{adb4b09d-8430-48f1-a31e-e1d747bd7b7c}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>L</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/interrupteur_unipolaire.elmt" x="350" y="420" z="10" freezeLabel="false" prefix="" uuid="{efe42d68-6ea7-4082-923a-a87c48363b5f}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="1" id="0" orientation="0"/>
+                    <terminal x="0" y="1" id="16" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -763,7 +895,7 @@
             </element>
             <element type="embed://import/borne_ve.elmt" x="640" y="260" z="10" freezeLabel="false" prefix="" uuid="{93f59893-a58a-4810-a2c7-7dddf36b3584}" orientation="0">
                 <terminals>
-                    <terminal x="-6" y="16.4" id="1" orientation="2"/>
+                    <terminal x="-6" y="16.4" id="17" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -772,7 +904,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/interrupteur_unipolaire_va_et_vient.elmt" x="250" y="400" z="10" freezeLabel="false" prefix="" uuid="{741b0401-a7b1-4f4f-8c18-28f3e0b4bf59}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="14" id="2" orientation="0"/>
+                    <terminal x="0" y="14" id="18" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <dynamic_texts>
@@ -784,125 +916,6 @@
                 <texts_groups/>
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/lampe_a_fluorescence.elmt" x="250" y="170" z="10" freezeLabel="false" prefix="" uuid="{8957741b-dbc4-4ea2-8e59-c26fd41b10e8}" orientation="2">
-                <terminals>
-                    <terminal x="0" y="4" id="3" orientation="0"/>
-                </terminals>
-                <inputs/>
-                <elementInformations/>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-40" y="25" rotation="180" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{e3e79a2f-333f-44ab-9c7a-cac277c42e4b}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
-                        <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/interrupteur_unipolaire_va_et_vient.elmt" x="250" y="430" z="10" freezeLabel="false" prefix="" uuid="{cefe63a8-eeee-4506-aa05-d33e697b9c64}" orientation="2">
-                <terminals>
-                    <terminal x="0" y="14" id="4" orientation="0"/>
-                </terminals>
-                <inputs/>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="1.05" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{e665b9c2-a8b3-4c2f-97bc-1ac0e02bb089}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/lampe_a_fluorescence.elmt" x="350" y="260" z="10" freezeLabel="false" prefix="" uuid="{e04a7377-0889-4850-9871-012ff13371b0}" orientation="2">
-                <terminals>
-                    <terminal x="0" y="4" id="5" orientation="0"/>
-                </terminals>
-                <inputs/>
-                <elementInformations/>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-40" y="25" rotation="180" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{e3e79a2f-333f-44ab-9c7a-cac277c42e4b}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
-                        <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="350" y="590" z="10" freezeLabel="false" prefix="" uuid="{aa493b7c-b350-4054-ae51-564bb71b6f6b}" orientation="2">
-                <terminals>
-                    <terminal x="-16" y="-20" id="6" orientation="3"/>
-                    <terminal x="16" y="-20" id="7" orientation="1"/>
-                    <terminal x="0" y="-4" id="8" orientation="2"/>
-                </terminals>
-                <inputs/>
-                <elementInformations/>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{1b8fc701-599d-4552-b48b-5bd489c6db4c}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="140" y="590" z="10" freezeLabel="false" prefix="" uuid="{7abdd8a8-1400-4c28-bd8e-bbe1cb5f37f0}" orientation="2">
-                <terminals>
-                    <terminal x="-16" y="-20" id="9" orientation="3"/>
-                    <terminal x="16" y="-20" id="10" orientation="1"/>
-                    <terminal x="0" y="-4" id="11" orientation="2"/>
-                </terminals>
-                <inputs/>
-                <elementInformations/>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{9e1e84bd-da98-43bc-a62f-a01ff8911ba4}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="250" y="590" z="10" freezeLabel="false" prefix="" uuid="{3a7b3d25-aac1-45c5-92c1-9800cbb9de2d}" orientation="2">
-                <terminals>
-                    <terminal x="-16" y="-20" id="12" orientation="3"/>
-                    <terminal x="16" y="-20" id="13" orientation="1"/>
-                    <terminal x="0" y="-4" id="14" orientation="2"/>
-                </terminals>
-                <inputs/>
-                <elementInformations/>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{b4b4437c-c5b5-4b9f-893f-e4b37971f448}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="520" y="590" z="10" freezeLabel="false" prefix="" uuid="{ac6dc812-06a3-4671-8618-e2b268961ef5}" orientation="2">
-                <terminals>
-                    <terminal x="-16" y="-20" id="15" orientation="3"/>
-                    <terminal x="16" y="-20" id="16" orientation="1"/>
-                    <terminal x="0" y="-4" id="17" orientation="2"/>
-                </terminals>
-                <inputs/>
-                <elementInformations/>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{5901fc78-8a9a-452e-8249-37f0b5812a9d}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/interrupteur_unipolaire.elmt" x="140" y="420" z="10" freezeLabel="false" prefix="" uuid="{fc7aff1a-1f28-4c2c-9694-f46124d3f53d}" orientation="2">
-                <terminals>
-                    <terminal x="0" y="1" id="18" orientation="0"/>
-                </terminals>
-                <inputs/>
-                <elementInformations/>
-                <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="2" y="-14.95" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{b037e8f7-0d5b-4a25-a233-e2c5e45f1ae0}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
-                        <text></text>
-                        <info_name>label</info_name>
-                    </dynamic_elmt_text>
-                </dynamic_texts>
-                <texts_groups/>
-            </element>
-            <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/lampe_a_fluorescence.elmt" x="140" y="260" z="10" freezeLabel="false" prefix="" uuid="{62d89c5c-7e87-47fc-bdf1-4abc127927ea}" orientation="2">
                 <terminals>
                     <terminal x="0" y="4" id="19" orientation="0"/>
                 </terminals>
@@ -916,10 +929,129 @@
                 </dynamic_texts>
                 <texts_groups/>
             </element>
+            <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/interrupteur_unipolaire_va_et_vient.elmt" x="250" y="430" z="10" freezeLabel="false" prefix="" uuid="{cefe63a8-eeee-4506-aa05-d33e697b9c64}" orientation="2">
+                <terminals>
+                    <terminal x="0" y="14" id="20" orientation="0"/>
+                </terminals>
+                <inputs/>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="1.05" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{e665b9c2-a8b3-4c2f-97bc-1ac0e02bb089}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/lampe_a_fluorescence.elmt" x="350" y="260" z="10" freezeLabel="false" prefix="" uuid="{e04a7377-0889-4850-9871-012ff13371b0}" orientation="2">
+                <terminals>
+                    <terminal x="0" y="4" id="21" orientation="0"/>
+                </terminals>
+                <inputs/>
+                <elementInformations/>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-40" y="25" rotation="180" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{e3e79a2f-333f-44ab-9c7a-cac277c42e4b}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
+                        <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="350" y="590" z="10" freezeLabel="false" prefix="" uuid="{aa493b7c-b350-4054-ae51-564bb71b6f6b}" orientation="2">
+                <terminals>
+                    <terminal x="-16" y="-20" id="22" orientation="3"/>
+                    <terminal x="16" y="-20" id="23" orientation="1"/>
+                    <terminal x="0" y="-4" id="24" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations/>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{1b8fc701-599d-4552-b48b-5bd489c6db4c}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="140" y="590" z="10" freezeLabel="false" prefix="" uuid="{7abdd8a8-1400-4c28-bd8e-bbe1cb5f37f0}" orientation="2">
+                <terminals>
+                    <terminal x="-16" y="-20" id="25" orientation="3"/>
+                    <terminal x="16" y="-20" id="26" orientation="1"/>
+                    <terminal x="0" y="-4" id="27" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations/>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{9e1e84bd-da98-43bc-a62f-a01ff8911ba4}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="250" y="590" z="10" freezeLabel="false" prefix="" uuid="{3a7b3d25-aac1-45c5-92c1-9800cbb9de2d}" orientation="2">
+                <terminals>
+                    <terminal x="-16" y="-20" id="28" orientation="3"/>
+                    <terminal x="16" y="-20" id="29" orientation="1"/>
+                    <terminal x="0" y="-4" id="30" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations/>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{b4b4437c-c5b5-4b9f-893f-e4b37971f448}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="520" y="590" z="10" freezeLabel="false" prefix="" uuid="{ac6dc812-06a3-4671-8618-e2b268961ef5}" orientation="2">
+                <terminals>
+                    <terminal x="-16" y="-20" id="31" orientation="3"/>
+                    <terminal x="16" y="-20" id="32" orientation="1"/>
+                    <terminal x="0" y="-4" id="33" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations/>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{5901fc78-8a9a-452e-8249-37f0b5812a9d}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/interrupteur_unipolaire.elmt" x="140" y="420" z="10" freezeLabel="false" prefix="" uuid="{fc7aff1a-1f28-4c2c-9694-f46124d3f53d}" orientation="2">
+                <terminals>
+                    <terminal x="0" y="1" id="34" orientation="0"/>
+                </terminals>
+                <inputs/>
+                <elementInformations/>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="2" y="-14.95" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{b037e8f7-0d5b-4a25-a233-e2c5e45f1ae0}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/lampe_a_fluorescence.elmt" x="140" y="260" z="10" freezeLabel="false" prefix="" uuid="{62d89c5c-7e87-47fc-bdf1-4abc127927ea}" orientation="2">
+                <terminals>
+                    <terminal x="0" y="4" id="35" orientation="0"/>
+                </terminals>
+                <inputs/>
+                <elementInformations/>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-40" y="25" rotation="180" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{e3e79a2f-333f-44ab-9c7a-cac277c42e4b}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
+                        <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="350" y="500" z="10" freezeLabel="false" prefix="" uuid="{cda47662-871a-4ea7-955c-73428a9847ab}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="20" orientation="0"/>
-                    <terminal x="0" y="16" id="21" orientation="2"/>
+                    <terminal x="0" y="-26" id="36" orientation="0"/>
+                    <terminal x="0" y="16" id="37" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -933,8 +1065,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="640" y="410" z="10" freezeLabel="false" prefix="" uuid="{c4c6f192-fe73-4d7a-9028-30560db5aeae}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="22" orientation="0"/>
-                    <terminal x="0" y="16" id="23" orientation="2"/>
+                    <terminal x="0" y="-26" id="38" orientation="0"/>
+                    <terminal x="0" y="16" id="39" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -950,7 +1082,7 @@
             </element>
             <element type="embed://import/10_electric/10_allpole/100_folio_referencing/01coming_arrow.elmt" x="520" y="510" z="10" freezeLabel="false" prefix="" uuid="{90972ea5-9723-4705-b41b-5f743a871fe2}" orientation="1">
                 <terminals>
-                    <terminal x="9" y="0" id="24" orientation="1"/>
+                    <terminal x="9" y="0" id="40" orientation="1"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -964,7 +1096,7 @@
             </element>
             <element type="embed://import/10_electric/10_allpole/100_folio_referencing/01coming_arrow.elmt" x="50" y="610" z="10" freezeLabel="false" prefix="" uuid="{0b375771-578d-4bd6-975c-b0783be92264}" orientation="0">
                 <terminals>
-                    <terminal x="9" y="0" id="25" orientation="1"/>
+                    <terminal x="9" y="0" id="41" orientation="1"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -978,8 +1110,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="140" y="500" z="10" freezeLabel="false" prefix="" uuid="{dfcc29c2-a270-419c-a7a5-c9aacb7dc916}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="26" orientation="0"/>
-                    <terminal x="0" y="16" id="27" orientation="2"/>
+                    <terminal x="0" y="-26" id="42" orientation="0"/>
+                    <terminal x="0" y="16" id="43" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -995,8 +1127,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="250" y="500" z="10" freezeLabel="false" prefix="" uuid="{d2b4db53-e872-420e-bc01-8002d0a2d081}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="28" orientation="0"/>
-                    <terminal x="0" y="16" id="29" orientation="2"/>
+                    <terminal x="0" y="-26" id="44" orientation="0"/>
+                    <terminal x="0" y="16" id="45" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -1012,8 +1144,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/50_residual_current_circuit_breaker/int_diff1.elmt" x="640" y="510" z="10" freezeLabel="false" prefix="" uuid="{624e75c3-2494-4dd3-a8b6-b9f3fa67b9d7}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-17" id="30" orientation="0"/>
-                    <terminal x="0" y="17" id="31" orientation="2"/>
+                    <terminal x="0" y="-17" id="46" orientation="0"/>
+                    <terminal x="0" y="17" id="47" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -1047,9 +1179,6 @@
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{ac6dc812-06a3-4671-8618-e2b268961ef5}" condsize="1" numsize="7" element2="{aa493b7c-b350-4054-ae51-564bb71b6f6b}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{d2b4db53-e872-420e-bc01-8002d0a2d081}" condsize="1" numsize="7" element2="{3a7b3d25-aac1-45c5-92c1-9800cbb9de2d}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{13a169d9-e203-4827-a82b-03e872834017}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="Q8 2P 16A (L2-N)" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{3a7b3d25-aac1-45c5-92c1-9800cbb9de2d}" condsize="1" numsize="7" element2="{7abdd8a8-1400-4c28-bd8e-bbe1cb5f37f0}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
@@ -1059,7 +1188,30 @@
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{aa493b7c-b350-4054-ae51-564bb71b6f6b}" condsize="1" numsize="7" element2="{3a7b3d25-aac1-45c5-92c1-9800cbb9de2d}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{dfcc29c2-a270-419c-a7a5-c9aacb7dc916}" condsize="1" numsize="7" element2="{7abdd8a8-1400-4c28-bd8e-bbe1cb5f37f0}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{13a169d9-e203-4827-a82b-03e872834017}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="Q7 2P 16A (L1-N)" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{4f4b81c5-1a8e-4c42-8362-0e86be0019eb}" condsize="1" numsize="7" element2="{7abdd8a8-1400-4c28-bd8e-bbe1cb5f37f0}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="I" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{4f4b81c5-1a8e-4c42-8362-0e86be0019eb}" condsize="1" numsize="7" element2="{dfcc29c2-a270-419c-a7a5-c9aacb7dc916}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q7 2P 16A (L1-N)" element1_label="I" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{d166dd5b-774b-4e34-802f-14f10ff4b54e}" condsize="1" numsize="7" element2="{3a7b3d25-aac1-45c5-92c1-9800cbb9de2d}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="J" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Interrupteur différentiel" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{2be678f4-6914-48b0-8cb4-737f793ca9b9}" condsize="1" numsize="7" element2="{624e75c3-2494-4dd3-a8b6-b9f3fa67b9d7}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{fb125811-0f72-4818-a8fb-61d094e03425}" terminalname2="" element2_label="ID3 4P  40A 30 mA  Type B" element1_label="L" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{d166dd5b-774b-4e34-802f-14f10ff4b54e}" condsize="1" numsize="7" element2="{d2b4db53-e872-420e-bc01-8002d0a2d081}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q8 2P 16A (L2-N)" element1_label="J" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{cbdc0380-5c72-40f4-9590-2776ebed3730}" condsize="1" numsize="7" element2="{aa493b7c-b350-4054-ae51-564bb71b6f6b}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="K" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Interrupteur différentiel" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{ac6dc812-06a3-4671-8618-e2b268961ef5}" condsize="1" numsize="7" element2="{624e75c3-2494-4dd3-a8b6-b9f3fa67b9d7}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{fb125811-0f72-4818-a8fb-61d094e03425}" terminalname2="" element2_label="ID3 4P  40A 30 mA  Type B" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <segment orientation="horizontal" length="10"/>
+                <segment orientation="horizontal" length="0"/>
+                <segment orientation="horizontal" length="90"/>
+                <segment orientation="vertical" length="-70"/>
+                <segment orientation="vertical" length="-9"/>
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Folio précédent" bicolor="false" element1="{90972ea5-9723-4705-b41b-5f743a871fe2}" condsize="1" numsize="7" element2="{ac6dc812-06a3-4671-8618-e2b268961ef5}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d7fd0bec-9f05-4651-a50b-29d7ffabeb41}" terminalname1="1" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -1076,16 +1228,13 @@
             <conductor num="3x1.6mm²" conductor_color="" type="multi" element2_name="Interrupteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Lampe à fluorescence" bicolor="false" element1="{e04a7377-0889-4850-9871-012ff13371b0}" condsize="1" numsize="7" element2="{efe42d68-6ea7-4082-923a-a87c48363b5f}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{31cebdf4-b076-4057-8d81-726d0057f56c}" terminalname1="" terminal2="{613258f3-7ff9-4f95-9cca-32f10d4fbe27}" terminalname2="" element2_label="" element1_label="" userx="330" usery="480" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="3x1.6mm²" cable="">
                 <sequentialNumbers/>
             </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{cbdc0380-5c72-40f4-9590-2776ebed3730}" condsize="1" numsize="7" element2="{cda47662-871a-4ea7-955c-73428a9847ab}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="" element1_label="K" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
             <conductor num="4x4mm²" conductor_color="" type="multi" element2_name="Borne de recharge VE - pictogramme" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{c4c6f192-fe73-4d7a-9028-30560db5aeae}" condsize="1" numsize="7" element2="{93f59893-a58a-4810-a2c7-7dddf36b3584}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{70eb495d-96f1-4ccf-b66e-302f53908a73}" terminalname1="" terminal2="{34d3eae6-67de-4bd6-bdd5-ed1fabcca94f}" terminalname2="" element2_label="" element1_label="Q17 4P  20A" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="4x4mm²" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{cda47662-871a-4ea7-955c-73428a9847ab}" condsize="1" numsize="7" element2="{aa493b7c-b350-4054-ae51-564bb71b6f6b}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{13a169d9-e203-4827-a82b-03e872834017}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
             <conductor num="_" conductor_color="" type="multi" element2_name="Interrupteur différentiel" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{c4c6f192-fe73-4d7a-9028-30560db5aeae}" condsize="1" numsize="7" element2="{624e75c3-2494-4dd3-a8b6-b9f3fa67b9d7}" tension_protocol="" dash-size="1" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{13a169d9-e203-4827-a82b-03e872834017}" terminalname1="" terminal2="{ce7c90e8-3925-4949-aaf6-0e28274b050f}" terminalname2="" element2_label="ID3 4P  40A 30 mA  Type B" element1_label="Q17 4P  20A" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Interrupteur différentiel" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{ac6dc812-06a3-4671-8618-e2b268961ef5}" condsize="1" numsize="7" element2="{624e75c3-2494-4dd3-a8b6-b9f3fa67b9d7}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{fb125811-0f72-4818-a8fb-61d094e03425}" terminalname2="" element2_label="ID3 4P  40A 30 mA  Type B" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
         </conductors>
@@ -1102,9 +1251,28 @@
     <diagram colsize="60" indexrev="" displaycols="true" plant="" locmach="" title="Schéma Unifilaire (3/3)" rows="8" rowsize="80" height="660" filename="" order="3" date="null" author="Vincent Prick" version="0.100.0" freezeNewConductor="false" cols="17" displayAt="bottom" auto_page_num="Créer un Folio Numérotation Auto" folio="%id/%total" displayrows="true" freezeNewElement="false">
         <defaultconductor num="_" conductor_color="" type="multi" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" bicolor="false" condsize="1" numsize="7" tension_protocol="" bus="" dash-size="2" conductor_section="" vertical-alignment="AlignRight" function="" horizontal-alignment="AlignBottom" text_color="#000000" cable="" formula=""/>
         <elements>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="690" y="480" z="10" freezeLabel="false" prefix="" uuid="{4b81c62c-ad22-4674-9c81-2a892f8e6c3d}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="0" orientation="0"/>
+                    <terminal x="2" y="0" id="1" orientation="3"/>
+                    <terminal x="-2" y="0" id="2" orientation="1"/>
+                    <terminal x="0" y="-2" id="3" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">P</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="6" y="-12.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{fd4c978e-7d7f-4b62-813c-c6640c95ea39}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>P</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/20_home_appliances/chauffe_eau.elmt" x="860" y="360" z="10" freezeLabel="false" prefix="" uuid="{8155b031-5bd0-48d3-819a-89105aa082df}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-9" id="0" orientation="0"/>
+                    <terminal x="0" y="-9" id="4" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1118,8 +1286,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="90" y="430" z="10" freezeLabel="false" prefix="" uuid="{a0d49e5b-1698-4b0e-a45f-a2c39713ec25}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="1" orientation="0"/>
-                    <terminal x="0" y="16" id="2" orientation="2"/>
+                    <terminal x="0" y="-26" id="5" orientation="0"/>
+                    <terminal x="0" y="16" id="6" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -1135,8 +1303,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/50_residual_current_circuit_breaker/int_diff1.elmt" x="90" y="580" z="10" freezeLabel="false" prefix="" uuid="{be15a436-f176-4d07-9424-378ba66defa6}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-17" id="3" orientation="0"/>
-                    <terminal x="0" y="17" id="4" orientation="2"/>
+                    <terminal x="0" y="-17" id="7" orientation="0"/>
+                    <terminal x="0" y="17" id="8" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -1152,8 +1320,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="690" y="430" z="10" freezeLabel="false" prefix="" uuid="{c7e57526-0acd-48d1-9c8c-5abd10673837}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="5" orientation="0"/>
-                    <terminal x="0" y="16" id="6" orientation="2"/>
+                    <terminal x="0" y="-26" id="9" orientation="0"/>
+                    <terminal x="0" y="16" id="10" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -1169,8 +1337,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="490" y="430" z="10" freezeLabel="false" prefix="" uuid="{00cd347f-d7f5-42a3-9835-8c6d93a4aabb}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="7" orientation="0"/>
-                    <terminal x="0" y="16" id="8" orientation="2"/>
+                    <terminal x="0" y="-26" id="11" orientation="0"/>
+                    <terminal x="0" y="16" id="12" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -1186,7 +1354,7 @@
             </element>
             <element type="embed://import/10_electric/10_allpole/100_folio_referencing/01coming_arrow.elmt" x="50" y="620" z="10" freezeLabel="false" prefix="" uuid="{9933febb-bc5b-4c55-a62a-bca72c8a6257}" orientation="0">
                 <terminals>
-                    <terminal x="9" y="0" id="9" orientation="1"/>
+                    <terminal x="9" y="0" id="13" orientation="1"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1200,8 +1368,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="290" y="430" z="10" freezeLabel="false" prefix="" uuid="{89412f89-763c-4719-9e5f-5ddc0661c6c7}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="10" orientation="0"/>
-                    <terminal x="0" y="16" id="11" orientation="2"/>
+                    <terminal x="0" y="-26" id="14" orientation="0"/>
+                    <terminal x="0" y="16" id="15" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -1217,8 +1385,8 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/200_fuses_protective_gears/11_circuit_breakers/disjonct-m.elmt" x="860" y="430" z="10" freezeLabel="false" prefix="" uuid="{f6d9f5d0-4c0a-4e0c-bbf6-7c584e1a50a6}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-26" id="12" orientation="0"/>
-                    <terminal x="0" y="16" id="13" orientation="2"/>
+                    <terminal x="0" y="-26" id="16" orientation="0"/>
+                    <terminal x="0" y="16" id="17" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations>
@@ -1234,9 +1402,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="310" y="250" z="10" freezeLabel="false" prefix="" uuid="{b7c2aa55-7d02-4306-b86c-3059ecf65b99}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="14" orientation="3"/>
-                    <terminal x="16" y="-20" id="15" orientation="1"/>
-                    <terminal x="0" y="-4" id="16" orientation="2"/>
+                    <terminal x="-16" y="-20" id="18" orientation="3"/>
+                    <terminal x="16" y="-20" id="19" orientation="1"/>
+                    <terminal x="0" y="-4" id="20" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1250,9 +1418,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="290" y="490" z="10" freezeLabel="false" prefix="" uuid="{b1c96b4b-75a0-49d1-963a-6db27235fb08}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="17" orientation="3"/>
-                    <terminal x="16" y="-20" id="18" orientation="1"/>
-                    <terminal x="0" y="-4" id="19" orientation="2"/>
+                    <terminal x="-16" y="-20" id="21" orientation="3"/>
+                    <terminal x="16" y="-20" id="22" orientation="1"/>
+                    <terminal x="0" y="-4" id="23" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1266,9 +1434,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="110" y="510" z="10" freezeLabel="false" prefix="" uuid="{cbf8b4e1-5a55-48fb-872f-811df1b7392f}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="20" orientation="3"/>
-                    <terminal x="16" y="-20" id="21" orientation="1"/>
-                    <terminal x="0" y="-4" id="22" orientation="2"/>
+                    <terminal x="-16" y="-20" id="24" orientation="3"/>
+                    <terminal x="16" y="-20" id="25" orientation="1"/>
+                    <terminal x="0" y="-4" id="26" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1282,9 +1450,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="690" y="490" z="10" freezeLabel="false" prefix="" uuid="{b39fd784-6f6d-4827-97c4-481e6cecbca1}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="23" orientation="3"/>
-                    <terminal x="16" y="-20" id="24" orientation="1"/>
-                    <terminal x="0" y="-4" id="25" orientation="2"/>
+                    <terminal x="-16" y="-20" id="27" orientation="3"/>
+                    <terminal x="16" y="-20" id="28" orientation="1"/>
+                    <terminal x="0" y="-4" id="29" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1298,9 +1466,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="490" y="490" z="10" freezeLabel="false" prefix="" uuid="{98db888e-8706-4d33-8f27-000f7194bccd}" orientation="2">
                 <terminals>
-                    <terminal x="-16" y="-20" id="26" orientation="3"/>
-                    <terminal x="16" y="-20" id="27" orientation="1"/>
-                    <terminal x="0" y="-4" id="28" orientation="2"/>
+                    <terminal x="-16" y="-20" id="30" orientation="3"/>
+                    <terminal x="16" y="-20" id="31" orientation="1"/>
+                    <terminal x="0" y="-4" id="32" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1314,7 +1482,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="140" y="190" z="10" freezeLabel="false" prefix="" uuid="{abaea0b1-57cb-4479-b1c7-b48dc9beaae7}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="29" orientation="0"/>
+                    <terminal x="0" y="-16" id="33" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1328,9 +1496,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="110" y="340" z="10" freezeLabel="false" prefix="" uuid="{686e0c34-3e4e-4ee5-987d-0f301702997e}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="30" orientation="3"/>
-                    <terminal x="16" y="-20" id="31" orientation="1"/>
-                    <terminal x="0" y="-4" id="32" orientation="2"/>
+                    <terminal x="-16" y="-20" id="34" orientation="3"/>
+                    <terminal x="16" y="-20" id="35" orientation="1"/>
+                    <terminal x="0" y="-4" id="36" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1344,7 +1512,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="140" y="250" z="10" freezeLabel="false" prefix="" uuid="{e1b35d1f-eca7-47c0-9736-75ad77072c71}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="33" orientation="0"/>
+                    <terminal x="0" y="-16" id="37" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1358,7 +1526,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="140" y="280" z="10" freezeLabel="false" prefix="" uuid="{2868f9f1-767e-4df9-90c0-a6cae3096a7a}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="34" orientation="0"/>
+                    <terminal x="0" y="-16" id="38" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1372,9 +1540,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="110" y="370" z="10" freezeLabel="false" prefix="" uuid="{9dcc613c-6310-4c3e-bdc4-dbad8cf67e65}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="35" orientation="3"/>
-                    <terminal x="16" y="-20" id="36" orientation="1"/>
-                    <terminal x="0" y="-4" id="37" orientation="2"/>
+                    <terminal x="-16" y="-20" id="39" orientation="3"/>
+                    <terminal x="16" y="-20" id="40" orientation="1"/>
+                    <terminal x="0" y="-4" id="41" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1388,7 +1556,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="140" y="340" z="10" freezeLabel="false" prefix="" uuid="{424b2d46-ff89-48ca-94e8-fe5b4615ed67}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="38" orientation="0"/>
+                    <terminal x="0" y="-16" id="42" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1402,7 +1570,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="140" y="220" z="10" freezeLabel="false" prefix="" uuid="{58a3f459-22bc-4f1c-8a60-6b63acdf86cc}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="39" orientation="0"/>
+                    <terminal x="0" y="-16" id="43" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1416,7 +1584,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="140" y="370" z="10" freezeLabel="false" prefix="" uuid="{9afd5ca5-a242-451f-867b-fd5b756dc82b}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="40" orientation="0"/>
+                    <terminal x="0" y="-16" id="44" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1430,7 +1598,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="140" y="310" z="10" freezeLabel="false" prefix="" uuid="{9d50e4cb-b470-463b-8ce1-049cb8449b63}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="41" orientation="0"/>
+                    <terminal x="0" y="-16" id="45" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1444,7 +1612,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="140" y="160" z="10" freezeLabel="false" prefix="" uuid="{90d7215f-dd89-453b-bf2f-ea7d1d9e69a5}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="42" orientation="0"/>
+                    <terminal x="0" y="-16" id="46" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1458,7 +1626,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="340" y="280" z="10" freezeLabel="false" prefix="" uuid="{c6403872-6935-4897-bca0-2063180f638c}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="43" orientation="0"/>
+                    <terminal x="0" y="-16" id="47" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1472,9 +1640,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="110" y="190" z="10" freezeLabel="false" prefix="" uuid="{24825f8f-b3c9-481e-8985-54fb9c14071b}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="44" orientation="3"/>
-                    <terminal x="16" y="-20" id="45" orientation="1"/>
-                    <terminal x="0" y="-4" id="46" orientation="2"/>
+                    <terminal x="-16" y="-20" id="48" orientation="3"/>
+                    <terminal x="16" y="-20" id="49" orientation="1"/>
+                    <terminal x="0" y="-4" id="50" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1488,9 +1656,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="110" y="250" z="10" freezeLabel="false" prefix="" uuid="{a8bd730c-5e1d-4497-a3c1-ec14bbded2f2}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="47" orientation="3"/>
-                    <terminal x="16" y="-20" id="48" orientation="1"/>
-                    <terminal x="0" y="-4" id="49" orientation="2"/>
+                    <terminal x="-16" y="-20" id="51" orientation="3"/>
+                    <terminal x="16" y="-20" id="52" orientation="1"/>
+                    <terminal x="0" y="-4" id="53" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1504,9 +1672,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="110" y="220" z="10" freezeLabel="false" prefix="" uuid="{6fdadb2d-2fd5-426d-9c38-f561ab32259c}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="50" orientation="3"/>
-                    <terminal x="16" y="-20" id="51" orientation="1"/>
-                    <terminal x="0" y="-4" id="52" orientation="2"/>
+                    <terminal x="-16" y="-20" id="54" orientation="3"/>
+                    <terminal x="16" y="-20" id="55" orientation="1"/>
+                    <terminal x="0" y="-4" id="56" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1520,7 +1688,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="340" y="340" z="10" freezeLabel="false" prefix="" uuid="{41b079e2-67ea-4ce5-8a89-5a3ff5cfe964}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="53" orientation="0"/>
+                    <terminal x="0" y="-16" id="57" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1534,9 +1702,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="310" y="370" z="10" freezeLabel="false" prefix="" uuid="{208f623c-04ce-46e2-a961-ca984849be11}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="54" orientation="3"/>
-                    <terminal x="16" y="-20" id="55" orientation="1"/>
-                    <terminal x="0" y="-4" id="56" orientation="2"/>
+                    <terminal x="-16" y="-20" id="58" orientation="3"/>
+                    <terminal x="16" y="-20" id="59" orientation="1"/>
+                    <terminal x="0" y="-4" id="60" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1550,7 +1718,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="340" y="370" z="10" freezeLabel="false" prefix="" uuid="{55ecb149-6f31-4f50-a390-c3765c73e484}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="57" orientation="0"/>
+                    <terminal x="0" y="-16" id="61" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1564,7 +1732,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="340" y="220" z="10" freezeLabel="false" prefix="" uuid="{e8abcf4a-0eed-45ea-b418-3218aadd432a}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="58" orientation="0"/>
+                    <terminal x="0" y="-16" id="62" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1578,7 +1746,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="340" y="250" z="10" freezeLabel="false" prefix="" uuid="{41b06b66-307a-48b8-9487-c41e9156440a}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="59" orientation="0"/>
+                    <terminal x="0" y="-16" id="63" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1592,7 +1760,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="340" y="310" z="10" freezeLabel="false" prefix="" uuid="{05255c63-e489-4351-9099-403cfa5786f7}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="60" orientation="0"/>
+                    <terminal x="0" y="-16" id="64" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1606,9 +1774,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="110" y="280" z="10" freezeLabel="false" prefix="" uuid="{b183a056-5254-4804-a6c4-e10698a40dc4}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="61" orientation="3"/>
-                    <terminal x="16" y="-20" id="62" orientation="1"/>
-                    <terminal x="0" y="-4" id="63" orientation="2"/>
+                    <terminal x="-16" y="-20" id="65" orientation="3"/>
+                    <terminal x="16" y="-20" id="66" orientation="1"/>
+                    <terminal x="0" y="-4" id="67" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1622,7 +1790,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="340" y="160" z="10" freezeLabel="false" prefix="" uuid="{00c16804-b51b-49d4-b4cf-c6bf4948c246}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="64" orientation="0"/>
+                    <terminal x="0" y="-16" id="68" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1636,9 +1804,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="310" y="190" z="10" freezeLabel="false" prefix="" uuid="{09d7aab1-8d00-4671-b8f7-9f649083368b}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="65" orientation="3"/>
-                    <terminal x="16" y="-20" id="66" orientation="1"/>
-                    <terminal x="0" y="-4" id="67" orientation="2"/>
+                    <terminal x="-16" y="-20" id="69" orientation="3"/>
+                    <terminal x="16" y="-20" id="70" orientation="1"/>
+                    <terminal x="0" y="-4" id="71" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1652,7 +1820,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="340" y="190" z="10" freezeLabel="false" prefix="" uuid="{78e9e471-1493-4682-8cfb-34b89629a632}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="68" orientation="0"/>
+                    <terminal x="0" y="-16" id="72" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1666,9 +1834,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="310" y="340" z="10" freezeLabel="false" prefix="" uuid="{72430ab6-e51f-4c1b-9d58-3fda769b8beb}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="69" orientation="3"/>
-                    <terminal x="16" y="-20" id="70" orientation="1"/>
-                    <terminal x="0" y="-4" id="71" orientation="2"/>
+                    <terminal x="-16" y="-20" id="73" orientation="3"/>
+                    <terminal x="16" y="-20" id="74" orientation="1"/>
+                    <terminal x="0" y="-4" id="75" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1682,9 +1850,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="110" y="310" z="10" freezeLabel="false" prefix="" uuid="{ecd88884-1b41-4043-8ab8-0f595067c3c4}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="72" orientation="3"/>
-                    <terminal x="16" y="-20" id="73" orientation="1"/>
-                    <terminal x="0" y="-4" id="74" orientation="2"/>
+                    <terminal x="-16" y="-20" id="76" orientation="3"/>
+                    <terminal x="16" y="-20" id="77" orientation="1"/>
+                    <terminal x="0" y="-4" id="78" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1696,11 +1864,68 @@
                 </dynamic_texts>
                 <texts_groups/>
             </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="90" y="480" z="10" freezeLabel="false" prefix="" uuid="{58100820-f9de-432d-b658-2e66925cf755}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="79" orientation="0"/>
+                    <terminal x="2" y="0" id="80" orientation="3"/>
+                    <terminal x="-2" y="0" id="81" orientation="1"/>
+                    <terminal x="0" y="-2" id="82" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">M</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="-12.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{3976f259-467a-4af6-8bb1-c9229175d757}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>M</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="290" y="480" z="10" freezeLabel="false" prefix="" uuid="{50ccfeda-1ea9-4af8-8a02-4de0efcd116b}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="83" orientation="0"/>
+                    <terminal x="2" y="0" id="84" orientation="3"/>
+                    <terminal x="-2" y="0" id="85" orientation="1"/>
+                    <terminal x="0" y="-2" id="86" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">N</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="4" y="-11.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{ad489374-d2a0-4187-a13d-66d9c5007068}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>N</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="490" y="480" z="10" freezeLabel="false" prefix="" uuid="{7cfb1826-f352-4538-9303-cd40f3aa6c56}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="87" orientation="0"/>
+                    <terminal x="2" y="0" id="88" orientation="3"/>
+                    <terminal x="-2" y="0" id="89" orientation="1"/>
+                    <terminal x="0" y="-2" id="90" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">O</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="8" y="-12.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{d9915dc7-5cc2-404d-8bad-910e6a56c529}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>O</text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="310" y="310" z="10" freezeLabel="false" prefix="" uuid="{41495389-6332-44d4-ab8a-98006d73d1ad}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="75" orientation="3"/>
-                    <terminal x="16" y="-20" id="76" orientation="1"/>
-                    <terminal x="0" y="-4" id="77" orientation="2"/>
+                    <terminal x="-16" y="-20" id="91" orientation="3"/>
+                    <terminal x="16" y="-20" id="92" orientation="1"/>
+                    <terminal x="0" y="-4" id="93" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1714,9 +1939,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="310" y="220" z="10" freezeLabel="false" prefix="" uuid="{ce23e961-15f6-48f8-9823-7638c7fb6ef8}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="78" orientation="3"/>
-                    <terminal x="16" y="-20" id="79" orientation="1"/>
-                    <terminal x="0" y="-4" id="80" orientation="2"/>
+                    <terminal x="-16" y="-20" id="94" orientation="3"/>
+                    <terminal x="16" y="-20" id="95" orientation="1"/>
+                    <terminal x="0" y="-4" id="96" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1730,7 +1955,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="540" y="250" z="10" freezeLabel="false" prefix="" uuid="{36c1f67f-fa67-459f-afc6-f3585445cfce}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="81" orientation="0"/>
+                    <terminal x="0" y="-16" id="97" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1744,9 +1969,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="510" y="310" z="10" freezeLabel="false" prefix="" uuid="{2eb13a7e-e10b-48cd-b082-37eea33b35c6}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="82" orientation="3"/>
-                    <terminal x="16" y="-20" id="83" orientation="1"/>
-                    <terminal x="0" y="-4" id="84" orientation="2"/>
+                    <terminal x="-16" y="-20" id="98" orientation="3"/>
+                    <terminal x="16" y="-20" id="99" orientation="1"/>
+                    <terminal x="0" y="-4" id="100" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1760,9 +1985,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="310" y="280" z="10" freezeLabel="false" prefix="" uuid="{12738d2c-27b3-43e8-a533-742d0cb05530}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="85" orientation="3"/>
-                    <terminal x="16" y="-20" id="86" orientation="1"/>
-                    <terminal x="0" y="-4" id="87" orientation="2"/>
+                    <terminal x="-16" y="-20" id="101" orientation="3"/>
+                    <terminal x="16" y="-20" id="102" orientation="1"/>
+                    <terminal x="0" y="-4" id="103" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1776,7 +2001,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/20_home_appliances/appareil_de_cuisson.elmt" x="690" y="360" z="10" freezeLabel="false" prefix="" uuid="{aede6c73-db69-47ab-bac7-672846f9ccde}" orientation="2">
                 <terminals>
-                    <terminal x="0" y="-8" id="88" orientation="0"/>
+                    <terminal x="0" y="-8" id="104" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1790,9 +2015,9 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="510" y="370" z="10" freezeLabel="false" prefix="" uuid="{954f5e96-9fc2-4169-afd1-e81bfb4d8124}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="89" orientation="3"/>
-                    <terminal x="16" y="-20" id="90" orientation="1"/>
-                    <terminal x="0" y="-4" id="91" orientation="2"/>
+                    <terminal x="-16" y="-20" id="105" orientation="3"/>
+                    <terminal x="16" y="-20" id="106" orientation="1"/>
+                    <terminal x="0" y="-4" id="107" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1806,7 +2031,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="540" y="310" z="10" freezeLabel="false" prefix="" uuid="{4f3f35d2-a9e7-44cf-bada-979ebda106d3}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="92" orientation="0"/>
+                    <terminal x="0" y="-16" id="108" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1820,7 +2045,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="540" y="370" z="10" freezeLabel="false" prefix="" uuid="{48fe5595-6e52-438d-a3d5-3138c9d3a4a6}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="93" orientation="0"/>
+                    <terminal x="0" y="-16" id="109" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1834,7 +2059,7 @@
             </element>
             <element type="embed://import/10_electric/11_singlepole/500_home_installation/30_architectural/pc1.elmt" x="540" y="190" z="10" freezeLabel="false" prefix="" uuid="{08066e5c-5a6b-4aea-832a-35e2eaf9175c}" orientation="3">
                 <terminals>
-                    <terminal x="0" y="-16" id="94" orientation="0"/>
+                    <terminal x="0" y="-16" id="110" orientation="0"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
@@ -1848,15 +2073,34 @@
             </element>
             <element type="embed://import/10_electric/91_en_60617/en_60617_03/en_60617_03_02/en_60617_03_02_05.elmt" x="510" y="250" z="10" freezeLabel="false" prefix="" uuid="{a5de01b8-9ebe-489a-a146-62c16800a9cc}" orientation="3">
                 <terminals>
-                    <terminal x="-16" y="-20" id="95" orientation="3"/>
-                    <terminal x="16" y="-20" id="96" orientation="1"/>
-                    <terminal x="0" y="-4" id="97" orientation="2"/>
+                    <terminal x="-16" y="-20" id="111" orientation="3"/>
+                    <terminal x="16" y="-20" id="112" orientation="1"/>
+                    <terminal x="0" y="-4" id="113" orientation="2"/>
                 </terminals>
                 <inputs/>
                 <elementInformations/>
                 <dynamic_texts>
                     <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="5" y="2.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{95bb5657-12fd-4b54-9ff7-93535dc087f3}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
                         <text></text>
+                        <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                </dynamic_texts>
+                <texts_groups/>
+            </element>
+            <element type="embed://import/10_electric/10_allpole/114_connections/bod.elmt" x="860" y="480" z="10" freezeLabel="false" prefix="" uuid="{c5e6b171-f0b9-4516-962a-bf07c37ce373}" orientation="0">
+                <terminals>
+                    <terminal x="0" y="2" id="114" orientation="0"/>
+                    <terminal x="2" y="0" id="115" orientation="3"/>
+                    <terminal x="-2" y="0" id="116" orientation="1"/>
+                    <terminal x="0" y="-2" id="117" orientation="2"/>
+                </terminals>
+                <inputs/>
+                <elementInformations>
+                    <elementInformation name="label" show="1">Q</elementInformation>
+                </elementInformations>
+                <dynamic_texts>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="4" y="-12.5" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{4db33da3-5061-40f7-b345-d5b98c45756a}" keep_visual_rotation="false" text_from="ElementInfo" Valignment="AlignTop">
+                        <text>Q</text>
                         <info_name>label</info_name>
                     </dynamic_elmt_text>
                 </dynamic_texts>
@@ -1891,19 +2135,16 @@
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{6fdadb2d-2fd5-426d-9c38-f561ab32259c}" condsize="1" numsize="7" element2="{b183a056-5254-4804-a6c4-e10698a40dc4}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{b183a056-5254-4804-a6c4-e10698a40dc4}" condsize="1" numsize="7" element2="{686e0c34-3e4e-4ee5-987d-0f301702997e}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{c5e6b171-f0b9-4516-962a-bf07c37ce373}" condsize="1" numsize="7" element2="{f6d9f5d0-4c0a-4e0c-bbf6-7c584e1a50a6}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q16 2P  16A (L2-N)" element1_label="Q" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{00cd347f-d7f5-42a3-9835-8c6d93a4aabb}" condsize="1" numsize="7" element2="{98db888e-8706-4d33-8f27-000f7194bccd}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{13a169d9-e203-4827-a82b-03e872834017}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="Q14 2P  20A (L3-N)" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{b183a056-5254-4804-a6c4-e10698a40dc4}" condsize="1" numsize="7" element2="{686e0c34-3e4e-4ee5-987d-0f301702997e}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{9dcc613c-6310-4c3e-bdc4-dbad8cf67e65}" condsize="1" numsize="7" element2="{a0d49e5b-1698-4b0e-a45f-a2c39713ec25}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{70eb495d-96f1-4ccf-b66e-302f53908a73}" terminalname2="" element2_label="Q12 2P  20A (L1-N)" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{ecd88884-1b41-4043-8ab8-0f595067c3c4}" condsize="1" numsize="7" element2="{9dcc613c-6310-4c3e-bdc4-dbad8cf67e65}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{c7e57526-0acd-48d1-9c8c-5abd10673837}" condsize="1" numsize="7" element2="{b39fd784-6f6d-4827-97c4-481e6cecbca1}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{13a169d9-e203-4827-a82b-03e872834017}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="Q15 2P  20A (L1-N)" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{686e0c34-3e4e-4ee5-987d-0f301702997e}" condsize="1" numsize="7" element2="{a0d49e5b-1698-4b0e-a45f-a2c39713ec25}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{70eb495d-96f1-4ccf-b66e-302f53908a73}" terminalname2="" element2_label="Q12 2P  20A (L1-N)" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -1921,7 +2162,16 @@
             <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Socle de prise de courant avec protection" bicolor="false" element1="{78e9e471-1493-4682-8cfb-34b89629a632}" condsize="1" numsize="7" element2="{09d7aab1-8d00-4671-b8f7-9f649083368b}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{4e1248b5-7b76-42a0-a80e-7c60fd5fadf4}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Socle de prise de courant avec protection" bicolor="false" element1="{4f3f35d2-a9e7-44cf-bada-979ebda106d3}" condsize="1" numsize="7" element2="{2eb13a7e-e10b-48cd-b082-37eea33b35c6}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{4e1248b5-7b76-42a0-a80e-7c60fd5fadf4}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{58100820-f9de-432d-b658-2e66925cf755}" condsize="1" numsize="7" element2="{cbf8b4e1-5a55-48fb-872f-811df1b7392f}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="M" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{50ccfeda-1ea9-4af8-8a02-4de0efcd116b}" condsize="1" numsize="7" element2="{89412f89-763c-4719-9e5f-5ddc0661c6c7}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q13 2P  20A (L2-N)" element1_label="N" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{7cfb1826-f352-4538-9303-cd40f3aa6c56}" condsize="1" numsize="7" element2="{00cd347f-d7f5-42a3-9835-8c6d93a4aabb}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q14 2P  20A (L3-N)" element1_label="O" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{4b81c62c-ad22-4674-9c81-2a892f8e6c3d}" condsize="1" numsize="7" element2="{c7e57526-0acd-48d1-9c8c-5abd10673837}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q15 2P  20A (L1-N)" element1_label="P" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{89412f89-763c-4719-9e5f-5ddc0661c6c7}" condsize="1" numsize="7" element2="{208f623c-04ce-46e2-a961-ca984849be11}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{70eb495d-96f1-4ccf-b66e-302f53908a73}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="Q13 2P  20A (L2-N)" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -1934,6 +2184,12 @@
                 <sequentialNumbers/>
             </conductor>
             <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Socle de prise de courant avec protection" bicolor="false" element1="{36c1f67f-fa67-459f-afc6-f3585445cfce}" condsize="1" numsize="7" element2="{a5de01b8-9ebe-489a-a146-62c16800a9cc}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{4e1248b5-7b76-42a0-a80e-7c60fd5fadf4}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{58100820-f9de-432d-b658-2e66925cf755}" condsize="1" numsize="7" element2="{a0d49e5b-1698-4b0e-a45f-a2c39713ec25}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" terminalname1="1" terminal2="{13a169d9-e203-4827-a82b-03e872834017}" terminalname2="" element2_label="Q12 2P  20A (L1-N)" element1_label="M" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{50ccfeda-1ea9-4af8-8a02-4de0efcd116b}" condsize="1" numsize="7" element2="{b1c96b4b-75a0-49d1-963a-6db27235fb08}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="N" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{a5de01b8-9ebe-489a-a146-62c16800a9cc}" condsize="1" numsize="7" element2="{954f5e96-9fc2-4169-afd1-e81bfb4d8124}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -1957,10 +2213,18 @@
             <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{2eb13a7e-e10b-48cd-b082-37eea33b35c6}" condsize="1" numsize="7" element2="{a5de01b8-9ebe-489a-a146-62c16800a9cc}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Socle de prise de courant avec protection" bicolor="false" element1="{48fe5595-6e52-438d-a3d5-3138c9d3a4a6}" condsize="1" numsize="7" element2="{954f5e96-9fc2-4169-afd1-e81bfb4d8124}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{4e1248b5-7b76-42a0-a80e-7c60fd5fadf4}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Appareil de cuisson" bicolor="false" element1="{aede6c73-db69-47ab-bac7-672846f9ccde}" condsize="1" numsize="7" element2="{c7e57526-0acd-48d1-9c8c-5abd10673837}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{46058bf0-c968-4e6e-911a-915cec1e6bca}" terminalname1="" terminal2="{70eb495d-96f1-4ccf-b66e-302f53908a73}" terminalname2="" element2_label="Q15 2P  20A (L1-N)" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Disjoncteur unipolaire" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Appareil de cuisson" bicolor="false" element1="{aede6c73-db69-47ab-bac7-672846f9ccde}" condsize="1" numsize="7" element2="{c7e57526-0acd-48d1-9c8c-5abd10673837}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{46058bf0-c968-4e6e-911a-915cec1e6bca}" terminalname1="" terminal2="{70eb495d-96f1-4ccf-b66e-302f53908a73}" terminalname2="" element2_label="Q15 2P  20A (L1-N)" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+            <conductor num="" conductor_color="" type="multi" element2_name="Socle de prise de courant avec protection" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{954f5e96-9fc2-4169-afd1-e81bfb4d8124}" condsize="1" numsize="7" element2="{48fe5595-6e52-438d-a3d5-3138c9d3a4a6}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{4e1248b5-7b76-42a0-a80e-7c60fd5fadf4}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <segment orientation="horizontal" length="10"/>
+                <segment orientation="horizontal" length="0"/>
+                <segment orientation="horizontal" length="-10"/>
+                <segment orientation="horizontal" length="0"/>
+                <segment orientation="horizontal" length="10"/>
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Socle de prise de courant avec protection" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{2eb13a7e-e10b-48cd-b082-37eea33b35c6}" condsize="1" numsize="7" element2="{4f3f35d2-a9e7-44cf-bada-979ebda106d3}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname1="" terminal2="{4e1248b5-7b76-42a0-a80e-7c60fd5fadf4}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{09d7aab1-8d00-4671-b8f7-9f649083368b}" condsize="1" numsize="7" element2="{b7c2aa55-7d02-4306-b86c-3059ecf65b99}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -1969,7 +2233,13 @@
             <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{b7c2aa55-7d02-4306-b86c-3059ecf65b99}" condsize="1" numsize="7" element2="{41495389-6332-44d4-ab8a-98006d73d1ad}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname1="" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{7cfb1826-f352-4538-9303-cd40f3aa6c56}" condsize="1" numsize="7" element2="{98db888e-8706-4d33-8f27-000f7194bccd}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="O" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Socle de prise de courant avec protection" bicolor="false" element1="{55ecb149-6f31-4f50-a390-c3765c73e484}" condsize="1" numsize="7" element2="{208f623c-04ce-46e2-a961-ca984849be11}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{4e1248b5-7b76-42a0-a80e-7c60fd5fadf4}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
+                <sequentialNumbers/>
+            </conductor>
+            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="connexion" bicolor="false" element1="{4b81c62c-ad22-4674-9c81-2a892f8e6c3d}" condsize="1" numsize="7" element2="{b39fd784-6f6d-4827-97c4-481e6cecbca1}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" terminalname1="2" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="P" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Interrupteur différentiel" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Folio précédent" bicolor="false" element1="{9933febb-bc5b-4c55-a62a-bca72c8a6257}" condsize="1" numsize="7" element2="{be15a436-f176-4d07-9424-378ba66defa6}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{d7fd0bec-9f05-4651-a50b-29d7ffabeb41}" terminalname1="1" terminal2="{fb125811-0f72-4818-a8fb-61d094e03425}" terminalname2="" element2_label="ID2 4P 40A 30 mA  Type A" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -1984,13 +2254,7 @@
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{b39fd784-6f6d-4827-97c4-481e6cecbca1}" condsize="1" numsize="7" element2="{98db888e-8706-4d33-8f27-000f7194bccd}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{a0d49e5b-1698-4b0e-a45f-a2c39713ec25}" condsize="1" numsize="7" element2="{cbf8b4e1-5a55-48fb-872f-811df1b7392f}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{13a169d9-e203-4827-a82b-03e872834017}" terminalname1="" terminal2="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname2="" element2_label="" element1_label="Q12 2P  20A (L1-N)" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
             <conductor num="_" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Socle de prise de courant avec protection" bicolor="false" element1="{41b079e2-67ea-4ce5-8a89-5a3ff5cfe964}" condsize="1" numsize="7" element2="{72430ab6-e51f-4c1b-9d58-3fda769b8beb}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{4e1248b5-7b76-42a0-a80e-7c60fd5fadf4}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="" userx="300" usery="340" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
-                <sequentialNumbers/>
-            </conductor>
-            <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Disjoncteur unipolaire" bicolor="false" element1="{89412f89-763c-4719-9e5f-5ddc0661c6c7}" condsize="1" numsize="7" element2="{b1c96b4b-75a0-49d1-963a-6db27235fb08}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{13a169d9-e203-4827-a82b-03e872834017}" terminalname1="" terminal2="{f0a5d4b3-4bd7-4f03-897c-d527c757d7d0}" terminalname2="" element2_label="" element1_label="Q13 2P  20A (L2-N)" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
                 <sequentialNumbers/>
             </conductor>
             <conductor num="" conductor_color="" type="multi" element2_name="Liaison en T" x="0" y="0" displaytext="1" vertirotatetext="270" onetextperfolio="0" color2="#000000" horizrotatetext="0" element1_name="Liaison en T" bicolor="false" element1="{98db888e-8706-4d33-8f27-000f7194bccd}" condsize="1" numsize="7" element2="{b1c96b4b-75a0-49d1-963a-6db27235fb08}" tension_protocol="" dash-size="2" bus="" freezeLabel="false" conductor_section="" vertical-alignment="AlignRight" terminal1="{ae8e9b1b-a6fd-4871-b637-4ca7f0b00a1f}" terminalname1="" terminal2="{d3e3ab3e-d37c-498a-93c9-23ba736a200a}" terminalname2="" element2_label="" element1_label="" function="" horizontal-alignment="AlignBottom" text_color="#000000" formula="" cable="">
@@ -2659,6 +2923,49 @@ License: see http://qelectrotech.org/wiki/doc/elements_license</informations>
                                         <info_name>label</info_name>
                                     </dynamic_text>
                                     <terminal type="Generic" x="13" y="0" name="1" uuid="{d7fd0bec-9f05-4651-a50b-29d7ffabeb41}" orientation="e"/>
+                                </description>
+                            </definition>
+                        </element>
+                    </category>
+                    <category name="114_connections">
+                        <names>
+                            <name lang="cs">Spojení</name>
+                            <name lang="da">Forbindelser</name>
+                            <name lang="de">Verbindungen</name>
+                            <name lang="el">Ενώσεις</name>
+                            <name lang="en">Connections</name>
+                            <name lang="es">Conexiones</name>
+                            <name lang="fr">Connections</name>
+                            <name lang="hu">Csatlakozások</name>
+                            <name lang="it">Collegamenti</name>
+                            <name lang="ja">接続</name>
+                            <name lang="nl">Verbindingen</name>
+                            <name lang="pl">Połączenia</name>
+                            <name lang="pt_BR">Conexões</name>
+                            <name lang="ru">Соединения</name>
+                        </names>
+                        <element name="bod.elmt">
+                            <definition type="element" link_type="simple" hotspot_x="10" hotspot_y="10" width="20" height="20" version="0.100.0">
+                                <uuid uuid="{eabcfb99-4237-b605-8f98-a4a9b35ca287}"/>
+                                <names>
+                                    <name lang="ca">connexió</name>
+                                    <name lang="cs">Bod</name>
+                                    <name lang="de">Verbindung</name>
+                                    <name lang="en">connection</name>
+                                    <name lang="fr">connexion</name>
+                                    <name lang="hu">Keresztezés pont alakzatban</name>
+                                </names>
+                                <informations>edited with "QET_ElementScaler"</informations>
+                                <description>
+                                    <ellipse x="-2" y="-2" antialias="false" style="line-style:normal;line-weight:normal;filling:black;color:black" width="4" height="4"/>
+                                    <dynamic_text Halignment="AlignLeft" frame="false" x="-11" y="-14.5" z="2" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" text_width="-1" uuid="{2aef950d-c62d-4d3c-939b-3e81653d5244}" keep_visual_rotation="false" Valignment="AlignTop" text_from="ElementInfo">
+                                        <text/>
+                                        <info_name>label</info_name>
+                                    </dynamic_text>
+                                    <terminal type="Generic" x="2" y="0" name="4" uuid="{9cc2fc56-976f-49ac-a0f8-63eb85f716c2}" orientation="e"/>
+                                    <terminal type="Generic" x="-2" y="0" name="3" uuid="{3c4b4f5e-98a2-4daa-9a47-40b8e018166e}" orientation="w"/>
+                                    <terminal type="Generic" x="0" y="2" name="2" uuid="{8d99aa04-def0-4573-a0e8-41229ed2f1dc}" orientation="s"/>
+                                    <terminal type="Generic" x="0" y="-2" name="1" uuid="{f2e49ff6-ee59-492e-a6ad-82708479afd6}" orientation="n"/>
                                 </description>
                             </definition>
                         </element>
