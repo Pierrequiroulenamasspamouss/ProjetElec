@@ -1,0 +1,2 @@
+Sur le plan Qelectrotech, Menuiserie 3/3, j'ai mis 3G2,5mm² pour le boiler. du 1,5mm² fonctionne aussi car c'est un 16A, mais je me dis que le 2,5 
+peut être mis, donc pour garder une taille commune, pour ne pas avoir un petit bout de 1,5 que là, on peut mettre du 2,5.
