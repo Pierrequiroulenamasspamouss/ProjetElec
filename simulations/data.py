@@ -289,7 +289,7 @@ tubes_fluo_t5 = Machine(
     category="Éclairage",
     power_nominal=70.0 * 18.0,  # 70 tubes LED T5 HF 18W = 1260W (Ledvance)
     power_type="mono",
-    cos_phi=0.90,  # Datasheet Ledvance : lambda > 0.90. TODO : Pas certain que ce soit la bonne valeur ? 
+    cos_phi=0.90,  # Datasheet Ledvance : Displacement factor = 0.90.
     daily_runtime_hours=8.0,
     notes="70 tubes LED T5 HF HE35 P 1449 mm 18W 865 (Ledvance)."
 )
