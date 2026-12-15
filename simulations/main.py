@@ -271,6 +271,15 @@ def main():
     # test z_equivalent
     print("Z_eq atelier tri =", results["z_eq_atelier"])
 
+    #Calculs Fourier par fonction en fourier.py
+    fourier = analyse_fourier(current_file)
+    print(f"THD = {fourier['thd']*100:.1f} % -> apres filtrage : {fourier['thd_filtre']*100:.1f} %")
+    for k, L in fourier["L_filtres"].items():
+        print(f"Filtre rang {k} : C = {fourier['C_filtre']*1e6:.0f} µF; L = {L*1000:.2f} mH")
+
+
+
+""" TESTS FOURIER -> normalement tout est en fonction mais on sait jamais
     # Fourier pour une période 200 points
     i_vals = parse_csv(current_file)["valeurs"]
     une_periode = i_vals[ : 200]
@@ -290,6 +299,11 @@ def main():
     thd_filtre = np.sqrt(np.sum(ampl_filtre[2:]**2))/ ampl_filtre[1]
     print(f"THD apres filtrage = {thd_filtre*100: .1f} %")
 
+    #filtre de bobine + condensateur
+    #On choisit un Condensateur (ici 100µF) pour calculer le L correspondant
+    print(f"L filtre rang 5 = {L_filtre(250 , 100e-6) * 1000: .2f} mH")
+    print(f"L filtre rang 7 = {L_filtre(350 , 100e-6) * 1000: .2f} mH")
+"""
 
 
 #    for m in ALL_MACHINES:

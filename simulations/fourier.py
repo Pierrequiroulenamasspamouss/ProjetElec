@@ -105,4 +105,61 @@ def analyze_and_plot_current(csv_path: Path, plot: bool = True) -> Dict[str, flo
         "i_max": i_max,
         "i_min": i_min,
         "i_mean": i_mean,
+
     }
+
+
+def L_filtre(f0: float, C: float) -> float:
+    """Inductance L d'un filtre LC série avec f0 (Hz) et un C donné"""
+    return 1/((2 * np.pi * f0)**2 * C) 
+
+
+def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_filtre: float =100e-6, rangs_filtre=(5,7)) -> Dict[str, object]:
+    
+    # Fourier pour une période 200 points
+    i_vals = parse_csv(csv_path)["valeurs"]
+    freqs, ampl = analyze_harmonics(i_vals[:n_periode], fs)
+    
+    #Calcul de THD = taux de distortion harmonique ; a quel point ca diverge du sinus qu'on caonnais tous
+    thd = np.sqrt(np.sum(ampl[2:]**2))/ ampl[1]
+
+    #On a THD assez haut +-43% on av donc filter/enlever les valeurs qui contribuent beacoup au changement
+    #filtrage des signaux harmoniques (rang 5 et 7 car plus grande contribution)
+    ampl_filtre = ampl.copy()
+    for k in rangs_filtre:
+        ampl_filtre[k] = 0
+    thd_filtre = np.sqrt(np.sum(ampl_filtre[2:]**2))/ ampl_filtre[1] #tdh apres filtrage
+
+    #filtre de bobine + condensateur en serie
+    #On choisit un Condensateur pour calculer le L correspondant
+    L_filtres = {k: L_filtre(freqs[k], C_filtre) for k in rangs_filtre} # difference entre nom avec et sans s
+
+    #plot des signaux harmoniques utilisées et leurs contributions/amplitude
+    plt.figure()
+    plt.bar(freqs[:20], ampl[:20], width=30, color = "purple")
+    plt.xlabel("Fréquence [Hz]")
+    plt.ylabel("Amplitude [A]")
+    plt.grid(True)
+    plt.savefig(SIM_DIR / "spectre_harmonique.png", dpi=200)
+    plt.close()
+
+    #plot du signal avatn + apres filtrage
+    une_periode = i_vals[:n_periode]
+    x = np.fft.rfft(une_periode)
+    for k in rangs_filtre:
+        x[k]=0
+    i_filtre = np.fft.irfft(x, n=n_periode)
+    t_ms = np.arange(n_periode)/fs * 1000
+
+    plt.figure()
+    plt.plot(t_ms, une_periode, label="Courant mesuré")
+    plt.plot(t_ms, i_filtre, label="apres filtrage")
+    plt.xlabel("temps [ms]")
+    plt.ylabel("Courant [A]")
+    plt.grid(True)
+    plt.legend()
+    plt.savefig(SIM_DIR / "signale_filtre.png", dpi = 200)
+    plt.close()
+
+
+    return {"freqs" : freqs, "ampl" : ampl, "thd" : thd, "thd_filtre" : thd_filtre, "C_filtre": C_filtre ,"L_filtres" : L_filtres}
