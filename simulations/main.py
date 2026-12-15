@@ -1,4 +1,5 @@
 import math
+import numpy as np
 
 
 # Importation du modèle de données
@@ -269,6 +270,26 @@ def main():
 
     # test z_equivalent
     print("Z_eq atelier tri =", results["z_eq_atelier"])
+
+    # Fourier pour une période 200 points
+    i_vals = parse_csv(current_file)["valeurs"]
+    une_periode = i_vals[ : 200]
+    freqs, ampl = analyze_harmonics(une_periode, sampling_rate = 10000) #10 000 => 0,1ms
+    for k in range(0,20):
+        print(f"rang {k:2d} {freqs[k]:6.0f} Hz {ampl[k]:6.2f} A")
+    
+    #Calcul de THD = taux de distortion harmonique ; a quel point ca diverge du sinus qu'on caonnais tous
+    thd = np.sqrt(np.sum(ampl[2:]**2))/ ampl[1]
+    print(f"THD = {thd*100:.1f} %")
+
+    #On a THD assez haut +-43% on av donc filter/enlever les valeurs qui contribuent beacoup au changement
+    #filtrage des signaux harmoniques (rang 5 et 7 car plus grande contribution)
+    ampl_filtre = ampl.copy()
+    ampl_filtre[5] = 0
+    ampl_filtre[7] = 0
+    thd_filtre = np.sqrt(np.sum(ampl_filtre[2:]**2))/ ampl_filtre[1]
+    print(f"THD apres filtrage = {thd_filtre*100: .1f} %")
+
 
 
 #    for m in ALL_MACHINES:
