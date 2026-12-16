@@ -15,6 +15,7 @@ current_file = BASE_DIR / "CurrentValues.csv"
 frequence = 50
 U_reseau = 400
 cos_phi_cible = 0.95
+R_ligne_mesure = 0.545 #mesure + calcul kot Gauthier (bouilloire)
 
 @dataclass
 class Machine:
@@ -35,6 +36,7 @@ class Machine:
         voltage: Tension efficace entre phases (400V en tri, 230V en mono)
         days_per_year: Nombre de jours ouvrés / d'utilisation par an
         rpm: Vitesse de rotation nominale du moteur en tr/min (optionnel)
+        source: Origine des données
         notes: Informations complémentaires / références datasheet
     """
     name: str
@@ -50,6 +52,7 @@ class Machine:
     voltage: Optional[float] = None
     days_per_year: int = 250
     rpm: Optional[int] = None
+    source: str = "estimée" #'fiche technique', 'mesurée' ou 'estimée'
     notes: str = ""
     def __post_init__(self):
         # IA ici pour les erreurs 
@@ -136,6 +139,11 @@ class Machine:
     def z_complex(self) -> complex:
         """Impédance complexe via Z = R + jX"""
         return self.resistance + 1j *self.reactance # askip il faut 1j car j ne suffit pas
+
+    @property
+    def i_complex(self) -> complex:
+        """courant complexe par Loi d'ohm I = V / Z """
+        return self.phase_voltage / self.z_complex
 
     
 
@@ -231,6 +239,7 @@ cafetiere = Machine(
     power_type="mono",
     daily_runtime_hours=(40.0 * 2.0) / 60.0,  # 40 cafés de 2 min = 1.333 h
     standby_power=1.0,
+    source="estimée",
     notes="AJUSTER AVEC DES VRAIES MESURES. 40 cafés/jour, 1W conso en veille"
 )
 
@@ -240,16 +249,18 @@ bouilloire = Machine(
     power_nominal=2000.0,
     power_type="mono",
     daily_runtime_hours=(7.0 * 3.25) / 60.0,  # 7L à 3.25 min/L = 22.75 min = 0.379 h
+    source="fiche technique", #aussi reverifiée par mesures
     notes="AJUSTER AVEC DES VRAIES MESURES. 7 litres d'eau à 3.25 min/L"
 )
 
 micro_ondes = Machine(
     name="Micro-ondes",
     category="Cuisine",
-    power_nominal=700.0,
+    power_nominal=1488.0, #mesure wattmetre
     power_type="mono",
-    cos_phi=0.95,  # gros transfo dedans donc probablement pas 1. 
+    cos_phi=0.96,  # gros transfo dedans donc probablement pas 1. --> mesure wattmetre
     daily_runtime_hours=10.0 / 60.0,  # 10 min = 0.167 h
+    source="mesurée",
     notes="AJUSTER AVEC DES VRAIES MESURES. 10 minutes par jour. ajouter conso passive ? "
 )
 
@@ -260,6 +271,7 @@ taque_electrique = Machine(
     power_type="mono",
     daily_runtime_hours=80.0 / 60.0,  # 80 min = 1.333 h
     standby_power=1.5,  # trouvé sur google
+    source="estimée",
     notes="80 minutes par jour. Conso passive discutable"
 )
 
@@ -270,6 +282,7 @@ boiler_sous_evier = Machine(
     power_type="mono",
     daily_runtime_hours=1.0,  # 1h par jour pour chauffer 3L
     standby_power= 5, # 5 W conso passive car petit boiler
+    source="estimée",
     notes="Chauffe de 3L d'eau par jour."
 )
 
@@ -281,6 +294,7 @@ tubes_led = Machine(
     power_type="mono",
     cos_phi=0.95,  # source : internet
     daily_runtime_hours=8.0,
+    source="estimée",
     notes="80 tubes LED de 15W chacun. "
 )
 
@@ -291,6 +305,7 @@ tubes_fluo_t5 = Machine(
     power_type="mono",
     cos_phi=0.90,  # Datasheet Ledvance : Displacement factor = 0.90.
     daily_runtime_hours=8.0,
+    source="fiche technique",
     notes="70 tubes LED T5 HF HE35 P 1449 mm 18W 865 (Ledvance)."
 )
 
@@ -305,6 +320,7 @@ scie_a_panneaux = Machine(
     load_factor=0.75,
     daily_runtime_hours=1.0,
     rpm=1430,
+    source="fiche technique",
     notes="Holzmann FKS400VF3200 (2,9 kW utiles, lame ~4000 tr/min) - Moteur RS PRO 3 kW 4P"
 )
 
@@ -317,6 +333,7 @@ scie_radiale = Machine(
     load_factor=0.50,
     daily_runtime_hours=3.0,
     rpm=2900,
+    source="fiche technique",
     notes="DeWalt DW721KN, 3x400V - Moteur RS PRO 3 kW 2P )"
 )
 
@@ -329,6 +346,7 @@ aspiration_centralisee = Machine(
     load_factor=1.0,
     daily_runtime_hours=90.0 / 60.0,  # 1.5 h
     rpm=2900,
+    source="fiche technique",
     notes="LTDA industriel, 3x400V - Moteur RS PRO 3 kW 2P "
 )
 
@@ -341,6 +359,7 @@ scie_sur_table = Machine(
     load_factor=0.50,
     daily_runtime_hours=3.0,
     rpm=1430,
+    source="fiche technique",
     notes="Torros TKS316PRO 400V (2,8 kW utiles) - Moteur RS PRO 3 kW 4P "
 )
 
@@ -354,6 +373,7 @@ ponceuse = Machine(
     load_factor=1.0,
     daily_runtime_hours=20.0 / 60.0,  # Oui je suis chiant à remettre le calcul 
     rpm=2780,
+    source="fiche technique",
     notes="Scantool 230V mono - Moteur Leroy-Somer LS 80 P 2P "
 )
 
@@ -366,6 +386,7 @@ scie_a_ruban = Machine(
     load_factor=0.75,
     daily_runtime_hours=3.0,
     rpm=1445,
+    source="fiche technique",
     notes="Holzmann HBS470PROFI_400V (1,5 kW S1 / 2,1 kW S6) - Moteur RS PRO 1,5 kW 4P "
 )
 

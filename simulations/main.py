@@ -1,5 +1,6 @@
 import math
 import numpy as np
+import csv
 
 
 # Importation du modèle de données
@@ -276,6 +277,25 @@ def main():
     print(f"THD = {fourier['thd']*100:.1f} % -> apres filtrage : {fourier['thd_filtre']*100:.1f} %")
     for k, L in fourier["L_filtres"].items():
         print(f"Filtre rang {k} : C = {fourier['C_filtre']*1e6:.0f} µF; L = {L*1000:.2f} mH")
+
+    #affiche de tableau (IA)
+    print(f"\n{'Charge':24s} {'Source':16s} {'U':>5s} {'P (W)':>7s} {'Q (var)':>8s} {'S (VA)':>7s} {'cos':>5s} {'rendement':>5s} {'|I| (A)':>8s} {'déphasage':>7s} {'Z (ohm)':>18s}")
+    for m in ALL_MACHINES:
+        I = m.i_complex
+        Z = m.z_complex
+        print(f"{m.name:24s} {m.source:16s} {m.voltage:5.0f} {m.active_power_absorbed:7.0f} {m.reactive_power:8.0f} "
+            f"{m.apparent_power:7.0f} {m.cos_phi:5.2f} {m.efficiency:5.2f} {abs(I):8.2f} "
+            f"{np.degrees(np.angle(I)):6.1f}° {Z.real:7.1f} + j{Z.imag:6.1f}")
+
+    #Tableau en Excel (IA je savasi pas comment le faire)
+    with open(SIM_DIR / "tableau_charges.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["Charge", "Source", "U (V)", "P (W)", "Q (var)", "S (VA)", "cos phi", "rendement",
+                    "|I| (A)", "déphasage (°)", "R (ohm)", "X (ohm)"])
+        for m in ALL_MACHINES:
+            I, Z = m.i_complex, m.z_complex
+            valeurs = [m.voltage, m.active_power_absorbed, m.reactive_power, m.apparent_power, m.cos_phi, m.efficiency, abs(I), np.degrees(np.angle(I)), Z.real, Z.imag]
+            w.writerow([m.name, m.source] + [f"{v:.2f}".replace(".", ",") for v in valeurs])
 
 
 
