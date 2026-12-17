@@ -178,6 +178,7 @@ def generate_latex_results_file(res: dict, cur: dict):
             f.write(f"\\newcommand{{\\ValEDay{safe_id}}}{{{m.daily_energy_active_wh:.1f}}}\n")
             f.write(f"\\newcommand{{\\ValEYear{safe_id}}}{{{m.annual_energy_active_kwh:.1f}}}\n")
 
+        f.write("% --- Atelier ---\n")
         atelier_pn_total = sum(m.base_power_w for m in ATELIER_MACHINES)
         f.write(f"\\newcommand{{\\ValPnAtelierTotal}}{{{atelier_pn_total:.0f}}}\n")
         f.write(f"\\newcommand{{\\ValPabsAtelierTotal}}{{{res['atelier_p_abs']:.1f}}}\n")
@@ -186,6 +187,8 @@ def generate_latex_results_file(res: dict, cur: dict):
         f.write(f"\\newcommand{{\\ValCosPhiAtelier}}{{{res['atelier_cos_phi']:.2f}}}\n")
         f.write(f"\\newcommand{{\\ValEAtelierDay}}{{{res['atelier_e_day']:.1f}}}\n")
         f.write(f"\\newcommand{{\\ValEAtelierYear}}{{{res['atelier_e_year']:.1f}}}\n\n")
+        f.write(f"\\newcommand{{\\Zatelier}}{{{res['z_eq_atelier']:.1f}}}\n\n")
+                
 
         f.write("% --- Bornes VE ---\n")
         f.write(f"\\newcommand{{\\ValEVeAnWh}}{{{res['ev_e_year'] * 1000.0:.0f}}}\n")
@@ -287,11 +290,16 @@ def main():
             f"{m.apparent_power:7.0f} {m.cos_phi:5.2f} {m.efficiency:5.2f} {abs(I):8.2f} "
             f"{np.degrees(np.angle(I)):6.1f}° {Z.real:7.1f} + j{Z.imag:6.1f}")
 
-    #Tableau en Excel (IA je savasi pas comment le faire)
+
+    # Calculs pour cables
+    
+
+
+    # Tableau en Excel (IA je savasi pas comment le faire)
     with open(SIM_DIR / "tableau_charges.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["Charge", "Source", "U (V)", "P (W)", "Q (var)", "S (VA)", "cos phi", "rendement",
-                    "|I| (A)", "déphasage (°)", "R (ohm)", "X (ohm)"])
+                    "|I| (A)", "déphasage (°)", "R (ohm)", "X (ohm)", "Origine de la donnée"])
         for m in ALL_MACHINES:
             I, Z = m.i_complex, m.z_complex
             valeurs = [m.voltage, m.active_power_absorbed, m.reactive_power, m.apparent_power, m.cos_phi, m.efficiency, abs(I), np.degrees(np.angle(I)), Z.real, Z.imag]

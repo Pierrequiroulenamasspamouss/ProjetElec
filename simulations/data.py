@@ -205,6 +205,7 @@ class SolarSystem:
     annual_sun_hours: float = 1000.0   # Heures équivalentes plein soleil en Belgique (h/an)
     target_production_share: float = 1/3  # Objectif 1/3 de la consommation totale annuelle
 
+    
 
 @dataclass
 class EVChargingSystem:
@@ -418,3 +419,11 @@ ATELIER_MACHINES: List[Machine] = [
 ]
 
 ALL_MACHINES: List[Machine] = CUISINE_MACHINES + ECLAIRAGE_MACHINES + ATELIER_MACHINES
+
+marge = 15  #[m]
+# CABLES (longueurs)
+c16mm = 5+ marge/10 #[m]
+c5mm = 29 + marge 
+c4mm = 8 +marge
+c2_5mm = 31 +marge
+

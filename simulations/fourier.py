@@ -120,18 +120,23 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
     i_vals = parse_csv(csv_path)["valeurs"]
     freqs, ampl = analyze_harmonics(i_vals[:n_periode], fs)
     
-    #Calcul de THD = taux de distortion harmonique ; a quel point ca diverge du sinus qu'on caonnais tous
+    #Calcul de THD = taux de distortion harmonique ; a quel point ca diverge du sinus qu'on connait tous
     thd = np.sqrt(np.sum(ampl[2:]**2))/ ampl[1]
 
-    #On a THD assez haut +-43% on av donc filter/enlever les valeurs qui contribuent beacoup au changement
+    # On a THD assez haut +-43% on av donc filter/enlever les valeurs qui contribuent beacoup au changement
     #filtrage des signaux harmoniques (rang 5 et 7 car plus grande contribution)
     ampl_filtre = ampl.copy()
     for k in rangs_filtre:
         ampl_filtre[k] = 0
     thd_filtre = np.sqrt(np.sum(ampl_filtre[2:]**2))/ ampl_filtre[1] #tdh apres filtrage
 
-    #filtre de bobine + condensateur en serie
-    #On choisit un Condensateur pour calculer le L correspondant
+    
+
+
+
+    # Filtre de bobine + condensateur en serie
+    
+    # On choisit un Condensateur pour calculer le L correspondant
     L_filtres = {k: L_filtre(freqs[k], C_filtre) for k in rangs_filtre} # difference entre nom avec et sans s
 
     #plot des signaux harmoniques utilisées et leurs contributions/amplitude
