@@ -249,7 +249,7 @@ bouilloire = Machine(
     power_nominal=2000.0,
     power_type="mono",
     daily_runtime_hours=(7.0 * 3.25) / 60.0,  # 7L à 3.25 min/L = 22.75 min = 0.379 h
-    source="fiche technique", #aussi reverifiée par mesures
+    source="mesurée", #aussi reverifiée par mesures
     notes="AJUSTER AVEC DES VRAIES MESURES. 7 litres d'eau à 3.25 min/L"
 )
 

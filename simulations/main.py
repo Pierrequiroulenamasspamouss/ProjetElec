@@ -299,7 +299,7 @@ def main():
 
 
 
-""" TESTS FOURIER -> normalement tout est en fonction mais on sait jamais
+#TESTS FOURIER -> normalement tout est en fonction mais on sait jamais
     # Fourier pour une période 200 points
     i_vals = parse_csv(current_file)["valeurs"]
     une_periode = i_vals[ : 200]
@@ -323,7 +323,7 @@ def main():
     #On choisit un Condensateur (ici 100µF) pour calculer le L correspondant
     print(f"L filtre rang 5 = {L_filtre(250 , 100e-6) * 1000: .2f} mH")
     print(f"L filtre rang 7 = {L_filtre(350 , 100e-6) * 1000: .2f} mH")
-"""
+
 
 
 #    for m in ALL_MACHINES:
