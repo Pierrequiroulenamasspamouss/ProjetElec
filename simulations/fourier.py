@@ -1,3 +1,29 @@
+"""
+fourier.py - Analyse harmonique (FFT) et filtrage du courant déformé
+
+Petit rappel sur les fonctions numpy.fft utilisées ici (pour que tout le monde s'y retrouve) :
+
+- np.fft.rfft(signal) :
+    Fait la FFT sur un signal réel (r = real). Comme le signal est réel, le spectre
+    est symétrique donc elle ne renvoie que les fréquences positives, sous forme de
+    nombres complexes (amplitude + phase).
+
+- np.fft.rfftfreq(N, d=1/fs) :
+    Donne les fréquences (en Hz) qui correspondent à chaque valeur renvoyée par rfft,
+    en fonction du nombre de points N et de la période d'échantillonnage d = 1/fs.
+    Avec 200 points à fs = 10 000 Hz, on a 1 période de 20 ms -> pas de 50 Hz (rang 1 = 50 Hz,
+    rang 5 = 250 Hz, rang 7 = 350 Hz, etc.).
+
+- np.abs(rfft(...)) * (2 / N) :
+    Le module donne la taille de chaque harmonique, mais numpy ne normalise pas par N.
+    On multiplie donc par 2/N pour retrouver la vraie amplitude en Ampères (et on divise
+    par 2 pour le rang 0 / composante continue, et le dernier point si N est pair).
+
+- np.fft.irfft(spectre, n=N) :
+    La FFT inverse : après avoir mis les rangs qu'on veut filtrer (5 et 7) à 0 dans le
+    tableau complexe de rfft, irfft reconstruit le signal temporel filtré.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
@@ -5,61 +31,24 @@ from typing import Dict, Tuple
 
 from data import SIM_DIR
 
+"""
+Différences entre les fourier transforms : 
 
-def plot_signal(signal: np.ndarray, sampling_rate: float) -> None:
-    """Trace un signal temporel échantillonné."""
-    values = np.asarray(signal, dtype=float)
-    time = np.arange(values.size) / sampling_rate
-    plt.figure()
-    plt.plot(time, values)
-    plt.xlabel("Temps (s)")
-    plt.ylabel("Amplitude")
-    plt.grid(True)
-    plt.show()
 
+"""
 
 def analyze_harmonics(
     signal: np.ndarray, sampling_rate: float
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Calcule le spectre unilatéral (fréquences et amplitudes) par FFT."""
     values = np.asarray(signal, dtype=float)
-    if values.ndim != 1 or values.size == 0:
-        raise ValueError("Le signal doit être un tableau 1D non vide.")
-    if not np.isfinite(sampling_rate) or sampling_rate <= 0:
-        raise ValueError("La fréquence d'échantillonnage doit être positive et finie.")
-
-    frequencies = np.fft.rfftfreq(values.size, d=1.0 / sampling_rate)
+    frequencies = np.fft.rfftfreq(values.size, d=1.0 / sampling_rate) # LA FAST FOURIER TRANSFORM :)
     amplitudes = np.abs(np.fft.rfft(values)) * (2.0 / values.size)
     amplitudes[0] /= 2.0
     if values.size % 2 == 0:
         amplitudes[-1] /= 2.0
 
     return frequencies, amplitudes
-
-
-def plot_harmonics(
-    frequencies: np.ndarray,
-    amplitudes: np.ndarray,
-    max_frequency: float = 1000.0,
-) -> None:
-    """Trace le spectre d'amplitude des harmoniques en fonction de la fréquence."""
-    frequencies = np.asarray(frequencies, dtype=float)
-    amplitudes = np.asarray(amplitudes, dtype=float)
-    if frequencies.ndim != 1 or amplitudes.ndim != 1:
-        raise ValueError("Les fréquences et amplitudes doivent être des tableaux 1D.")
-    if frequencies.size != amplitudes.size or frequencies.size == 0:
-        raise ValueError("Les tableaux fréquences et amplitudes doivent avoir la même taille non nulle.")
-    if not np.isfinite(max_frequency) or max_frequency <= 0:
-        raise ValueError("La fréquence maximale doit être positive et finie.")
-
-    bin_width = frequencies[1] - frequencies[0] if frequencies.size > 1 else 0.51
-    plt.figure(dpi=200)
-    plt.bar(frequencies, amplitudes, width=bin_width * 0.8, color="maroon")
-    plt.grid(True)
-    plt.xlim(0, max_frequency)
-    plt.xlabel("Fréquence (Hz)")
-    plt.ylabel("Amplitude (A)")
-    plt.show()
 
 
 def parse_csv(csv_path: Path) -> Dict[str, object]:
@@ -117,8 +106,8 @@ def L_filtre(f0: float, C: float) -> float:
 def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_filtre: float =100e-6, rangs_filtre=(5,7)) -> Dict[str, object]:
     
     # Fourier pour une période 200 points
-    i_vals = parse_csv(csv_path)["valeurs"]
-    freqs, ampl = analyze_harmonics(i_vals[:n_periode], fs)
+    une_periode = parse_csv(csv_path)["valeurs"][:n_periode]
+    freqs, ampl = analyze_harmonics(une_periode, fs)
     
     #Calcul de THD = taux de distortion harmonique ; a quel point ca diverge du sinus qu'on connait tous
     thd = np.sqrt(np.sum(ampl[2:]**2))/ ampl[1]
@@ -149,11 +138,10 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
     plt.close()
 
     #plot du signal avatn + apres filtrage
-    une_periode = i_vals[:n_periode]
     x = np.fft.rfft(une_periode)
     for k in rangs_filtre:
         x[k]=0
-    i_filtre = np.fft.irfft(x, n=n_periode)
+    i_filtre = np.fft.irfft(x, n=n_periode)  
     t_ms = np.arange(n_periode)/fs * 1000
 
     plt.figure()
