@@ -438,7 +438,7 @@ def main():
     #Calcul de THD = taux de distortion harmonique ; a quel point ca diverge du sinus qu'on caonnais tous
     thd = np.sqrt(np.sum(ampl[2:]**2))/ ampl[1]
     print(f"THD = {thd*100:.1f} %")
-
+  
     # On a THD assez haut +-43% on av donc filter/enlever les valeurs qui contribuent beacoup au changement
     # filtrage des signaux harmoniques (rang 5 et 7 car plus grande contribution)
     ampl_filtre = ampl.copy()

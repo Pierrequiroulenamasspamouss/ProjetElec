@@ -28,6 +28,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 from typing import Dict, Tuple
+import csv
 
 from data import SIM_DIR
 
@@ -119,10 +120,6 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
         ampl_filtre[k] = 0
     thd_filtre = np.sqrt(np.sum(ampl_filtre[2:]**2))/ ampl_filtre[1] #tdh apres filtrage
 
-    
-
-
-
     # Filtre de bobine + condensateur en serie
     
     # On choisit un Condensateur pour calculer le L correspondant
@@ -139,6 +136,7 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
 
     #plot du signal avatn + apres filtrage
     x = np.fft.rfft(une_periode)
+    phases = np.degrees(np.angle(x))
     for k in rangs_filtre:
         x[k]=0
     i_filtre = np.fft.irfft(x, n=n_periode)  
@@ -155,4 +153,4 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
     plt.close()
 
 
-    return {"freqs" : freqs, "ampl" : ampl, "thd" : thd, "thd_filtre" : thd_filtre, "C_filtre": C_filtre ,"L_filtres" : L_filtres}
+    return {"freqs" : freqs, "ampl" : ampl, "thd" : thd, "thd_filtre" : thd_filtre, "C_filtre": C_filtre ,"L_filtres" : L_filtres, "phases": phases}
