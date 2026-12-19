@@ -136,15 +136,19 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
 
     #plot du signal avatn + apres filtrage
     x = np.fft.rfft(une_periode)
+    x_fond = np.zeros_like(x) #on garde le sinus fondamental pour le graphe
+    x_fond[1] = x[1]
+    i_fond = np.fft.irfft(x_fond, n=n_periode)
     phases = np.degrees(np.angle(x))
     for k in rangs_filtre:
         x[k]=0
     i_filtre = np.fft.irfft(x, n=n_periode)  
     t_ms = np.arange(n_periode)/fs * 1000
 
-    plt.figure()
+    plt.figure(figsize=(10, 5))
     plt.plot(t_ms, une_periode, label="Courant mesuré")
     plt.plot(t_ms, i_filtre, label="apres filtrage")
+    plt.plot(t_ms, i_fond, "--", label="Fondamental 50 Hz")
     plt.xlabel("temps [ms]")
     plt.ylabel("Courant [A]")
     plt.grid(True)

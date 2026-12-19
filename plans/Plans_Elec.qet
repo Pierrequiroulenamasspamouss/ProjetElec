@@ -5,7 +5,7 @@
         <property name="saveddate-us" show="1">2026-12-19</property>
         <property name="savedfilename" show="1">Plans_Elec</property>
         <property name="savedfilepath" show="1">C:/Users/gauth/Desktop/Projet Elec/ProjetElec/plans/Plans_Elec.qet</property>
-        <property name="savedtime" show="1">20:39</property>
+        <property name="savedtime" show="1">20:48</property>
     </properties>
     <newdiagrams>
         <border cols="17" colsize="60" rows="8" displaycols="true" displayrows="true" rowsize="80"/>
@@ -117,7 +117,7 @@
                 </dynamic_texts>
                 <texts_groups/>
             </element>
-            <element type="embed://import/10_electric/11_singlepole/395_electronics_semiconductors/20_capacitors/capacite.elmt" x="830" y="130" z="10" freezeLabel="false" prefix="" uuid="{0989d7ce-6f33-4bd0-b4bf-55c744cb8182}" orientation="3">
+            <element type="embed://import/10_electric/11_singlepole/395_electronics_semiconductors/20_capacitors/capacite.elmt" x="830" y="120" z="10" freezeLabel="false" prefix="" uuid="{0989d7ce-6f33-4bd0-b4bf-55c744cb8182}" orientation="3">
                 <terminals>
                     <terminal x="0" y="-17" id="12" orientation="0"/>
                 </terminals>
