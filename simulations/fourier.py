@@ -15,8 +15,8 @@ Petit rappel sur les fonctions numpy.fft utilisées ici (pour que tout le monde 
     rang 5 = 250 Hz, rang 7 = 350 Hz, etc.).
 
 - np.abs(rfft(...)) * (2 / N) :
-    Le module donne la taille de chaque harmonique, mais numpy ne normalise pas par N.
-    On multiplie donc par 2/N pour retrouver la vraie amplitude en Ampères (et on divise
+    Le module donne la taille de chaque harmonique, mais numpy normalise pas par N.
+    On multiplie donc par 2/N pour retrouver la vraie amplitude en ampères (et on divise
     par 2 pour le rang 0 / composante continue, et le dernier point si N est pair).
 
 - np.fft.irfft(spectre, n=N) :
@@ -28,7 +28,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 from typing import Dict, Tuple
-import csv
 
 from data import SIM_DIR
 
@@ -38,10 +37,11 @@ Différences entre les fourier transforms :
 
 """
 
-def analyze_harmonics(
-    signal: np.ndarray, sampling_rate: float
-) -> Tuple[np.ndarray, np.ndarray]:
-    """Calcule le spectre unilatéral (fréquences et amplitudes) par FFT."""
+def analyze_harmonics(signal: np.ndarray, sampling_rate: float) -> Tuple[np.ndarray, np.ndarray]:
+    
+    """Code inspiré d'exemples sur Internet d'analyse d'harmonique et amplitudes"""
+    
+    """Calcule le spectre (fréquences et amplitudes) par FFT."""
     values = np.asarray(signal, dtype=float)
     frequencies = np.fft.rfftfreq(values.size, d=1.0 / sampling_rate) # LA FAST FOURIER TRANSFORM :)
     amplitudes = np.abs(np.fft.rfft(values)) * (2.0 / values.size)
@@ -53,7 +53,7 @@ def analyze_harmonics(
 
 
 def parse_csv(csv_path: Path) -> Dict[str, object]:
-    """Lit un fichier CSV de mesures de courant et retourne les valeurs numériques."""
+    """Lit un fichier CSV de mesures de courant et retourne les valeurs numériques. Fonction "générique" """
     vals = []
     with open(csv_path, "r", encoding="utf-8") as f:
         for line in f:
@@ -67,6 +67,8 @@ def parse_csv(csv_path: Path) -> Dict[str, object]:
 
 def analyze_and_plot_current(csv_path: Path, plot: bool = True) -> Dict[str, float]:
     """Charge CurrentValues.csv, calcule Irms/Imax/Imin et trace le signal temporel."""
+
+
     data = parse_csv(csv_path)
     i_vals = data["valeurs"]
     n_points = data["nombre de points"]
@@ -74,11 +76,13 @@ def analyze_and_plot_current(csv_path: Path, plot: bool = True) -> Dict[str, flo
     dt_ms = 0.1
     time_ms = np.arange(n_points) * dt_ms
 
-    i_rms = float(np.sqrt(np.mean(i_vals**2)))
+    # Recherche et retourne les valeurs utiles du courant
+    i_rms = float(np.sqrt(np.mean(i_vals**2))) # racine carrée de la moyenne , utile pour avoir une moyenne dans un cas symétrique comme un courant sinusoidal. 
     i_max = float(np.max(i_vals))
     i_min = float(np.min(i_vals))
     i_mean = float(np.mean(i_vals))
 
+    # Plot des graphiques. 
     if plot:
         plt.figure()
         plt.plot(time_ms, i_vals)
@@ -110,7 +114,7 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
     une_periode = parse_csv(csv_path)["valeurs"][:n_periode]
     freqs, ampl = analyze_harmonics(une_periode, fs)
     
-    #Calcul de THD = taux de distortion harmonique ; a quel point ca diverge du sinus qu'on connait tous
+    # Calcul de THD = taux de distortion harmonique ; a quel point ca diverge du sinus qu'on connait tous
     thd = np.sqrt(np.sum(ampl[2:]**2))/ ampl[1]
 
     # On a THD assez haut +-43% on av donc filter/enlever les valeurs qui contribuent beacoup au changement
@@ -125,7 +129,7 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
     # On choisit un Condensateur pour calculer le L correspondant
     L_filtres = {k: L_filtre(freqs[k], C_filtre) for k in rangs_filtre} # difference entre nom avec et sans s
 
-    #plot des signaux harmoniques utilisées et leurs contributions/amplitude
+    # Plot des signaux harmoniques utilisées et leurs contributions/amplitude
     plt.figure()
     plt.bar(freqs[:20], ampl[:20], width=30, color = "purple")
     plt.xlabel("Fréquence [Hz]")
@@ -134,7 +138,7 @@ def analyse_fourier(csv_path: Path, n_periode: int = 200, fs: float =10000.0, C_
     plt.savefig(SIM_DIR / "spectre_harmonique.png", dpi=200)
     plt.close()
 
-    #plot du signal avatn + apres filtrage
+    # Plot du signal avatn + apres filtrage
     x = np.fft.rfft(une_periode)
     x_fond = np.zeros_like(x) #on garde le sinus fondamental pour le graphe
     x_fond[1] = x[1]
