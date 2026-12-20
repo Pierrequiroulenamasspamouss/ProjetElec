@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from typing import Dict, Tuple
 
-from data import SIM_DIR
+from data import SIM_DIR # SIM_DIR = Path(__file__).resolve().parent
 
 """
 Différences entre les fourier transforms : 
