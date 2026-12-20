@@ -398,7 +398,7 @@ taque_electrique = Machine(
     source="estimée",
     notes="80 minutes par jour. Conso passive discutable",
     cable_length_m=11.0,
-    cable_section_mm2=4.0,
+    cable_section_mm2=6.0,
 )
 
 boiler_sous_evier = Machine(
@@ -455,7 +455,7 @@ scie_a_panneaux = Machine(
     source="fiche technique",
     notes="Holzmann FKS400VF3200 (2,9 kW utiles, lame ~4000 tr/min) - Moteur RS PRO 3 kW 4P",
     cable_length_m=12.0,
-    cable_section_mm2=4.0,
+    cable_section_mm2=2.5,
 )
 
 scie_radiale = Machine(
@@ -470,7 +470,7 @@ scie_radiale = Machine(
     source="fiche technique",
     notes="DeWalt DW721KN, 3x400V - Moteur RS PRO 3 kW 2P )",
     cable_length_m=17.0,
-    cable_section_mm2=4.0,
+    cable_section_mm2=2.5,
 )
 
 aspiration_centralisee = Machine(
@@ -485,7 +485,7 @@ aspiration_centralisee = Machine(
     source="fiche technique",
     notes="LTDA industriel, 3x400V - Moteur RS PRO 3 kW 2P ",
     cable_length_m=25.0,
-    cable_section_mm2=4.0,
+    cable_section_mm2=2.5,
 )
 
 scie_sur_table = Machine(
@@ -500,7 +500,7 @@ scie_sur_table = Machine(
     source="fiche technique",
     notes="Torros TKS316PRO 400V (2,8 kW utiles) - Moteur RS PRO 3 kW 4P ",
     cable_length_m=21.0,
-    cable_section_mm2=4.0,
+    cable_section_mm2=2.5,
 )
 
 ponceuse = Machine(
@@ -531,7 +531,7 @@ scie_a_ruban = Machine(
     source="fiche technique",
     notes="Holzmann HBS470PROFI_400V (1,5 kW S1 / 2,1 kW S6) - Moteur RS PRO 1,5 kW 4P ",
     cable_length_m=13.0,
-    cable_section_mm2=4.0,
+    cable_section_mm2=2.5,
 )
 
 # 4. VÉHICULES ÉLECTRIQUES ET SOLAIRE
@@ -577,11 +577,8 @@ X_c16mm = x_lineique_cable * c16mm_longueur
 # Estimation des longueurs de câbles de l'installation (tous circuits individuels + prises + éclairage + marge)
 METRE_CABLES_ESTIME = {
     "16 mm² (liaison compteur → TGBT)": c16mm_longueur,
-    "6 mm² (borne VE 11 kW tri)": ev_system.cable_length_m,
-    "4 mm² (machines tri atelier + taque)": (
-        sum(m.cable_length_m for m in ALL_MACHINES if m.cable_section_mm2 == 4.0)
-    ),
-    "2.5 mm² (prises mono + cuisine + ponceuse)": (
+    "6 mm² (borne VE 11 kW tri + taque)": ev_system.cable_length_m + sum(m.cable_length_m for m in ALL_MACHINES if m.cable_section_mm2 == 6.0),
+    "2.5 mm² (machines atelier + prises + cuisine + ponceuse)": (
         sum(m.cable_length_m for m in ALL_MACHINES if m.cable_section_mm2 == 2.5) + 35.0  # boucles prises atelier/pause
     ),
     "1.5 mm² (éclairage + interrupteurs)": (
